@@ -576,9 +576,10 @@ function initLogin(){
     })();
   }
   const grid=$("#provGrid");
-  PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>signInProvider(id);grid.appendChild(b)});
+  if(grid)PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>signInProvider(id);grid.appendChild(b)});
+  const gb=$("#googleBtn");if(gb)gb.onclick=()=>signInProvider("google.com");
   $("#guestBtn").onclick=async()=>{try{await auth.signInAnonymously()}catch(e){toast(errMsg(e))}};
-  if(!EMAIL_ON){$("#emailBlock").style.display="none"}
+  if(!EMAIL_ON){$("#emailBlock")?.remove();$("#emailToggle")?.remove()}
   else{
     $("#emailSignin").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("#lEmail").value,$("#lPass").value)}catch(e){toast(errMsg(e))}};
     $("#emailSignup").onclick=async()=>{
