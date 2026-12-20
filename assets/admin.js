@@ -1,22 +1,20 @@
-/* assets/admin.js — MANUAL posting mode, sidebar UI, no text symbols */
+/* assets/admin.js — 極簡手動發文版 (不依賴後台 Worker 畫圖，100% 前端生成) */
 const AK={
-en:{kit:"Post kit (manual)",hint:"Worker prepared everything below. Copy the caption, save the images, post on Instagram yourself (title card first, then user images; story image for the story). Then come back and mark it.",
- caption:"Caption (censored + hashtags + code)",copy:"Copy caption",copied:"Copied",card:"Title card",story:"Story image",img:"Image",open:"Open",save:"Save",
- markPub:"Mark published",markApp:"Mark edit applied",markRem:"Mark removed (IG post deleted)",permalink:"Instagram post URL (optional, paste after posting)",
- preparing:"Kit not ready yet — run the worker (Actions → ktmc-worker → Run workflow).",
+en:{kit:"Post Kit (Frontend Mode)",hint:"Copy the caption and save the images below, then post on Instagram manually.",
+ caption:"Caption (with hashtags & code)",copy:"Copy caption",copied:"Copied",img:"Image",open:"Open in new tab",save:"Download",
+ markPub:"Mark published",markApp:"Mark edit applied",markRem:"Mark removed (IG post deleted)",permalink:"Instagram post URL (optional)",
  takedowns:"Takedown requests",take:"Request takedown",manualNote:"Manual mode: delete the post in the IG app first, then press Mark removed.",
- mode:"Posting mode: MANUAL (no Instagram API).",storyOn:"Generate story image",words:"Censor words (comma separated)",bg:"Title-card background",saveSet:"Save settings",
+ mode:"Posting mode: MANUAL.",storyOn:"Generate story image",words:"Censor words (comma separated)",bg:"Title-card background",saveSet:"Save settings",
  ok:"Done",emptyQ:"No submissions in queue.",
  qTitle:"Review Queue",pubTitle:"Published Posts",tickTitle:"Contact & Complaints",banTitle:"Ban Management",setTitle:"Platform Settings",sysTitle:"System Status",
  reply:"Reply",replyClose:"Reply & close",replyFrom:"Reply from KTMC Secrets",
  banAcc:"Ban account",bannedAccs:"Banned accounts",bannedDev:"Banned devices",resetClaim:"Reset device claim",reason:"Reason",
  hb:"Worker heartbeat",stale:"stale",pauseWhy:"Manual pause reason",pause:"Pause",resume:"Resume",none:"None"},
-zh:{kit:"發文包（手動）",hint:"worker 已準備好下面所有嘢。複製 caption、儲存圖片，自己去 Instagram 發文（標題圖在先，然後用戶圖；Story 用 Story 圖）。發完返嚟按標記。",
- caption:"Caption（已刪改＋hashtag＋編號）",copy:"複製 caption",copied:"已複製",card:"標題圖",story:"Story 圖",img:"圖片",open:"開啟",save:"儲存",
+zh:{kit:"發文包 (前端直出模式)",hint:"直接複製下方的 Caption，並長按/右鍵儲存圖片，然後自己去 Instagram 發文。不再依賴後台生成！",
+ caption:"Caption (已加 Hashtag 與編號)",copy:"複製 Caption",copied:"已複製",img:"圖片",open:"在新分頁開啟",save:"下載圖片",
  markPub:"標記已發佈",markApp:"標記編輯已套用",markRem:"標記已移除（IG 帖文已刪）",permalink:"Instagram 帖文連結（可選，發完貼上）",
- preparing:"發文包未準備好 — 去 Actions → ktmc-worker → Run workflow 跑一次。",
  takedowns:"移除要求",take:"提出移除",manualNote:"手動模式：先喺 IG App 刪除帖文，再按標記已移除。",
- mode:"發文模式：手動（無 Instagram API）。",storyOn:"產生 Story 圖",words:"刪改字（逗號分隔）",bg:"標題圖背景",saveSet:"儲存設定",
+ mode:"發文模式：手動。",storyOn:"產生 Story 圖",words:"刪改字（逗號分隔）",bg:"標題圖背景",saveSet:"儲存設定",
  ok:"完成",emptyQ:"目前沒有待處理的投稿。",
  qTitle:"審核佇列",pubTitle:"已發佈帖文",tickTitle:"聯絡與投訴",banTitle:"封禁管理",setTitle:"平台設定",sysTitle:"系統狀態",
  reply:"回覆",replyClose:"回覆並關閉",replyFrom:"KTMC Secrets 回覆",
@@ -25,6 +23,7 @@ zh:{kit:"發文包（手動）",hint:"worker 已準備好下面所有嘢。複�
 };
 const L=k=>AK[S.prefs.lang||"en"][k]||AK.en[k];
 const A={subs:{},users:{},tickets:{}};
+const CATS_MAP={"school":"#ktmcsecretsSchool","feelings":"#ktmcsecretsFeelings","family":"#ktmcsecretsFamily","searching":"#ktmcsecretsSearching","self":"#ktmcsecretsSelf","report":"#ktmcsecretsReport","friends":"#ktmcsecretsFriends","others":"#ktmcsecretsOthers"};
 
 function initSidebar(){
   const items=document.querySelectorAll('.nav-item');
@@ -66,57 +65,78 @@ const gate=setInterval(()=>{
 const censor=x=>{let o=x;(S.settings.censorWords||[]).forEach(w=>{if(w)o=o.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>"*".repeat(m.length))});return o};
 async function author(uid){if(!A.users[uid])A.users[uid]=(await db.ref(`users/${uid}`).get()).val()||{};return A.users[uid]}
 const notify=(uid,title,body)=>db.ref(`notifications/${uid}`).push({title,body,ts:Date.now(),read:false});
-async function saveImg(url,name){
-  try{const r=await fetch(url);const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-  catch(_){window.open(url,"_blank")}
+
+// 前端直接生成發文包 (無視 Worker 是否成功)
+function buildFrontendKit(p) {
+  const body = censor(p.body, S.settings.censorWords);
+  const catTag = CATS_MAP[p.category] || "#ktmcsecretsOthers";
+  const codeTag = "#ktmcsecrets" + p.day + String(p.seq).padStart(2,"0");
+  const caption = `${body}\n\n${catTag} #ktmcsecrets ${codeTag}\nNo. ${p.code}`;
+  
+  // 處理圖片 (相容 Array 或 Object)
+  let imgs = p.images || [];
+  if (!Array.isArray(imgs)) {
+    imgs = Object.values(imgs).filter(v => v);
+  }
+  
+  return { caption, images: imgs };
 }
+
 function kitPanel(pid,p){
-  const k=p.kit;
-  if(!k)return `<div class="banner">${L("preparing")}</div>`;
-  const imgs=[{u:k.cardUrl,n:"card",l:L("card")},{u:k.storyUrl,n:"story",l:L("story")},...k.images.slice(1).map((u,i)=>({u,n:"img"+(i+1),l:L("img")+" "+(i+1)}))];
+  // 如果後台有生成 kit 就用後台的，沒有就前端自己生 (100% 不會卡住)
+  const kit = p.kit ? { caption: p.kit.caption, images: p.kit.images } : buildFrontendKit(p);
+  
   return `<div class="card" style="background:var(--panel)">
     <h3>${L("kit")}</h3><p class="muted">${L("hint")}</p>
-    <label>${L("caption")}</label><textarea readonly style="min-height:120px">${esc(k.caption)}</textarea>
+    <label>${L("caption")}</label><textarea readonly style="min-height:120px">${esc(kit.caption)}</textarea>
     <button class="btn ghost sm" data-copy style="margin-top:6px">${L("copy")}</button>
-    <div class="thumbs" style="margin-top:10px">${imgs.map((x,i)=>`<div class="th" style="width:110px;height:110px"><img src="${esc(x.u)}"><div class="muted" style="font-size:.7rem">${x.l}</div><button class="btn ghost sm" data-dl="${i}" style="padding:2px 6px;font-size:.7rem;position:static;width:auto;height:auto;border-radius:6px">${L("save")}</button> <a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(x.u)}" style="padding:2px 6px;font-size:.7rem">${L("open")}</a></div>`).join("")}</div>
+    <div class="thumbs" style="margin-top:10px">
+      ${kit.images.map((url, i) => `
+        <div class="th" style="width:110px;height:110px">
+          <img src="${esc(url)}">
+          <div class="muted" style="font-size:.7rem">${L("img")} ${i+1}</div>
+          <a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(url)}" style="padding:2px 6px;font-size:.7rem;position:static;width:auto;height:auto;border-radius:6px">${L("open")}</a>
+        </div>
+      `).join("")}
+    </div>
     <div class="row" style="margin-top:10px">
       ${p.status==="update_manual"?`<button class="btn" data-app>${L("markApp")}</button>`:`<button class="btn" data-pub>${L("markPub")}</button>`}
-    </div></div>`;
+    </div>
+  </div>`;
 }
+
 function wireKit(c,pid,p){
-  const cp=c.querySelector("[data-copy]");if(cp)cp.onclick=()=>{navigator.clipboard.writeText(p.kit.caption);toast(L("copied"))};
-  const imgs=[{u:p.kit?.cardUrl,n:"card"},{u:p.kit?.storyUrl,n:"story"},...(p.kit?.images||[]).slice(1).map((u,i)=>({u,n:"img"+(i+1)}))];
-  c.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{const x=imgs[+b.dataset.dl];if(x?.u)saveImg(x.u,`${pid}-${x.n}.jpg`)});
-  const pb=c.querySelector("[data-pub]");if(pb)pb.onclick=async()=>{
+  const kit = p.kit ? { caption: p.kit.caption, images: p.kit.images } : buildFrontendKit(p);
+  
+  const cp=c.querySelector("[data-copy]");
+  if(cp)cp.onclick=()=>{navigator.clipboard.writeText(kit.caption);toast(L("copied"))};
+  
+  const pb=c.querySelector("[data-pub]");
+  if(pb)pb.onclick=async()=>{
     const per=await promptDialog(L("permalink"),"text");
-    const k=p.kit;
-    await db.ref(`posts/${pid}`).set({code:p.code,title:p.title,body:censor(p.body),category:p.category,identity:p.identity,urgent:p.urgent,images:k.images,permalink:per||null,publishedAt:Date.now(),version:p.version,manual:true});
+    await db.ref(`posts/${pid}`).set({code:p.code,title:p.title,body:censor(p.body,S.settings.censorWords),category:p.category,identity:p.identity,urgent:p.urgent,images:kit.images,permalink:per||null,publishedAt:Date.now(),version:p.version,manual:true});
     await db.ref(`submissions/${pid}`).update({status:"published",publishedAt:Date.now(),permalink:per||null});
     await notify(p.uid,t("nPublished"),p.code+(per?" "+per:""));
     toast(L("ok"));
   };
-  const ab=c.querySelector("[data-app]");if(ab)ab.onclick=async()=>{
+  
+  const ab=c.querySelector("[data-app]");
+  if(ab)ab.onclick=async()=>{
     await db.ref(`submissions/${pid}`).update({status:"published"});
-    await db.ref(`posts/${pid}`).update({body:censor(p.body),code:p.code,version:p.version});
+    await db.ref(`posts/${pid}`).update({body:censor(p.body,S.settings.censorWords),code:p.code,version:p.version});
     await notify(p.uid,t("nPublished"),p.code);
     toast(L("ok"));
   };
 }
-let qGen=0;
+
 async function admQueue(){
-  const gen=++qGen;
-  const w=$("#adm-queue");
+  const w=$("#adm-queue");w.innerHTML=`<h2>${L("qTitle")}</h2>`;
   const rows=Object.entries(A.subs).filter(([,p])=>["pending","queued","update_queued","update_manual","rejected","error","failed"].includes(p.status))
     .sort((a,b)=>(b[1].urgent-a[1].urgent)||(a[1].createdAt-b[1].createdAt));
-  const data=await Promise.all(rows.map(async([pid,p])=>{
+  if(!rows.length){w.innerHTML+=`<p class="muted">${L("emptyQ")}</p>`;return}
+  for(const [pid,p] of rows){
     const u=await author(p.uid);
     const imgs=(await db.ref(`uploads/${pid}`).get()).val()||p.images||{};
-    return [pid,p,u,imgs];
-  }));
-  if(gen!==qGen)return;
-  w.innerHTML=`<h2>${L("qTitle")}</h2>`;
-  if(!data.length){w.innerHTML+=`<p class="muted">${L("emptyQ")}</p>`;return}
-  for(const [pid,p,u,imgs] of data){
     const c=document.createElement("div");c.className="card";
     c.innerHTML=`<div><span class="chip">${esc(p.code)}</span><span class="chip ${p.status==="rejected"||p.status==="failed"?"bad":p.status==="pending"?"warn":"ok"}">${t("st_"+p.status)}</span>
       ${p.urgent?`<span class="chip warn"><i class="dot"></i>${t("urgentShort")}</span>`:""}${p.dupOf?`<span class="chip bad">= ${esc(p.dupOf)}</span>`:""}</div>
