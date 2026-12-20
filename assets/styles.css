@@ -280,3 +280,27 @@ html[data-theme="dark"] header.top{background:linear-gradient(135deg,#12365e 0%,
   opacity: 0.85; 
   transform: scale(1.02);
 }
+/* ---- 互動式通知列表樣式 ---- */
+.notif-item { 
+  cursor: pointer; 
+  transition: background .15s, border-color .15s, transform .1s; 
+  border-left: 3px solid transparent;
+}
+.notif-item:hover { 
+  background: var(--panel); 
+  border-color: var(--ac); 
+  transform: translateX(2px);
+}
+.notif-item.unread { 
+  border-left: 3px solid var(--ac); 
+  background: rgba(10, 99, 204, 0.04);
+}
+html[data-theme="dark"] .notif-item.unread {
+  background: rgba(63, 140, 255, 0.08);
+}
+.notif-panel-scroll {
+  max-height: 55vh; 
+  overflow-y: auto; 
+  margin: 8px -22px; 
+  padding: 0 22px;
+}
