@@ -1,5 +1,5 @@
-/* KTMC Secrets — shared core. Firebase compat SDK. No emojis; symbols only. Inter 400/700.
-   Sign-in: Google only (+ optional email/password & email-link) + anonymous guest. */
+/* KTMC Secrets — shared core. Firebase compat SDK. Google sign-in + guest + optional email.
+   Visual onboarding: spotlight coach-marks over real UI elements. */
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth = firebase.auth(), db = firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
@@ -30,11 +30,12 @@ en:{
  edit:"✎ Edit context", del:"✕ Delete", locked:"Title and images are locked (Instagram cannot edit them after posting). Only the context can be edited; each edit raises the version letter.",
  submittedAt:"Submitted", remark:"Admin remark", save:"Save and re-submit",
  delConfirm:"Delete this submission permanently?", takedown:"Request takedown", takedownSent:"Takedown request sent. The team will process it.",
- editSaved:"Edit saved. New version:", st_pending:"Pending review", st_queued:"Approved · queued", st_publishing:"Publishing…", st_published:"Published", st_rejected:"Rejected", st_update_queued:"Edit queued", st_update_manual:"Edit awaiting manual apply", st_error:"Processing error", st_failed:"Failed",
+ editSaved:"Edit saved. New version:", st_pending:"Pending review", st_queued:"Approved · awaiting manual post", st_publishing:"Publishing…", st_published:"Published", st_rejected:"Rejected", st_update_queued:"Edit queued", st_update_manual:"Edit awaiting manual apply", st_error:"Processing error", st_failed:"Failed",
  settingsT:"⚙︎ Settings", lang:"Language", theme:"Theme", auto:"Auto (by local time)", light:"Light", dark:"Dark",
  themeHint:"Auto: light 07:00–19:00, dark otherwise, based on your device clock.",
  notifSet:"Browser notifications", device:"Detected device", account:"Account", anon:"Guest (anonymous)", upgrade:"Upgrade guest to a real account (keeps your submissions):",
  keys:"Guest keys stored on this device", nokeys:"None", deleteAcc:"Delete my account", deleteAccWarn:"This deletes your sign-in. Published posts stay online; pending ones become unmanageable. Continue?",
+ tourReplay:"▷ Replay guide",
  loginT:"Sign in to KTMC Secrets", loginWarn:"Use your PERSONAL account. NEVER use your school account — the platform is not affiliated with the school and school administrators may access school accounts.",
  guest:"▸ Continue as guest (anonymous)", guestHint:"Guests can submit, but need a generated key to edit/delete later.",
  email:"Email", pass:"Password", signin:"Sign in", signup:"Create account", reset:"Forgot password?", resetSent:"Reset email sent.",
@@ -50,13 +51,13 @@ en:{
  msg:"Message", replyEmail:"Reply-to email (optional)", sendMsg:"▸ Send", contactOk:"Received. We reply by email or in-app notification.",
  takedownHint:"To remove a post about yourself: DM @ktmcsecrets on Instagram with your class, class number, the reason, and a photo of the BACK of your student ID. The ID image is used only for verification and deleted afterwards. Post authors can delete their own posts directly here.",
  notifT:"✦ Notifications", notifEmpty:"No notifications.", markall:"Mark all read",
- tourT:"Welcome to KTMC Secrets",
- tour1:"This is a student-run forum, not affiliated with the school. Sign in with a personal Google account (never your school account), or continue as a guest.",
- tour2:"To post: open '✎ Submit', choose identity and category, write a title and at least 25 characters, optionally add up to 9 images, then submit. You will get a code like 261220-01A. Guests also get a secret edit key — save it.",
- tour3:"To read: the '◈ Feed' tab shows published posts. '▤ My Submissions' lets you edit the context (version A→B→C…) or delete while pending. Title and images are locked because Instagram cannot edit them after posting.",
- tour4:"Theme: it switches automatically by your local time (light 07:00–19:00). To override: ☰ menu → ⚙︎ Settings → Theme.",
- tour5:"Language: ☰ menu → ︎ Settings → Language (English / 繁體中文). Auth emails follow this choice too.",
- tour6:"Notifications: the ✦ button at the top-right shows approval/rejection notices. Enable browser push so you know even when the tab is closed.",
+ gMenu:"Welcome! This ☰ button (top-left) opens the menu: pages, settings, sign out. Use a PERSONAL account — never your school account.",
+ gDrawer:"Everything lives in this drawer: Feed, Submit, My Submissions, Contact, Terms, Privacy, Settings.",
+ gSubmit:"To post: title + at least 25 characters + up to 9 images, then Submit. You get a code like 261220-01A. Guests also get a secret edit key — save it.",
+ gFeed:"The Feed shows published posts. Tap a post body to expand or collapse it.",
+ gMine:"My Submissions: edit the context (version A→B→C…), delete while pending, or request takedown after publishing. Title & images stay locked.",
+ gBell:"The ✦ button (top-right) shows approval / rejection notices. Open it to enable browser push.",
+ gSettings:"Settings: Theme (auto by local time, or force light/dark) and Language (EN / 繁中). Replay this guide here anytime.",
  next:"▸ Next", skip:"Skip", done:"✓ Done",
  devMobile:"Mobile", devTablet:"Tablet", devDesktop:"Desktop", portrait:"Portrait", landscape:"Landscape",
  cat_school:"School", cat_feelings:"Feelings", cat_family:"Family", cat_searching:"Searching", cat_self:"Self", cat_report:"Report", cat_friends:"Friends", cat_others:"Others",
@@ -118,11 +119,12 @@ zh:{
  edit:"✎ 編輯描述", del:"✕ 刪除", locked:"標題及圖片已鎖定（Instagram 發佈後無法更改）。只有描述可以編輯；每次編輯版本字母會自動遞增。",
  submittedAt:"提交時間", remark:"管理員備註", save:"儲存並重新提交",
  delConfirm:"永久刪除此投稿？", takedown:"要求移除帖文", takedownSent:"已送出移除要求，團隊將盡快處理。",
- editSaved:"已儲存編輯。新版本：", st_pending:"審核中", st_queued:"已批准 · 排隊發佈", st_publishing:"發佈中…", st_published:"已發佈", st_rejected:"已拒絕", st_update_queued:"編輯排隊中", st_update_manual:"編輯待人工套用", st_error:"處理錯誤", st_failed:"失敗",
+ editSaved:"已儲存編輯。新版本：", st_pending:"審核中", st_queued:"已批准 · 待手動發文", st_publishing:"發佈中…", st_published:"已發佈", st_rejected:"已拒絕", st_update_queued:"編輯排隊中", st_update_manual:"編輯待人工套用", st_error:"處理錯誤", st_failed:"失敗",
  settingsT:"⚙︎ 設定", lang:"語言", theme:"主題", auto:"自動（按本地時間）", light:"淺色", dark:"深色",
  themeHint:"自動：07:00–19:00 淺色，其餘時間深色，按你裝置的時鐘。",
  notifSet:"瀏覽器通知", device:"偵測到的裝置", account:"帳戶", anon:"訪客（匿名）", upgrade:"將訪客升級為正式帳戶（保留你的投稿）：",
  keys:"此裝置儲存的訪客密鑰", nokeys:"沒有", deleteAcc:"刪除我的帳戶", deleteAccWarn:"這會刪除你的登入。已發佈帖文會保留；審核中的投稿將無法再管理。確定？",
+ tourReplay:"▷ 重看引導",
  loginT:"登入 KTMC Secrets", loginWarn:"請使用個人帳戶。切勿使用學校帳戶 — 本平台與學校無關，學校管理員可能存取學校帳戶。",
  guest:"▸ 以訪客身份繼續（匿名）", guestHint:"訪客可以投稿，但日後需以系統產生的密鑰編輯／刪除。",
  email:"電郵", pass:"密碼", signin:"登入", signup:"建立帳戶", reset:"忘記密碼？", resetSent:"已寄出重設電郵。",
@@ -138,13 +140,13 @@ zh:{
  msg:"訊息", replyEmail:"回覆電郵（可選）", sendMsg:"▸ 送出", contactOk:"已收到。我們會以電郵或站內通知回覆。",
  takedownHint:"如要求移除涉及你的帖文：請在 Instagram 私訊 @ktmcsecrets，提供班別、學號、原因，並附上學生證背面相片。證件相片只作核實用途，核實後即刪除。投稿者本人可直接在本站刪除自己的帖文。",
  notifT:"✦ 通知", notifEmpty:"沒有通知。", markall:"全部標為已讀",
- tourT:"歡迎使用 KTMC Secrets",
- tour1:"本平台由學生營運，與學校無關。請以個人 Google 帳戶登入（切勿使用學校帳戶），或以訪客身份繼續。",
- tour2:"投稿：開啟「✎ 投稿」，選擇身份及類別，填寫標題及至少 25 字描述，可附加最多 9 張圖片，然後提交。你會取得如 261220-01A 的編號。訪客另會取得一條編輯密鑰 — 請保存。",
- tour3:"瀏覽：「◈ 帖文」顯示已發佈帖文。「▤ 我的投稿」讓你在審核期間編輯描述（版本 A→B→C…）或刪除。標題及圖片已鎖定，因為 Instagram 發佈後無法更改。",
- tour4:"主題：按你本地時間自動切換（07:00–19:00 淺色）。手動更改：☰ 選單 → ⚙︎ 設定 → 主題。",
- tour5:"語言：☰ 選單 → ⚙︎ 設定 → 語言（English／繁體中文）。驗證電郵亦會跟隨此選擇。",
- tour6:"通知：右上角 ✦ 按鈕顯示批准／拒絕通知。開啟瀏覽器推送，即使關閉頁面也能收到。",
+ gMenu:"歡迎！左上角 ☰ 按鈕開選單：頁面、設定、登出。請用個人帳戶 — 切勿用學校帳戶。",
+ gDrawer:"所有功能都喺呢個抽屜：帖文、投稿、我的投稿、聯絡、條款、私隱、設定。",
+ gSubmit:"投稿：標題＋至少 25 字＋最多 9 張圖，然後提交。你會得到如 261220-01A 嘅編號。訪客另獲一條編輯密鑰 — 請保存。",
+ gFeed:"帖文區顯示已發佈帖文。點一下內文可以展開／收起。",
+ gMine:"我的投稿：編輯描述（版本 A→B→C…）、審核期間刪除、發佈後要求移除。標題與圖片保持鎖定。",
+ gBell:"右上角 ✦ 顯示批准／拒絕通知。打開它可以開啟瀏覽器推送。",
+ gSettings:"設定：主題（按本地時間自動，或強制淺／深）同語言（EN／繁中）。隨時喺度重看引導。",
  next:"▸ 下一步", skip:"略過", done:"✓ 完成",
  devMobile:"手機", devTablet:"平板", devDesktop:"桌面", portrait:"直向", landscape:"橫向",
  cat_school:"校園", cat_feelings:"感情", cat_family:"家庭", cat_searching:"尋人", cat_self:"自我", cat_report:"投訴", cat_friends:"朋友", cat_others:"其他",
@@ -239,7 +241,7 @@ function renderHeader(){
   $("#menuBtn").onclick=openDrawer;$("#bellBtn").onclick=openNotifs;
   let f=$("#foot");
   if(!f){f=document.createElement("footer");f.id="foot";document.body.appendChild(f)}
-  f.innerHTML=`©2026 KTMC Secret - All rights reserved<br><span class="muted" style="color:#b9c7e2"><a href="terms.html" style="color:#dbe4f5">${t("terms")}</a> · <a href="privacy.html" style="color:#dbe4f5">${t("privacy")}</a> · <a href="contact.html" style="color:#dbe4f5">${t("contact")}</a></span>`;
+  f.innerHTML=`©2026 KTMC Secret - All rights reserved<br><a href="terms.html">${t("terms")}</a> · <a href="privacy.html">${t("privacy")}</a> · <a href="contact.html">${t("contact")}</a>`;
 }
 function openDrawer(){
   let d=$("#drawer"),sc=$("#scrim");
@@ -271,10 +273,12 @@ function openDrawer(){
    <div class="dsep"></div>
    <div>
      ${S.isAdmin?item("admin.html","▦","admin"):""}
+     ${u?btn("dTour","▷","tourReplay"):""}
      ${btn("dSettings","⚙︎","settings")}
      ${u?btn("dLogout","⎋","logout"):item("login.html","▸","login")}
    </div>`;
   $("#dSettings").onclick=()=>{closeDrawer();openSettings()};
+  if($("#dTour"))$("#dTour").onclick=()=>{closeDrawer();setTimeout(()=>tour(S.user?.uid||"x"),250)};
   if(u)$("#dLogout").onclick=async()=>{await auth.signOut();location.href="login.html"};
   d.classList.add("open");sc.classList.add("show");
 }
@@ -285,9 +289,9 @@ function openNotifs(){
   if(!p){p=document.createElement("div");p.id="notifPanel";p.className="notifpanel card";document.body.appendChild(p)}
   const list=Object.entries(S.notifs).sort((a,b)=>b[1].ts-a[1].ts);
   p.innerHTML=`<h3>${t("notifT")}</h3>
-    ${("Notification"in window)&&Notification.permission==="default"?`<div class="banner" style="margin-top:8px">${t("enableNotif")} <button class="btn ghost" id="npEnable">${t("enable")}</button></div>`:""}
-    ${list.length?list.map(([id,n])=>`<div class="card" style="padding:10px;${n.read?"opacity:.65":""}"><b>${esc(n.title)}</b><div class="muted">${new Date(n.ts).toLocaleString()}</div><div style="font-size:.88rem">${esc(n.body)}</div></div>`).join(""):`<p class="muted">${t("notifEmpty")}</p>`}
-    <div class="row" style="margin-top:8px"><button class="btn ghost" id="npRead">${t("markall")}</button><button class="btn" id="npClose">${t("close")}</button></div>`;
+    ${("Notification"in window)&&Notification.permission==="default"?`<div class="banner" style="margin-top:8px">${t("enableNotif")} <button class="btn ghost sm" id="npEnable">${t("enable")}</button></div>`:""}
+    ${list.length?list.map(([id,n])=>`<div class="card" style="padding:12px;${n.read?"opacity:.65":""}"><b>${esc(n.title)}</b><div class="muted">${new Date(n.ts).toLocaleString()}</div><div style="font-size:13px">${esc(n.body)}</div></div>`).join(""):`<p class="muted">${t("notifEmpty")}</p>`}
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="npRead">${t("markall")}</button><button class="btn sm" id="npClose">${t("close")}</button></div>`;
   p.classList.add("open");
   $("#npClose").onclick=()=>p.classList.remove("open");
   $("#npEnable")&&($("#npEnable").onclick=enablePush);
@@ -306,12 +310,76 @@ function promptDialog(label,type){
   });
 }
 
+/* ---------------- VISUAL TOUR: spotlight coach-marks ---------------- */
+const TOUR=[
+  {sel:"#menuBtn",k:"gMenu"},
+  {sel:"#drawer",k:"gDrawer",before:()=>openDrawer(),after:()=>closeDrawer()},
+  {sel:"#tab-submit",k:"gSubmit",before:()=>{location.hash="submit"}},
+  {sel:"#tab-feed",k:"gFeed",before:()=>{location.hash="feed"}},
+  {sel:"#tab-mine",k:"gMine",before:()=>{location.hash="mine"}},
+  {sel:"#bellBtn",k:"gBell"},
+  {sel:"#dlg",k:"gSettings",before:()=>openSettings(),after:()=>closeDlg()}
+];
+function tour(uid){
+  if(document.body.dataset.page!=="index")return;
+  $("#tourVeil")?.remove();
+  const veil=document.createElement("div");veil.id="tourVeil";veil.className="tour-veil";
+  veil.innerHTML=`<div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-tip below" id="tourTip">
+      <span class="arr" id="tourArr"></span>
+      <div class="tour-dots" id="tourDots"></div>
+      <p id="tourTxt"></p>
+      <div class="row"><button class="btn ghost sm" id="tourSkip">${t("skip")}</button><button class="btn sm" id="tourNext">${t("next")}</button></div>
+    </div>`;
+  document.body.appendChild(veil);
+  let i=0;
+  const spot=$("#tourSpot"),tip=$("#tourTip"),arr=$("#tourArr"),dots=$("#tourDots"),txt=$("#tourTxt");
+  const place=()=>{
+    const st=TOUR[i];const el=$(st.sel);
+    if(!el){next(true);return}
+    el.scrollIntoView({block:"nearest",behavior:"smooth"});
+    const r=el.getBoundingClientRect(),pad=8;
+    spot.style.top=(r.top-pad)+"px";spot.style.left=(r.left-pad)+"px";
+    spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";
+    txt.textContent=t(st.k);
+    dots.innerHTML=TOUR.map((_,x)=>`<span class="${x===i?"on":""}"></span>`).join("");
+    $("#tourNext").textContent=i===TOUR.length-1?t("done"):t("next");
+    requestAnimationFrame(()=>{
+      const th=tip.offsetHeight,tw=tip.offsetWidth;
+      let below=r.bottom+th+26<innerHeight;
+      let top=below?r.bottom+14:r.top-th-14;
+      top=Math.max(10,Math.min(top,innerHeight-th-10));
+      let left=Math.max(10,Math.min(r.left+r.width/2-tw/2,innerWidth-tw-10));
+      tip.classList.toggle("below",below);tip.classList.toggle("above",!below);
+      tip.style.top=top+"px";tip.style.left=left+"px";
+      arr.style.left=Math.max(16,Math.min(r.left+r.width/2-left-6,tw-28))+"px";
+    });
+  };
+  function next(silent){
+    const cur=TOUR[i];
+    if(cur&&cur.after&&!silent)cur.after();
+    i++;
+    if(i>=TOUR.length){finish();return}
+    const st=TOUR[i];
+    if(st.before)st.before();
+    setTimeout(place,260);
+  }
+  function finish(){
+    veil.remove();
+    if(uid&&uid!=="x")localStorage.setItem("kts_tour_"+uid,"1");
+  }
+  $("#tourNext").onclick=()=>next(false);
+  $("#tourSkip").onclick=finish;
+  addEventListener("resize",place);
+  place();
+}
+
 /* ---------------- policy acceptance ---------------- */
 const POLICY_SECTIONS=[["policyH_terms","policyTerms"],["policyH_rules","policyRules"],["policyH_pics","policyPics"],["policyH_privacy","policyPrivacy"]];
 function showPolicy(opts){
   const d=dialog(`<h2>${t("policyT")}</h2>
    ${opts.reconfirm?`<p class="muted" style="margin-top:6px">${t("policyAgain")}</p>`:""}
-   <div style="max-height:44dvh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;font-size:.88rem">
+   <div style="max-height:44dvh;overflow:auto;border:1px solid var(--line);border-radius:var(--rs);padding:12px;margin:10px 0;font-size:13px">
      ${POLICY_SECTIONS.map(([h,k])=>`<h3 style="margin:10px 0 6px">${t(h)}</h3><ul style="padding-left:18px">${t(k).map(x=>`<li style="margin-bottom:5px">${esc(x)}</li>`).join("")}</ul>`).join("")}
    </div>
    <p class="muted">${t("policyFull")} <a href="terms.html" target="_blank" rel="noopener">${t("terms")} ↗</a> · <a href="privacy.html" target="_blank" rel="noopener">${t("privacy")} ↗</a></p>
@@ -332,23 +400,28 @@ function openSettings(){
    <label>${t("lang")}</label><select id="setLang"><option value="en">English</option><option value="zh">繁體中文</option></select>
    <label>${t("theme")}</label><select id="setTheme"><option value="auto">${t("auto")}</option><option value="light">${t("light")}</option><option value="dark">${t("dark")}</option></select>
    <p class="muted">${t("themeHint")}</p>
-   <label>${t("notifSet")}</label><button class="btn ghost" id="setNotif">${t("enable")}</button>
+   <label>${t("notifSet")}</label><button class="btn ghost sm" id="setNotif">${t("enable")}</button>
    <label>${t("device")}</label><p class="muted">${t("dev"+dv.type[0].toUpperCase()+dv.type.slice(1))} · ${dv.w}×${dv.h} · ${t(dv.orient)}</p>
    <label>${t("account")}</label>
    <p class="muted">${u?(u.isAnonymous?t("anon"):(esc(u.email||u.displayName||u.providerData[0]?.providerId||u.uid))):"—"}</p>
    ${u?.isAnonymous?`<p class="muted" style="margin-top:6px">${t("upgrade")}</p><div class="providers" id="upg"></div>`:""}
-   <label>${t("keys")}</label>${keys.length?keys.map(k=>`<div class="key" style="font-size:.8rem;margin-bottom:6px">${esc(k.postId)} · ${esc(k.key)}</div>`).join(""):`<p class="muted">${t("nokeys")}</p>`}
-   <div class="row" style="margin-top:14px">${u?`<button class="btn danger" id="setDel">${t("deleteAcc")}</button>`:""}<button class="btn" id="setClose">${t("close")}</button></div>`);
+   <label>${t("keys")}</label>${keys.length?keys.map(k=>`<div class="key" style="font-size:12px;margin-bottom:6px">${esc(k.postId)} · ${esc(k.key)}</div>`).join(""):`<p class="muted">${t("nokeys")}</p>`}
+   <div class="row" style="margin-top:14px">
+     ${u?`<button class="btn ghost" id="setTour">${t("tourReplay")}</button>`:""}
+     ${u?`<button class="btn danger" id="setDel">${t("deleteAcc")}</button>`:""}
+     <button class="btn" id="setClose">${t("close")}</button>
+   </div>`);
   $("#setLang").value=S.prefs.lang||"en";$("#setTheme").value=S.prefs.theme||"auto";
   $("#setLang").onchange=e=>{S.prefs.lang=e.target.value;savePrefs();applyI18n();closeDlg();route()};
   $("#setTheme").onchange=e=>{S.prefs.theme=e.target.value;savePrefs();applyTheme()};
   $("#setNotif").onclick=enablePush;
   $("#setClose").onclick=closeDlg;
+  if($("#setTour"))$("#setTour").onclick=()=>{closeDlg();setTimeout(()=>tour(u.uid),250)};
   if(u?.isAnonymous){const g=$("#upg");PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>upgradeAnon(id);g.appendChild(b)})}
   if(u)$("#setDel").onclick=deleteAccount;
 }
 
-/* ---------------- auth: Google only + optional email + guest ---------------- */
+/* ---------------- auth ---------------- */
 const PROVIDERS=[["google.com","Google"]];
 const providerFor=id=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});return p};
 const isMobile=()=>S.device.type==="mobile";
@@ -465,9 +538,9 @@ async function finishAuth(user){
   if(document.body.dataset.page==="login"){location.href="index.html";return}
   if(!localStorage.getItem("kts_lang_"+user.uid)&&!S.prefs.lang){pickLanguageThen(()=>tour(user.uid))}
   else if(!localStorage.getItem("kts_tour_"+user.uid)){tour(user.uid)}
-  if("Notification"in window&&Notification.permission==="default"){const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("enableNotif")} <button class="btn ghost" id="bnEnable">${t("enable")}</button>`;$("main").prepend(b);$("#bnEnable").onclick=async()=>{await enablePush();b.remove()}}
+  if("Notification"in window&&Notification.permission==="default"){const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("enableNotif")} <button class="btn ghost sm" id="bnEnable">${t("enable")}</button>`;$("main").prepend(b);$("#bnEnable").onclick=async()=>{await enablePush();b.remove()}}
   if(EMAIL_ON&&user.email&&!user.emailVerified&&user.providerData[0]?.providerId==="password"){
-    const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("verifyBanner")} <button class="btn ghost" id="bnVerify">${t("resend")}</button>`;$("main").prepend(b);
+    const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("verifyBanner")} <button class="btn ghost sm" id="bnVerify">${t("resend")}</button>`;$("main").prepend(b);
     $("#bnVerify").onclick=async()=>{try{await user.sendEmailVerification();toast(t("verifySent"))}catch(e){toast(errMsg(e))}};
   }
   route();
@@ -476,13 +549,6 @@ function pickLanguageThen(next){
   const d=dialog(`<h2>Language / 語言</h2><div class="row" style="margin-top:12px"><button class="btn" id="lEn">English</button><button class="btn ghost" id="lZh">繁體中文</button></div>`);
   const pick=l=>{S.prefs.lang=l;savePrefs();localStorage.setItem("kts_lang_"+S.user.uid,"1");applyI18n();closeDlg();next&&next()};
   $("#lEn").onclick=()=>pick("en");$("#lZh").onclick=()=>pick("zh");
-}
-function tour(uid){
-  const steps=["tour1","tour2","tour3","tour4","tour5","tour6"];let i=0;
-  const show=()=>{const d=dialog(`<h2>${t("tourT")}</h2><p class="muted" style="margin:6px 0">${i+1} / ${steps.length}</p><p style="margin:10px 0">${t(steps[i])}</p><div class="row"><button class="btn ghost" id="tSkip">${t("skip")}</button><button class="btn" id="tNext">${i===steps.length-1?t("done"):t("next")}</button></div>`);
-    $("#tSkip").onclick=()=>{localStorage.setItem("kts_tour_"+uid,"1");closeDlg()};
-    $("#tNext").onclick=()=>{if(i===steps.length-1){localStorage.setItem("kts_tour_"+uid,"1");closeDlg()}else{i++;show()}}};
-  show();
 }
 async function enablePush(){
   try{
@@ -495,7 +561,7 @@ async function enablePush(){
   }catch(e){toast(t("err"))}
 }
 
-/* ---------------- system status / settings ---------------- */
+/* ---------------- system / settings listeners ---------------- */
 db.ref("system/status").on("value",s=>{S.status=s.val()||{};renderPause()});
 db.ref("settings").on("value",s=>{S.settings=s.val()||{}});
 function renderPause(){
@@ -610,7 +676,7 @@ async function loadFeed(reset=true){
   if(feedCursor)q=db.ref("posts").orderByChild("publishedAt").endBefore(feedCursor).limitToLast(24);
   const snap=await q.get();const rows=Object.entries(snap.val()||{}).sort((a,b)=>b[1].publishedAt-a[1].publishedAt);
   if(reset)wrap.innerHTML="";
-  if(!rows.length&&reset){wrap.innerHTML=`<p class="muted">${t("feedEmpty")}</p>`;$("#feedMore").style.display="none";return}
+  if(!rows.length&&reset){wrap.innerHTML=`<div class="card" style="text-align:center;border-style:dashed"><p class="muted">${t("feedEmpty")}</p></div>`;$("#feedMore").style.display="none";return}
   rows.forEach(([pid,p])=>{feedCursor=p.publishedAt;
     const c=document.createElement("div");c.className="card post";
     c.innerHTML=`<div><span class="chip">${esc(p.code)}</span><span class="chip">${t("cat_"+p.category)}</span><span class="chip">${t("id_"+p.identity)}</span>${p.urgent?`<span class="chip warn">⚑</span>`:""}</div>
@@ -646,7 +712,7 @@ async function loadMine(){
   if(!S.user){wrap.innerHTML=`<a class="btn" href="login.html">${t("login")}</a>`;return}
   wrap.innerHTML=`<p class="muted">${t("loading")}</p>`;
   const rows=await myPosts();
-  if(!rows.length){wrap.innerHTML=`<p class="muted">${t("mineEmpty")}</p>`;return}
+  if(!rows.length){wrap.innerHTML=`<div class="card" style="text-align:center;border-style:dashed"><p class="muted">${t("mineEmpty")}</p></div>`;return}
   wrap.innerHTML="";
   rows.forEach(([pid,p])=>{
     const c=document.createElement("div");c.className="card";
@@ -654,7 +720,7 @@ async function loadMine(){
     c.innerHTML=`<div><span class="chip">${esc(p.code)}</span><span class="chip ${stCls}">${t("st_"+p.status)}</span><span class="chip">${t("cat_"+p.category)}</span></div>
      <h3 style="margin-top:8px">${esc(p.title)}</h3><div class="body clamp">${esc(p.body)}</div>
      <div class="muted" style="margin-top:6px">${t("submittedAt")}: ${new Date(p.createdAt).toLocaleString()}</div>
-     ${p.remark?`<div class="banner" style="margin-top:8px"><b>${t("remark")}:</b> ${esc(p.remark)}</div>`:""}
+     ${p.remark?`<div class="banner bad" style="margin-top:8px"><b>${t("remark")}:</b> ${esc(p.remark)}</div>`:""}
      <div class="row" style="margin-top:10px"><button class="btn ghost" data-a="edit">${t("edit")}</button><button class="btn danger" data-a="del">${p.status==="published"?t("takedown"):t("del")}</button></div>`;
     c.querySelector('[data-a="edit"]').onclick=()=>{
       if(["queued","publishing","update_queued","update_manual"].includes(p.status))return toast(t("st_"+p.status));
