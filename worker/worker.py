@@ -84,8 +84,8 @@ def render_card(sub, bg_url, W, H):
     bg = Image.alpha_composite(bg.convert("RGBA"), ov).convert("RGB")
     d = ImageDraw.Draw(bg)
 
-    fb = font("Inter-Bold.ttf", 46)
-    fs = font("Inter-Bold.ttf", 34)
+    fb = font("Inter.ttf", 46)
+    fs = font("Inter.ttf", 34)
     d.text((60, 54), "KTMC SECRETS", font=fb, fill=(255, 255, 255))
     d.text((60, 112), "#" + sub["category"].capitalize(), font=fs, fill=(160, 185, 235))
 
