@@ -139,14 +139,72 @@ function openNotifs(){
   let p=$("#notifPanel");
   if(!p){p=document.createElement("div");p.id="notifPanel";p.className="notifpanel card";document.body.appendChild(p)}
   const list=Object.entries(S.notifs).sort((a,b)=>b[1].ts-a[1].ts);
-  p.innerHTML=`<h3>${t("notifT")}</h3>
-    ${("Notification"in window)&&Notification.permission==="default"?`<div class="banner" style="margin-top:8px">${t("enableNotif")} <button class="btn ghost sm" id="npEnable">${t("enable")}</button></div>`:""}
-    ${list.length?list.map(([id,n])=>`<div class="card" style="padding:12px;${n.read?"opacity:.65":""}"><b>${esc(n.title)}</b><div class="muted">${new Date(n.ts).toLocaleString()}</div><div style="font-size:13px">${esc(n.body)}</div></div>`).join(""):`<p class="muted">${t("notifEmpty")}</p>`}
-    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="npRead">${t("markall")}</button><button class="btn sm" id="npClose">${t("close")}</button></div>`;
+  
+  p.innerHTML=`<h3 style="margin-bottom:12px;">${t("notifT")}</h3>
+    ${("Notification"in window)&&Notification.permission==="default"?`<div class="banner" style="margin-top:0; margin-bottom:12px;">${t("enableNotif")} <button class="btn ghost sm" id="npEnable">${t("enable")}</button></div>`:""}
+    <div class="notif-panel-scroll">
+    ${list.length?list.map(([id,n])=>`
+      <div class="card notif-item ${n.read?'':'unread'}" data-nid="${id}" style="padding:12px; margin-bottom:10px; box-shadow:none; border:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <b style="font-size:14px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(n.title)}</b>
+          ${!n.read ? '<span style="width:8px;height:8px;background:var(--ac);border-radius:50%;flex:none" title="Unread"></span>' : ''}
+        </div>
+        <div class="muted" style="font-size:11px; margin: 4px 0;">${new Date(n.ts).toLocaleString()}</div>
+        <div style="font-size:13px; color:var(--ink2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${esc(n.body)}</div>
+      </div>
+    `).join(""):`<p class="muted" style="text-align:center; padding:30px 10px;">${t("notifEmpty")}</p>`}
+    </div>
+    <div class="row" style="margin-top:12px; border-top:1px solid var(--line); padding-top:12px;">
+      <button class="btn ghost sm" id="npRead">${t("markall")}</button>
+      <button class="btn sm" id="npClose">${t("close")}</button>
+    </div>`;
+    
   p.classList.add("open");
+
   $("#npClose").onclick=()=>p.classList.remove("open");
   $("#npEnable")&&($("#npEnable").onclick=enablePush);
-  $("#npRead").onclick=async()=>{const up={};Object.entries(S.notifs).forEach(([id,n])=>{if(!n.read)up[`notifications/${S.user.uid}/${id}/read`]=true});if(Object.keys(up).length)await db.ref().update(up);p.classList.remove("open")};
+  $("#npRead").onclick=async()=>{
+    const up={};
+    Object.entries(S.notifs).forEach(([id,n])=>{if(!n.read)up[`notifications/${S.user.uid}/${id}/read`]=true});
+    if(Object.keys(up).length){
+      await db.ref().update(up);
+      toast(t("markall"));
+    }
+    p.classList.remove("open");
+  };
+
+  // ✨ 新增：點擊單一通知展開詳情並標記已讀
+  p.querySelectorAll(".notif-item").forEach(el => {
+    el.onclick = async () => {
+      const nid = el.dataset.nid;
+      const n = S.notifs[nid];
+      if(!n) return;
+
+      // 1. 彈出 Dialog 顯示完整內容
+      dialog(`
+        <h2 style="margin-bottom:8px; font-size:18px;">${esc(n.title)}</h2>
+        <div class="muted" style="margin-bottom:16px; font-size:12px; border-bottom:1px solid var(--line); padding-bottom:8px;">${new Date(n.ts).toLocaleString()}</div>
+        <p style="white-space:pre-wrap; line-height:1.65; font-size:14px; color:var(--ink2);">${esc(n.body)}</p>
+        <div class="row" style="margin-top:20px; justify-content:flex-end;">
+          <button class="btn sm" onclick="document.getElementById('dlg').close()">${t("close")}</button>
+        </div>
+      `);
+
+      // 2. 如果未讀，標記為已讀並更新 UI
+      if(!n.read) {
+        try {
+          await db.ref(`notifications/${S.user.uid}/${nid}/read`).set(true);
+          // 移除未讀樣式
+          el.classList.remove("unread");
+          el.style.opacity = "0.75";
+          const dot = el.querySelector('span[title="Unread"]');
+          if(dot) dot.remove();
+          // 更新頂部鈴鐺的 Badge
+          renderHeader();
+        } catch(e) { console.error("Mark read failed:", e); }
+      }
+    };
+  });
 }
 
 function dialog(html){let d=$("#dlg");if(!d){d=document.createElement("dialog");d.id="dlg";document.body.appendChild(d)}d.oncancel=null;d.innerHTML=html;if(!d.open)d.showModal();return d}
