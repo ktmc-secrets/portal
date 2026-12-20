@@ -515,7 +515,12 @@ function routeIndex(){
   if(hash==="mine")loadMine();
 }
 addEventListener("hashchange",routeIndex);
-
+// 將 Firebase 回傳的 Object 或 Array 統一轉為純圖片 URL 陣列
+function normalizeImages(imgs) {
+  if (!imgs) return [];
+  if (Array.isArray(imgs)) return imgs.filter(u => u && typeof u === 'string');
+  return Object.values(imgs).filter(u => u && typeof u === 'string');
+}
 let feedCursor=null;
 async function loadFeed(reset=true){
   const wrap=$("#feedList");if(!wrap)return;
@@ -530,7 +535,7 @@ async function loadFeed(reset=true){
     c.innerHTML=`<div><span class="chip">${esc(p.code)}</span><span class="chip">${t("cat_"+p.category)}</span><span class="chip">${t("id_"+p.identity)}</span>${p.urgent?`<span class="chip warn"><i class="dot"></i>${t("urgentShort")}</span>`:""}</div>
      <h3 style="margin-top:8px">${esc(p.title==="N/A"?"#ktmcsecrets"+p.code.replace("-","").slice(0,8):p.title)}</h3>
      <div class="body clamp">${esc(p.body)}</div>
-     ${p.images?.length?`<div class="imgs">${p.images.slice(0,9).map(u=>`<img loading="lazy" src="${esc(u)}" alt="">`).join("")}</div>`:""}
+     ${(() => { const postImgs = normalizeImages(p.images); return postImgs.length ? `<div class="imgs">${postImgs.slice(0,9).map(u=>`<img loading="lazy" src="${esc(u)}" alt="">`).join("")}</div>` : ""; })()}
      <div class="muted" style="margin-top:8px">${t("published")}: ${new Date(p.publishedAt).toLocaleString()} ${p.permalink?`· <a target="_blank" rel="noopener" href="${esc(p.permalink)}">${t("viewig")}</a>`:""}</div>`;
     c.querySelector(".body").onclick=e=>e.currentTarget.classList.toggle("clamp");
     wrap.appendChild(c)});
