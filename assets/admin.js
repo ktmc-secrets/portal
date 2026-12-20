@@ -203,7 +203,7 @@ zh:{
   "私隱查詢：「聯絡我們」頁或該頁所示電郵。"]
 }};
 const CATS={school:"#ktmcsecretsSchool",feelings:"#ktmcsecretsFeelings",family:"#ktmcsecretsFamily",searching:"#ktmcsecretsSearching",self:"#ktmcsecretsSelf",report:"#ktmcsecretsReport",friends:"#ktmcsecretsFriends",others:"#ktmcsecretsOthers"};
-const ERR={"auth/invalid-email":"errEmail","auth/user-disabled":"errDisabled","auth/user-not-found":"errCred","auth/wrong-password":"errCred","auth/invalid-credential":"errCred","auth/invalid-login-credentials":"errCred","auth/missing-password":"errCred","auth/missing-email":"errEmail","auth/email-already-in-use":"errEmailUsed","auth/weak-password":"errWeak","auth/too-many-requests":"errMany","auth/popup-closed-by-user":"errPopup","auth/cancelled-popup-request":"errPopup","auth/redirect-cancelled-by-user":"errPopup","auth/redirect-operation-pending":"errPopup","auth/account-exists-with-different-credential":"errExists","auth/credential-already-in-use":"errExists","auth/requires-recent-login":"errRecent","auth/operation-not-allowed":"errNotEnabled","auth/admin-restricted-operation":"errNotEnabled","auth/unauthorized-domain":"errDomain","auth/invalid-api-key":"errNetwork","auth/network-request-failed":"errNetwork","auth/invalid-verification-code":"errCode","auth/invalid-verification-id":"errCode","auth/code-expired":"errCode"};
+const ERR={"auth/invalid-email":"errEmail","auth/user-disabled":"errDisabled","auth/user-not-found":"errCred","auth/wrong-password":"errCred","auth/invalid-credential":"errCred","auth/invalid-login-credentials":"errCred","auth/missing-password":"errCred","auth/missing-email":"errEmail","auth/email-already-in-use":"errEmailUsed","auth/weak-password":"errWeak","auth/too-many-requests":"errMany","auth/popup-closed-by-user":"errPopup","auth/cancelled-popup-request":"errPopup","auth/redirect-cancelled-by-user":"errPopup","auth/redirect-operation-pending":"errPopup","auth/account-exists-with-different-credential":"errExists","auth/credential-already-in-use":"errExists","auth/requires-recent-login":"errRecent","auth/operation-not-allowed":"errNotEnabled","auth/admin-restricted-operation":"errNotEnabled","auth/unauthorized-domain":"errDomain","auth/invalid-api-key":"errNetwork","auth/network-request-failed":"errNetwork","auth/invalid-verification-code":"errCode","auth/invalid-verification-id":"errCode","auth/code-expired":"errCode","PERMISSION_DENIED":"err","WRITE_TOO_BIG":"err"};
 const errMsg=e=>t(ERR[e&&e.code]||"errGeneric");
 const IGNORE_REDIRECT=["auth/redirect-cancelled-by-user","auth/no-auth-event-yet","auth/redirect-operation-pending"];
 
@@ -245,9 +245,11 @@ function renderHeader(){
     let h=$("#top");
     if(!h){h=document.createElement("header");h.id="top";h.className="top";document.body.prepend(h)}
     const unread=Object.values(S.notifs).filter(n=>!n.read).length;
-    h.innerHTML=`<button class="iconbtn" id="menuBtn" aria-label="Menu">${ICON.menu}</button>
-     <div class="brand"><b>KTMC SECRETS</b><small>${esc(t("tag"))}</small></div>
-     <button class="iconbtn" id="bellBtn" aria-label="Notifications">${ICON.bell}${unread?`<span class="badge">${unread}</span>`:""}</button>`;
+    h.innerHTML=`<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7l11 11-7 7L3 10V3z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="bt"><b>KTMC Secrets</b><small>${esc(t("tag"))}</small></span></div>
+     <div class="actions">
+       <button class="iconbtn" id="bellBtn" aria-label="Notifications">${ICON.bell}${unread?`<span class="badge">${unread}</span>`:""}</button>
+       <button class="iconbtn" id="menuBtn" aria-label="Menu">${ICON.menu}</button>
+     </div>`;
     $("#menuBtn").onclick=openDrawer;$("#bellBtn").onclick=openNotifs;
   }
   let f=$("#foot");
@@ -598,7 +600,8 @@ async function submitPost(f){
   if(!tx.committed||tx.snapshot.val()==null)return toast(t("dailyFull"));
   const seq=tx.snapshot.val(),pid=`${day}-${String(seq).padStart(2,"0")}`,now=Date.now(),dh=await deviceHash();
   const sub={uid:u.uid,deviceHash:dh,code:pid+"A",day,seq,version:1,status:"pending",title:f.title.trim()||"N/A",body:f.body.trim(),category:f.category,identity:f.identity,urgent:f.urgent,allowFix:f.allowFix,createdAt:now,updatedAt:now};
-  const up={[`submissions/${pid}`]:sub,[`userSubmissions/${u.uid}/${pid}`]:true};
+  await db.ref(`submissions/${pid}`).set(sub);
+  const up={[`userSubmissions/${u.uid}/${pid}`]:true};
   f.images.forEach((dataUrl,i)=>up[`uploads/${pid}/${i}`]=dataUrl);
   let key=null,hash=null;
   if(u.isAnonymous){
@@ -608,7 +611,12 @@ async function submitPost(f){
     hash=await sha256(key);
     up[`keyIndex/${hash}`]={uid:u.uid,postId:pid,createdAt:now};
   }
-  await db.ref().update(up);
+  try{
+    await db.ref().update(up);
+  }catch(e){
+    await db.ref(`submissions/${pid}`).remove().catch(()=>{});
+    throw e;
+  }
   if(key){
     const ks=JSON.parse(localStorage.getItem("kts_keys")||"[]");ks.push({postId:pid,key});localStorage.setItem("kts_keys",JSON.stringify(ks));
     const d=dialog(`<h2>${t("okTitle")}</h2><p style="margin:8px 0">${t("okBody")} <b>${pid}A</b></p><h3 style="margin-top:12px">${t("keyTitle")}</h3><div class="key" style="margin:10px 0">${key}</div><p class="muted">${t("keyWarn")}</p><div class="row" style="margin-top:12px"><button class="btn ghost" id="kCopy">${t("copy")}</button><button class="btn" id="kClose">${t("close")}</button></div>`);
