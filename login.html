@@ -20,8 +20,8 @@
       <span data-lang="zh">以訪客身份繼續（匿名）</span><span data-lang="en" style="display:none">Continue as guest (anonymous)</span>
     </button>
 
-    <button class="glink" id="emailToggle"><span class="ar">▸</span>
-      <span data-lang="zh">電郵／密碼（含免密碼連結）</span><span data-lang="en" style="display:none">Email / password (incl. passwordless link)</span>
+    <button class="glink" id="emailToggle"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span data-lang="zh">電郵／密碼</span><span data-lang="en" style="display:none">Email / password (incl. passwordless link)</span>
     </button>
     <div class="gsec" id="emailBlock">
       <label data-i18n="email"></label><input id="lEmail" type="email" autocomplete="email">
@@ -36,7 +36,7 @@
       </div>
     </div>
 
-    <button class="glink" id="keyToggle"><span class="ar">▸</span>
+    <button class="glink" id="keyToggle"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       <span data-lang="zh">持有編輯密鑰？</span><span data-lang="en" style="display:none">Have an edit key?</span>
     </button>
     <div class="gsec" id="keyBlock">
@@ -61,8 +61,8 @@
   const setPill=()=>{pill.textContent=(S.prefs.lang==="zh")?"EN":"中"};
   setPill();
   pill.onclick=()=>{S.prefs.lang=(S.prefs.lang==="zh")?"en":"zh";savePrefs();applyI18n();setPill()};
-  const coll=(bId,sId)=>{const b=$(bId),s=$(sId),ar=b.querySelector(".ar");
-    b.onclick=()=>{const open=s.classList.toggle("open");ar.textContent=open?"▾":"▸"}};
+  const coll=(bId,sId)=>{const b=$(bId),s=$(sId);
+    b.onclick=()=>{s.classList.toggle("open");b.classList.toggle("open")}};
   coll("#emailToggle","#emailBlock");coll("#keyToggle","#keyBlock");
 })();
 </script>
