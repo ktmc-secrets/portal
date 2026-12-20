@@ -16,11 +16,17 @@ jobs:
           mkdir -p worker/fonts
           curl -L -o worker/fonts/Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
           curl -L -o worker/fonts/NotoSansTC.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf"
+      - name: Debug secrets
+        run: |
+          echo "FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL != '' && 'SET' || 'MISSING' }}"
+          echo "FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON != '' && 'SET' || 'MISSING' }}"
+          echo "GH_IMAGE_PAT: ${{ secrets.GH_IMAGE_PAT != '' && 'SET' || 'MISSING' }}"
+          echo "GH_IMAGE_REPO: ${{ secrets.GH_IMAGE_REPO != '' && 'SET' || 'MISSING' }}"
+          echo "SITE_URL: ${{ secrets.SITE_URL != '' && 'SET' || 'MISSING' }}"
       - run: python worker/worker.py
         env:
           FIREBASE_DB_URL:    ${{ secrets.FIREBASE_DB_URL }}
           FIREBASE_SA_JSON:   ${{ secrets.FIREBASE_SA_JSON }}
-          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
-          GH_PAT:             ${{ secrets.GH_IMAGE_PAT }}
+          GH_IMAGE_PAT:       ${{ secrets.GH_IMAGE_PAT }}
           GH_IMAGE_REPO:      ${{ secrets.GH_IMAGE_REPO }}
           SITE_URL:           ${{ secrets.SITE_URL }}
