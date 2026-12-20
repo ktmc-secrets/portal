@@ -1,13 +1,20 @@
-/* KTMC Secrets — shared core. Firebase compat SDK. No emojis; symbols only. */
+/* KTMC Secrets — shared core. Firebase compat SDK. No emojis; symbols only. Inter 400/700.
+   Sign-in: Google only (+ optional email/password & email-link) + anonymous guest. */
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth = firebase.auth(), db = firebase.database();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+auth.useDeviceLanguage();
+if (typeof USE_EMULATOR !== "undefined" && USE_EMULATOR) {
+  auth.useEmulator("http://127.0.0.1:9099");
+  db.useEmulator("127.0.0.1", 9000);
+}
+const EMAIL_ON = (typeof ENABLE_EMAIL_PASSWORD === "undefined") ? true : ENABLE_EMAIL_PASSWORD;
 
 /* ---------------- i18n ---------------- */
 const I18N = {
 en:{
  tag:"maryknoller's forum · not affiliated with school",
- home:"⌂ Home", feed:"◈ Feed", submit:"✎ Submit", mine:"▤ My Submissions", contact:"✉ Contact", terms:"§ Terms", privacy:"§ Privacy", settings:"⚙︎ Settings", admin:"⚙︎ Admin", logout:"⎋ Sign out", login:"▸ Sign in",
+ home:"⌂ Home", feed:"◈ Feed", submit:"✎ Submit", mine:"▤ My Submissions", contact:"✉ Contact", terms:"§ Terms", privacy:"§ Privacy", settings:"⚙︎ Settings", admin:"▦ Admin", logout:"⎋ Sign out", login:"▸ Sign in",
  paused:"The platform is paused", pausedWhy:"Reason",
  enableNotif:"Enable notifications to learn when your submission is approved or rejected.", enable:"Enable",
  feedEmpty:"No published posts yet.", more:"▾ Load more", viewig:"View on Instagram ↗", published:"Published",
@@ -31,32 +38,71 @@ en:{
  loginT:"Sign in to KTMC Secrets", loginWarn:"Use your PERSONAL account. NEVER use your school account — the platform is not affiliated with the school and school administrators may access school accounts.",
  guest:"▸ Continue as guest (anonymous)", guestHint:"Guests can submit, but need a generated key to edit/delete later.",
  email:"Email", pass:"Password", signin:"Sign in", signup:"Create account", reset:"Forgot password?", resetSent:"Reset email sent.",
- phone:"Phone number (+852…)", phoneHint:"Free plan: only 10 SMS per day — please prefer other methods.", sendCode:"Send code", code:"SMS code", verify:"Verify",
- oidc:"Custom provider (OIDC)", keyBoxT:"Have an edit key?", keyBoxH:"Paste the key you received as a guest to edit or delete that post from this device.", keyBtn:"▸ Unlock post", keyBad:"Key not found. Check for typos.",
+ emailLink:"Email link (passwordless)", emailLinkSent:"Sign-in link sent. Open it on this device; the email is also verified.", emailLinkNeed:"Enter your email first.",
+ verifyBanner:"Your email is not verified yet.", resend:"Resend verification", verifySent:"Verification email sent.",
+ mergeNote:"This Google account already exists. Signing in and merging your guest submissions…", mergeDone:"Guest submissions merged.",
+ keyBoxT:"Have an edit key?", keyBoxH:"Paste the key you received as a guest to edit or delete that post from this device.", keyBtn:"▸ Unlock post", keyBad:"Key not found. Check for typos.",
  deviceUsed:"This device already registered an account. One account per device — please sign in with the existing account instead.",
  banned:"This account or device is banned from the portal.",
+ errGeneric:"Sign-in failed. Check your details and try again.", errEmail:"That email address looks invalid.", errDisabled:"This account has been disabled.", errCred:"Email or password is incorrect.", errEmailUsed:"An account already exists with this email. Sign in instead.", errWeak:"Password too weak (min 6 characters).", errMany:"Too many attempts. Please wait a while and try again.", errPopup:"The sign-in window was closed. Try again.", errExists:"This email is registered with a different sign-in method. Use that method, or upgrade from guest to merge.", errRecent:"For security, please sign out, sign in again, then retry.", errNotEnabled:"This sign-in method is not enabled yet.", errNetwork:"Network error. Check your connection.",
  contactT:"✉ Contact us", contactIntro:"Questions about the platform, advice, complaints, privacy requests — everything is handled online.",
  type:"Type", advice:"Advice", complaint:"Complaint", takedownReq:"Post removal request", dataReq:"Personal data access / correction", other:"Other",
  msg:"Message", replyEmail:"Reply-to email (optional)", sendMsg:"▸ Send", contactOk:"Received. We reply by email or in-app notification.",
  takedownHint:"To remove a post about yourself: DM @ktmcsecrets on Instagram with your class, class number, the reason, and a photo of the BACK of your student ID. The ID image is used only for verification and deleted afterwards. Post authors can delete their own posts directly here.",
  notifT:"✦ Notifications", notifEmpty:"No notifications.", markall:"Mark all read",
  tourT:"Welcome to KTMC Secrets",
- tour1:"This is a student-run forum, not affiliated with the school. Sign in with a personal account (never your school account), or continue as a guest.",
+ tour1:"This is a student-run forum, not affiliated with the school. Sign in with a personal Google account (never your school account), or continue as a guest.",
  tour2:"To post: open '✎ Submit', choose identity and category, write a title and at least 25 characters, optionally add up to 9 images, then submit. You will get a code like 261220-01A. Guests also get a secret edit key — save it.",
  tour3:"To read: the '◈ Feed' tab shows published posts. '▤ My Submissions' lets you edit the context (version A→B→C…) or delete while pending. Title and images are locked because Instagram cannot edit them after posting.",
  tour4:"Theme: it switches automatically by your local time (light 07:00–19:00). To override: ☰ menu → ⚙︎ Settings → Theme.",
- tour5:"Language: ☰ menu → ⚙︎ Settings → Language (English / 繁體中文).",
+ tour5:"Language: ☰ menu → ︎ Settings → Language (English / 繁體中文). Auth emails follow this choice too.",
  tour6:"Notifications: the ✦ button at the top-right shows approval/rejection notices. Enable browser push so you know even when the tab is closed.",
  next:"▸ Next", skip:"Skip", done:"✓ Done",
  devMobile:"Mobile", devTablet:"Tablet", devDesktop:"Desktop", portrait:"Portrait", landscape:"Landscape",
  cat_school:"School", cat_feelings:"Feelings", cat_family:"Family", cat_searching:"Searching", cat_self:"Self", cat_report:"Report", cat_friends:"Friends", cat_others:"Others",
  id_student:"Student", id_alumni:"Alumni", id_staff:"Faculty / Staff", id_guest:"Guest",
  nApproved:"Submission approved", nRejected:"Submission rejected", nPublished:"Your post is live", nRemoved:"Your post was removed", nEdit:"Edit received",
- loading:"Loading…", err:"Something went wrong. Please try again."
+ loading:"Loading…", err:"Something went wrong. Please try again.",
+ policyT:"§ Terms & Privacy Policy", policyAgain:"Please confirm the policies again before this action.",
+ policySeen:"I have read and understand the above", policyAccept:"✓ Accept and continue", policyDecline:"✕ Decline",
+ policyDeclined:"You declined the policies. You have been signed out.", policyFull:"Read the full documents:",
+ policyH_terms:"Terms of Use & Disclaimer", policyH_rules:"Submission Rules", policyH_pics:"Personal Information Collection Statement", policyH_privacy:"Privacy Policy (summary)",
+ policyTerms:[
+  "The platform has the final right to decide whether to post a submission; anything mentioning illegal topics/information will not be posted.",
+  "The platform may edit submissions (typo fixes; sensitive words replaced with *).",
+  "Not affiliated with the school or other KTMC social-media accounts; owned and created by KTMC students, not by KTMC.",
+  "The platform bears no responsibility for any controversy arising from a post once published.",
+  "The Instagram DM inbox only answers questions about the platform.",
+  "All submissions represent neither the school nor the platform.",
+  "Once published, original image payloads and unnecessary identity links are removed from the review records (see retention).",
+  "New submissions are checked daily and posted within 3 days; urgent ones are reviewed first.",
+  "If duplicates are found (same text or same content in the admin team's view), only one is published.",
+  "One account per device; abusers will have their account and device banned.",
+  "Use a PERSONAL account, never your school account. Accounts are only for editing/deleting and notifications and are never published.",
+  "Only the context can be edited (version A→B→C…); title and images are locked because Instagram cannot edit them after posting. Edits to published posts are re-reviewed."],
+ policyRules:[
+  "No excessive pornography, violence, personal attacks or discriminatory text.",
+  "Sensitive words and profane language are replaced with *.",
+  "Images must not contain inappropriate language/imagery or obvious trolling.",
+  "Write at least 25 characters (max 2000). Type N/A if there is no specific title.",
+  "Up to 9 images, max 8 MB each (JPEG/PNG/WebP, auto-compressed); the title card takes the 10th carousel slot.",
+  "Code format YYMMDD-01A; the submission date and time are recorded.",
+  "Censoring covers profanity, slurs/discrimination, full names and abbreviations, sensitive and political topics."],
+ policyPics:[
+  "Your data is used to follow up submissions, manage your account (edit/delete/notifications only), handle enquiries/complaints/removal requests, and for the purposes stated on screen. Providing data is voluntary; guests may post anonymously.",
+  "Unless permitted or required by law, we will not disclose your data in a way that identifies you. Your account name, email and photo are never published.",
+  "Retention: rejected submissions 30 days; management records of published posts 90 days; notifications 30 days; verification ID photos 7 days. Guest keys are stored only as SHA-256 hashes and cannot be recovered.",
+  "Under the Personal Data (Privacy) Ordinance you may access or correct your data via the Contact page or email; electronic copies are free and we reply within 40 days. We are online-only: no paper forms or postal address."],
+ policyPrivacy:[
+  "Held: account records, submission records, device-feature hash and ban records, notifications, contact messages, removal-verification data.",
+  "Purposes: review/publish, author edit/delete, notifications, anti-abuse, handling requests.",
+  "Processors: Google Firebase, GitHub, Meta/Instagram. Data may be stored outside Hong Kong. No ad trackers; TLS in transit; least-privilege database rules.",
+  "Safeguards: admin access control, hashed keys, automatic expiry purges, storage monitoring that pauses the platform near the free limit.",
+  "Privacy enquiries: Contact page or the email shown there."]
 },
 zh:{
  tag:"maryknoller 的交流平台 · 與學校無關",
- home:"⌂ 主頁", feed:"◈ 帖文", submit:"✎ 投稿", mine:"▤ 我的投稿", contact:"✉ 聯絡我們", terms:"§ 使用條款", privacy:"§ 私隱政策", settings:"⚙︎ 設定", admin:"⚙︎ 管理", logout:"⎋ 登出", login:"▸ 登入",
+ home:"⌂ 主頁", feed:"◈ 帖文", submit:"✎ 投稿", mine:"▤ 我的投稿", contact:"✉ 聯絡我們", terms:"§ 使用條款", privacy:"§ 私隱政策", settings:"⚙︎ 設定", admin:"▦ 管理", logout:"⎋ 登出", login:"▸ 登入",
  paused:"平台已暫停", pausedWhy:"原因",
  enableNotif:"開啟通知，以得知你的投稿獲批准或被拒絕。", enable:"開啟",
  feedEmpty:"暫時未有已發佈帖文。", more:"▾ 載入更多", viewig:"在 Instagram 查看 ↗", published:"已發佈",
@@ -80,38 +126,80 @@ zh:{
  loginT:"登入 KTMC Secrets", loginWarn:"請使用個人帳戶。切勿使用學校帳戶 — 本平台與學校無關，學校管理員可能存取學校帳戶。",
  guest:"▸ 以訪客身份繼續（匿名）", guestHint:"訪客可以投稿，但日後需以系統產生的密鑰編輯／刪除。",
  email:"電郵", pass:"密碼", signin:"登入", signup:"建立帳戶", reset:"忘記密碼？", resetSent:"已寄出重設電郵。",
- phone:"電話號碼（+852…）", phoneHint:"免費計劃每日只有 10 個短訊額度 — 請優先使用其他方式。", sendCode:"發送驗證碼", code:"短訊驗證碼", verify:"驗證",
- oidc:"原生／自訂供應商（OIDC）", keyBoxT:"持有編輯密鑰？", keyBoxH:"貼上你以訪客身份投稿時取得的密鑰，即可在此裝置編輯或刪除該投稿。", keyBtn:"▸ 解鎖投稿", keyBad:"找不到密鑰，請檢查輸入。",
+ emailLink:"電郵連結登入（免密碼）", emailLinkSent:"已寄出登入連結，請在此裝置開啟；電郵同時完成驗證。", emailLinkNeed:"請先輸入電郵。",
+ verifyBanner:"你的電郵尚未驗證。", resend:"重新發送驗證", verifySent:"已寄出驗證電郵。",
+ mergeNote:"此 Google 帳戶已有帳戶。正在登入並合併你的訪客投稿…", mergeDone:"訪客投稿已合併。",
+ keyBoxT:"持有編輯密鑰？", keyBoxH:"貼上你以訪客身份投稿時取得的密鑰，即可在此裝置編輯或刪除該投稿。", keyBtn:"▸ 解鎖投稿", keyBad:"找不到密鑰，請檢查輸入。",
  deviceUsed:"此裝置已註冊帳戶。每部裝置只限一個帳戶 — 請改用現有帳戶登入。",
  banned:"此帳戶或裝置已被禁止使用本平台。",
+ errGeneric:"登入失敗，請檢查資料後再試。", errEmail:"電郵格式不正確。", errDisabled:"此帳戶已被停用。", errCred:"電郵或密碼不正確。", errEmailUsed:"此電郵已有帳戶，請直接登入。", errWeak:"密碼太弱（至少 6 位）。", errMany:"嘗試次數過多，請稍後再試。", errPopup:"登入視窗被關閉，請再試。", errExists:"此電郵已用其他登入方式註冊。請用該方式登入，或由訪客升級以合併。", errRecent:"為安全起見，請登出後重新登入，再試一次。", errNotEnabled:"此登入方式尚未啟用。", errNetwork:"網絡錯誤，請檢查連線。",
  contactT:"✉ 聯絡我們", contactIntro:"平台查詢、建議、投訴、私隱要求 — 全部於網上處理。",
  type:"類型", advice:"建議", complaint:"投訴", takedownReq:"要求移除帖文", dataReq:"查閱／改正個人資料", other:"其他",
  msg:"訊息", replyEmail:"回覆電郵（可選）", sendMsg:"▸ 送出", contactOk:"已收到。我們會以電郵或站內通知回覆。",
  takedownHint:"如要求移除涉及你的帖文：請在 Instagram 私訊 @ktmcsecrets，提供班別、學號、原因，並附上學生證背面相片。證件相片只作核實用途，核實後即刪除。投稿者本人可直接在本站刪除自己的帖文。",
  notifT:"✦ 通知", notifEmpty:"沒有通知。", markall:"全部標為已讀",
  tourT:"歡迎使用 KTMC Secrets",
- tour1:"本平台由學生營運，與學校無關。請以個人帳戶登入（切勿使用學校帳戶），或以訪客身份繼續。",
+ tour1:"本平台由學生營運，與學校無關。請以個人 Google 帳戶登入（切勿使用學校帳戶），或以訪客身份繼續。",
  tour2:"投稿：開啟「✎ 投稿」，選擇身份及類別，填寫標題及至少 25 字描述，可附加最多 9 張圖片，然後提交。你會取得如 261220-01A 的編號。訪客另會取得一條編輯密鑰 — 請保存。",
  tour3:"瀏覽：「◈ 帖文」顯示已發佈帖文。「▤ 我的投稿」讓你在審核期間編輯描述（版本 A→B→C…）或刪除。標題及圖片已鎖定，因為 Instagram 發佈後無法更改。",
  tour4:"主題：按你本地時間自動切換（07:00–19:00 淺色）。手動更改：☰ 選單 → ⚙︎ 設定 → 主題。",
- tour5:"語言：☰ 選單 → ⚙︎ 設定 → 語言（English／繁體中文）。",
+ tour5:"語言：☰ 選單 → ⚙︎ 設定 → 語言（English／繁體中文）。驗證電郵亦會跟隨此選擇。",
  tour6:"通知：右上角 ✦ 按鈕顯示批准／拒絕通知。開啟瀏覽器推送，即使關閉頁面也能收到。",
  next:"▸ 下一步", skip:"略過", done:"✓ 完成",
  devMobile:"手機", devTablet:"平板", devDesktop:"桌面", portrait:"直向", landscape:"橫向",
  cat_school:"校園", cat_feelings:"感情", cat_family:"家庭", cat_searching:"尋人", cat_self:"自我", cat_report:"投訴", cat_friends:"朋友", cat_others:"其他",
  id_student:"學生", id_alumni:"校友", id_staff:"教職人員", id_guest:"訪客",
  nApproved:"投稿已獲批准", nRejected:"投稿被拒絕", nPublished:"你的帖文已發佈", nRemoved:"你的帖文已移除", nEdit:"已收到編輯",
- loading:"載入中…", err:"發生錯誤，請再試。"
+ loading:"載入中…", err:"發生錯誤，請再試。",
+ policyT:"§ 使用條款及私隱政策", policyAgain:"進行此操作前，請再次確認條款。",
+ policySeen:"我已閱讀並明白上述內容", policyAccept:"✓ 接受並繼續", policyDecline:"✕ 不接受",
+ policyDeclined:"你已拒絕條款，並已被登出。", policyFull:"閱讀完整文件：",
+ policyH_terms:"使用條款及免責聲明", policyH_rules:"投稿規則", policyH_pics:"收集個人資料聲明", policyH_privacy:"私隱政策（摘要）",
+ policyTerms:[
+  "本平台對是否發佈投稿擁有最終決定權；涉及違法內容或資訊的投稿一律不予發佈。",
+  "本平台有權修改投稿（修正錯別字；以「*」代替敏感字眼）。",
+  "本平台與學校及其他 KTMC 社交媒體帳戶無關；由 KTMC 學生創立及營運，並非由學校擁有。",
+  "帖文一經發佈，本平台不會就其引起的爭議承擔任何責任。",
+  "Instagram 私訊收件箱只回覆與本平台有關的問題。",
+  "所有投稿內容不代表學校或本平台立場。",
+  "投稿一經發佈，圖片原始檔及不必要的識別連結會從審核紀錄中移除（見保留時間）。",
+  "新投稿每日檢查，於 3 天內發佈；優先處理者先審。",
+  "如發現重複投稿（相同文字或團隊認為內容相同），只發佈其中一則。",
+  "每部裝置只限一個帳戶；濫用者會被封禁帳戶及裝置。",
+  "請使用個人帳戶，切勿使用學校帳戶。帳戶只作編輯／刪除及通知用途，絕不會公開。",
+  "只有描述可以編輯（版本 A→B→C…）；標題及圖片因 Instagram 發佈後無法更改而鎖定。已發佈帖文的編輯須重新審核。"],
+ policyRules:[
+  "投稿不能含有過度色情、暴力、人身攻擊和歧視成分的文字。",
+  "敏感字眼和不雅語言會以「*」代替。",
+  "圖片不能含有不雅用語、圖像或明顯惡搞成份。",
+  "請至少寫 25 字（上限 2000 字）；如沒有特定標題請打 N/A。",
+  "圖片最多 9 張，每張上限 8MB（JPEG/PNG/WebP，自動壓縮）；標題圖佔第 10 個輪播位置。",
+  "編號格式 YYMMDD-01A；提交日期及時間會被記錄。",
+  "文字刪改範圍：不雅語言、侮辱及歧視字眼、全名及姓名縮寫、敏感及政治議題。"],
+ policyPics:[
+  "你的資料用來跟進投稿、管理帳戶（僅作編輯／刪除及通知）、處理查詢／投訴／移除要求，及／或熒幕上所述用途。提供資料全屬自願；訪客可匿名投稿。",
+  "除非法例容許或規定，我們不會以足以辨識你身分的方式披露資料。帳戶姓名、電郵及相片絕不會公開。",
+  "保留時間：被拒投稿 30 天；已發佈帖文管理紀錄 90 天；通知 30 天；核實證件相片 7 天。訪客密鑰只以 SHA-256 雜湊儲存，無法還原。",
+  "根據《個人資料（私隱）條例》，你可透過「聯絡我們」頁或電郵查閱／改正資料；電子副本免費，40 天內回覆。本組織純屬網上運作，不設紙本表格或郵寄地址。"],
+ policyPrivacy:[
+  "持有：帳戶紀錄、投稿紀錄、裝置特徵雜湊及封禁紀錄、通知、聯絡訊息、移除核實資料。",
+  "用途：審核／發佈、投稿者編輯／刪除、通知、防濫用、處理要求。",
+  "處理者：Google Firebase、GitHub、Meta／Instagram。資料可能儲存於香港境外。無廣告追蹤；傳輸以 TLS 加密；資料庫採最小權限規則。",
+  "保障：管理員權限管制、密鑰雜湊、自動清除過期資料、接近免費儲存上限時自動暫停平台。",
+  "私隱查詢：「聯絡我們」頁或該頁所示電郵。"]
 }};
 const CATS={school:"#ktmcsecretsSchool",feelings:"#ktmcsecretsFeelings",family:"#ktmcsecretsFamily",searching:"#ktmcsecretsSearching",self:"#ktmcsecretsSelf",report:"#ktmcsecretsReport",friends:"#ktmcsecretsFriends",others:"#ktmcsecretsOthers"};
+const ERR={"auth/invalid-email":"errEmail","auth/user-disabled":"errDisabled","auth/user-not-found":"errCred","auth/wrong-password":"errCred","auth/invalid-credential":"errCred","auth/invalid-login-credentials":"errCred","auth/missing-password":"errCred","auth/missing-email":"errEmail","auth/email-already-in-use":"errEmailUsed","auth/weak-password":"errWeak","auth/too-many-requests":"errMany","auth/popup-closed-by-user":"errPopup","auth/cancelled-popup-request":"errPopup","auth/account-exists-with-different-credential":"errExists","auth/credential-already-in-use":"errExists","auth/requires-recent-login":"errRecent","auth/operation-not-allowed":"errNotEnabled","auth/network-request-failed":"errNetwork"};
+const errMsg=e=>t(ERR[e&&e.code]||"errGeneric");
 
-/* ---------------- state / prefs / device / theme ---------------- */
+/* ---------------- state / helpers ---------------- */
 const S={user:null,isAdmin:false,prefs:JSON.parse(localStorage.getItem("kts_prefs")||"{}"),status:{},settings:{},device:{},notifs:{}};
 const t=k=>(I18N[S.prefs.lang||"en"][k]??I18N.en[k]??k);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 const toast=m=>{const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)};
 const sha256=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+const randHex=async n=>{const b=crypto.getRandomValues(new Uint8Array(n));return[...b].map(x=>x.toString(16).padStart(2,"0")).join("")};
 const savePrefs=()=>{localStorage.setItem("kts_prefs",JSON.stringify(S.prefs));if(S.user)db.ref(`users/${S.user.uid}/prefs`).set(S.prefs).catch(()=>{})};
 
 function detectDevice(){
@@ -133,6 +221,7 @@ setInterval(applyTheme,60000);
 
 function applyI18n(){
   document.documentElement.lang=S.prefs.lang==="zh"?"zh-Hant":"en";
+  if(S.prefs.lang)auth.languageCode=S.prefs.lang==="zh"?"zh-TW":"en";
   document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   document.querySelectorAll("[data-lang]").forEach(e=>e.style.display=(e.dataset.lang===(S.prefs.lang||"en"))?"":"none");
@@ -158,13 +247,33 @@ function openDrawer(){
     d=document.createElement("nav");d.id="drawer";d.className="drawer";document.body.appendChild(d);
     sc=document.createElement("div");sc.id="scrim";sc.className="scrim";document.body.appendChild(sc);sc.onclick=closeDrawer;
   }
-  const u=S.user;
-  d.innerHTML=`<h2 style="margin-bottom:10px">☰ KTMC Secrets</h2>
-   <a href="index.html">${t("home")}</a><a href="index.html#feed">${t("feed")}</a><a href="index.html#submit">${t("submit")}</a>
-   <a href="index.html#mine">${t("mine")}</a><a href="contact.html">${t("contact")}</a><a href="terms.html">${t("terms")}</a><a href="privacy.html">${t("privacy")}</a>
-   ${S.isAdmin?`<a href="admin.html">${t("admin")}</a>`:""}
-   <button class="link" id="dSettings">${t("settings")}</button>
-   ${u?`<button class="link" id="dLogout">${t("logout")}</button>`:`<a href="login.html">${t("login")}</a>`}`;
+  const u=S.user,page=document.body.dataset.page,hash=location.hash||"#feed";
+  const act=href=>{
+    if(page==="index")return href==="index.html#"+hash.slice(1)?" on":"";
+    return href===page+".html"?" on":"";
+  };
+  const item=(href,ic,key)=>`<a href="${href}" class="${act(href)}"><span class="ic">${ic}</span><span>${t(key)}</span></a>`;
+  const btn=(id,ic,key)=>`<button class="link" id="${id}"><span class="ic">${ic}</span><span>${t(key)}</span></button>`;
+  d.innerHTML=`<h2>☰ KTMC Secrets</h2>
+   <div>
+     ${item("index.html#feed","⌂","home")}
+     ${item("index.html#feed","◈","feed")}
+     ${item("index.html#submit","✎","submit")}
+     ${item("index.html#mine","▤","mine")}
+   </div>
+   <div class="dsep"></div>
+   <div>
+     ${item("contact.html","✉","contact")}
+     ${item("terms.html","§","terms")}
+     ${item("privacy.html","§","privacy")}
+   </div>
+   <div class="grow"></div>
+   <div class="dsep"></div>
+   <div>
+     ${S.isAdmin?item("admin.html","▦","admin"):""}
+     ${btn("dSettings","⚙︎","settings")}
+     ${u?btn("dLogout","⎋","logout"):item("login.html","▸","login")}
+   </div>`;
   $("#dSettings").onclick=()=>{closeDrawer();openSettings()};
   if(u)$("#dLogout").onclick=async()=>{await auth.signOut();location.href="login.html"};
   d.classList.add("open");sc.classList.add("show");
@@ -186,9 +295,36 @@ function openNotifs(){
 }
 
 /* ---------------- dialogs ---------------- */
-function dialog(html){let d=$("#dlg");if(!d){d=document.createElement("dialog");d.id="dlg";document.body.appendChild(d)}d.innerHTML=html;if(!d.open)d.showModal();return d}
+function dialog(html){let d=$("#dlg");if(!d){d=document.createElement("dialog");d.id="dlg";document.body.appendChild(d)}d.oncancel=null;d.innerHTML=html;if(!d.open)d.showModal();return d}
 const closeDlg=()=>$("#dlg")?.close();
+function promptDialog(label,type){
+  return new Promise(res=>{
+    const d=dialog(`<h2>${esc(label)}</h2><input id="pdIn" type="${type||"text"}" style="margin-top:10px"><div class="row" style="margin-top:12px"><button class="btn ghost" id="pdNo">${t("cancel")}</button><button class="btn" id="pdOk">${t("confirm")}</button></div>`);
+    d.oncancel=e=>{e.preventDefault();closeDlg();res(null)};
+    $("#pdNo").onclick=()=>{closeDlg();res(null)};
+    $("#pdOk").onclick=()=>{const v=$("#pdIn").value;closeDlg();res(v||null)};
+  });
+}
 
+/* ---------------- policy acceptance ---------------- */
+const POLICY_SECTIONS=[["policyH_terms","policyTerms"],["policyH_rules","policyRules"],["policyH_pics","policyPics"],["policyH_privacy","policyPrivacy"]];
+function showPolicy(opts){
+  const d=dialog(`<h2>${t("policyT")}</h2>
+   ${opts.reconfirm?`<p class="muted" style="margin-top:6px">${t("policyAgain")}</p>`:""}
+   <div style="max-height:44dvh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;font-size:.88rem">
+     ${POLICY_SECTIONS.map(([h,k])=>`<h3 style="margin:10px 0 6px">${t(h)}</h3><ul style="padding-left:18px">${t(k).map(x=>`<li style="margin-bottom:5px">${esc(x)}</li>`).join("")}</ul>`).join("")}
+   </div>
+   <p class="muted">${t("policyFull")} <a href="terms.html" target="_blank" rel="noopener">${t("terms")} ↗</a> · <a href="privacy.html" target="_blank" rel="noopener">${t("privacy")} ↗</a></p>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="polSeen" style="width:auto"><span>${t("policySeen")}</span></label>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" id="polNo">${t("policyDecline")}</button><button class="btn" id="polYes" disabled>${t("policyAccept")}</button></div>`);
+  d.oncancel=e=>{e.preventDefault();closeDlg();opts.onDecline&&opts.onDecline()};
+  $("#polSeen").onchange=e=>{$("#polYes").disabled=!e.target.checked};
+  $("#polYes").onclick=async()=>{try{await db.ref(`users/${S.user.uid}/policyAccept`).set({v:POLICY_VERSION,ts:Date.now(),seen:true})}catch(_){}closeDlg();opts.onAccept&&opts.onAccept()};
+  $("#polNo").onclick=()=>{closeDlg();opts.onDecline&&opts.onDecline()};
+}
+function confirmPolicy(){return new Promise(res=>showPolicy({reconfirm:true,onAccept:()=>res(true),onDecline:()=>res(false)}))}
+
+/* ---------------- settings dialog ---------------- */
 function openSettings(){
   const u=S.user,dv=S.device;
   const keys=JSON.parse(localStorage.getItem("kts_keys")||"[]");
@@ -208,13 +344,14 @@ function openSettings(){
   $("#setTheme").onchange=e=>{S.prefs.theme=e.target.value;savePrefs();applyTheme()};
   $("#setNotif").onclick=enablePush;
   $("#setClose").onclick=closeDlg;
-  if(u?.isAnonymous){const g=$("#upg");PROVIDERS.slice(0,6).forEach(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>upgradeAnon(id);g.appendChild(b)})}
-  if(u)$("#setDel").onclick=async()=>{if(!confirm(t("deleteAccWarn")))return;try{await db.ref(`users/${u.uid}`).remove();await u.delete();location.href="login.html"}catch(e){toast(t("err")+" ("+e.code+")")}};
+  if(u?.isAnonymous){const g=$("#upg");PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>upgradeAnon(id);g.appendChild(b)})}
+  if(u)$("#setDel").onclick=deleteAccount;
 }
 
-/* ---------------- auth ---------------- */
-const PROVIDERS=[["google.com","Google"],["facebook.com","Facebook"],["apple.com","Apple"],["github.com","GitHub"],["microsoft.com","Microsoft"],["twitter.com","Twitter"],["yahoo.com","Yahoo"]];
-const providerFor=id=>{const p=id==="google.com"?new firebase.auth.GoogleAuthProvider():new firebase.auth.OAuthProvider(id);if(id==="google.com")p.setCustomParameters({prompt:"select_account"});return p};
+/* ---------------- auth: Google only + optional email + guest ---------------- */
+const PROVIDERS=[["google.com","Google"]];
+const providerFor=id=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});return p};
+const isMobile=()=>S.device.type==="mobile";
 
 async function deviceHash(){
   let h=localStorage.getItem("kts_dev");
@@ -227,27 +364,112 @@ async function claimDeviceIfNeeded(user){
   const fresh=Math.abs(new Date(user.metadata.creationTime)-new Date(user.metadata.lastSignInTime))<60000;
   if(snap.exists()&&snap.val()!==user.uid){
     if(fresh){try{await user.delete()}catch(_){await auth.signOut()}toast(t("deviceUsed"));return false}
-    return true; // existing account signing in on a claimed device: allowed
+    return true;
   }
-  if(!snap.exists()){try{await db.ref(`deviceClaims/${h}`).set(user.uid)}catch(_){/* race: someone claimed first */const again=await db.ref(`deviceClaims/${h}`).get();if(again.exists()&&again.val()!==user.uid&&fresh){try{await user.delete()}catch(_){}toast(t("deviceUsed"));return false}}}
+  if(!snap.exists()){
+    try{await db.ref(`deviceClaims/${h}`).set(user.uid)}catch(_){
+      const again=await db.ref(`deviceClaims/${h}`).get();
+      if(again.exists()&&again.val()!==user.uid&&fresh){try{await user.delete()}catch(_){}toast(t("deviceUsed"));return false}
+    }
+  }
   return true;
 }
+async function signInProvider(id){
+  const p=providerFor(id);
+  try{
+    if(isMobile()){await auth.signInWithRedirect(p);return}
+    await auth.signInWithPopup(p);location.href="index.html";
+  }catch(e){
+    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/cancelled-popup-request"].includes(e.code)){await auth.signInWithRedirect(p)}
+    else toast(errMsg(e));
+  }
+}
+async function completeMerge(cred,fromUid,token){
+  const res=await auth.signInWithCredential(cred);
+  await db.ref(`mergeClaims/${token}`).set({fromUid,toUid:res.user.uid,ts:Date.now(),status:"open"});
+  localStorage.removeItem("kts_merge");
+  toast(t("mergeNote"));
+}
+async function upgradeAnon(id){
+  const anon=S.user,p=providerFor(id);
+  const startMerge=async()=>{const token=await randHex(32);await db.ref(`mergeRequests/${anon.uid}`).set({token,ts:Date.now()});return token};
+  try{
+    if(isMobile()){
+      const token=await startMerge();
+      localStorage.setItem("kts_merge",JSON.stringify({fromUid:anon.uid,token}));
+      await anon.linkWithRedirect(p);return;
+    }
+    await anon.linkWithPopup(p);toast("✓");closeDlg();afterAuth(auth.currentUser);
+  }catch(e){
+    if(e.code==="auth/credential-already-in-use"||e.code==="auth/account-exists-with-different-credential"){
+      if(!e.credential)return toast(errMsg(e));
+      const token=await startMerge();
+      try{await completeMerge(e.credential,anon.uid,token)}catch(e2){toast(errMsg(e2))}
+    }else if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){
+      const token=await startMerge();
+      localStorage.setItem("kts_merge",JSON.stringify({fromUid:anon.uid,token}));
+      await anon.linkWithRedirect(p);
+    }else toast(errMsg(e));
+  }
+}
+async function reauth(user){
+  const pid=user.providerData[0]?.providerId;
+  if(pid==="password"){
+    const pw=await promptDialog(t("pass"),"password");
+    if(!pw)throw{code:"auth/requires-recent-login"};
+    await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,pw));
+  }else{
+    await user.reauthenticateWithPopup(providerFor(pid));
+  }
+}
+async function deleteAccount(){
+  const u=S.user;if(!u)return;
+  if(!confirm(t("deleteAccWarn")))return;
+  const doDelete=async()=>{await db.ref(`users/${u.uid}`).remove().catch(()=>{});await u.delete();location.href="login.html"};
+  try{await doDelete()}
+  catch(e){
+    if(e.code==="auth/requires-recent-login"){
+      try{await reauth(u);await doDelete()}catch(e2){toast(errMsg(e2))}
+    }else toast(errMsg(e));
+  }
+}
+
+/* ---------------- auth state ---------------- */
 async function afterAuth(user){
   if(!user){S.user=null;S.isAdmin=false;S.notifs={};renderHeader();route();return}
   if(await db.ref(`banned/${user.uid}`).get().then(s=>s.exists())||await db.ref(`bannedDevices/${await deviceHash()}`).get().then(s=>s.exists())){await auth.signOut();toast(t("banned"));return}
   if(!(await claimDeviceIfNeeded(user)))return;
   S.user=user;
+  const pa=(await db.ref(`users/${user.uid}/policyAccept`).get()).val();
+  if(!pa||pa.v!==POLICY_VERSION){
+    showPolicy({reconfirm:false,
+      onAccept:()=>finishAuth(user),
+      onDecline:async()=>{
+        const fresh=Math.abs(new Date(user.metadata.creationTime)-new Date(user.metadata.lastSignInTime))<60000;
+        try{if(fresh||user.isAnonymous)await user.delete();else await auth.signOut()}catch(_){try{await auth.signOut()}catch(__){}}
+        toast(t("policyDeclined"));location.href="login.html";
+      }});
+    return;
+  }
+  finishAuth(user);
+}
+async function finishAuth(user){
   const h=await deviceHash();
   const uref=db.ref(`users/${user.uid}`);
   const us=(await uref.get()).val()||{};
-  await uref.update({provider:user.isAnonymous?"anonymous":(user.providerData[0]?.providerId||"password"),email:user.email||null,name:user.displayName||null,createdAt:us.createdAt||Date.now(),lastSeen:Date.now(),deviceHash:us.deviceHash||h});
+  await uref.update({provider:user.isAnonymous?"anonymous":(user.providerData[0]?.providerId||"password"),email:user.email||null,name:user.displayName||null,emailVerified:!!user.emailVerified,createdAt:us.createdAt||Date.now(),lastSeen:Date.now(),deviceHash:us.deviceHash||h});
   if(us.prefs){S.prefs={...S.prefs,...us.prefs};localStorage.setItem("kts_prefs",JSON.stringify(S.prefs))}
   S.isAdmin=(await db.ref(`admins/${user.uid}`).get()).exists();
   applyTheme();applyI18n();
   db.ref(`notifications/${user.uid}`).orderByChild("ts").limitToLast(50).on("value",s=>{S.notifs=s.val()||{};renderHeader()});
+  if(document.body.dataset.page==="login"){location.href="index.html";return}
   if(!localStorage.getItem("kts_lang_"+user.uid)&&!S.prefs.lang){pickLanguageThen(()=>tour(user.uid))}
   else if(!localStorage.getItem("kts_tour_"+user.uid)){tour(user.uid)}
   if("Notification"in window&&Notification.permission==="default"){const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("enableNotif")} <button class="btn ghost" id="bnEnable">${t("enable")}</button>`;$("main").prepend(b);$("#bnEnable").onclick=async()=>{await enablePush();b.remove()}}
+  if(EMAIL_ON&&user.email&&!user.emailVerified&&user.providerData[0]?.providerId==="password"){
+    const b=document.createElement("div");b.className="banner";b.innerHTML=`${t("verifyBanner")} <button class="btn ghost" id="bnVerify">${t("resend")}</button>`;$("main").prepend(b);
+    $("#bnVerify").onclick=async()=>{try{await user.sendEmailVerification();toast(t("verifySent"))}catch(e){toast(errMsg(e))}};
+  }
   route();
 }
 function pickLanguageThen(next){
@@ -301,6 +523,7 @@ const dayStr=(d=new Date())=>String(d.getFullYear()).slice(2)+String(d.getMonth(
 
 async function submitPost(f){
   const u=S.user;if(!u)return location.href="login.html";
+  if(!(await confirmPolicy()))return;
   if(f.body.trim().length<25)return toast(t("min25"));
   const day=dayStr();
   const tx=await db.ref(`counters/${day}`).transaction(v=>{const n=(v||0)+1;return n<=99?n:undefined});
@@ -327,7 +550,6 @@ async function submitPost(f){
     dialog(`<h2>${t("okTitle")} ✓</h2><p style="margin:8px 0">${t("okBody")} <b>${pid}A</b></p><p class="muted">${t("okWait")}</p><div class="row" style="margin-top:12px"><button class="btn" onclick="document.getElementById('dlg').close()">${t("close")}</button></div>`);
   }
 }
-
 async function myPosts(){
   const u=S.user;if(!u)return[];
   const own=(await db.ref(`userSubmissions/${u.uid}`).get()).val()||{};
@@ -344,13 +566,16 @@ async function myPosts(){
   return out.sort((a,b)=>b[1].createdAt-a[1].createdAt);
 }
 async function editPost(pid,sub,newBody){
+  if(!(await confirmPolicy()))return;
   if(newBody.trim().length<25)return toast(t("min25"));
+  if(newBody.trim()===sub.body)return toast(t("err"));
   if(sub.version>=26)return toast(t("err"));
   const v=sub.version+1,status=sub.status==="published"?"update_queued":"pending";
-  await db.ref(`submissions/${pid}`).update({body:newBody.trim(),version:v,code:sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v),status,updatedAt:Date.now(),remark:firebase.database.ServerValue.DELETE});
+  await db.ref(`submissions/${pid}`).update({body:newBody.trim(),version:v,code:sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v),status,updatedAt:Date.now(),remark:null});
   toast(t("editSaved")+" "+sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v));
 }
 async function deletePost(pid,sub){
+  if(!(await confirmPolicy()))return;
   if(!confirm(t("delConfirm")))return;
   if(sub.status==="published"){
     await db.ref("takedowns").push({uid:S.user.uid,postId:pid,ts:Date.now(),status:"open"});
@@ -412,7 +637,7 @@ function initSubmit(){
   form.onsubmit=async e=>{e.preventDefault();
     $("#fSend").disabled=true;
     try{await submitPost({title:$("#fTitle").value,body:$("#fBody").value,category:$("#fCat").value,identity:$("#fId").value,urgent:$("#fUrgent").checked,allowFix:$("#fTypo").checked,images:imgs});form.reset();imgs=[];drawThumbs();$("#bodyCount").textContent="0 / 2000"}
-    catch(err){toast(t("err"))}
+    catch(err){toast(errMsg(err)||t("err"))}
     $("#fSend").disabled=false;
   };
 }
@@ -443,31 +668,50 @@ async function loadMine(){
 }
 
 /* ---------------- login page ---------------- */
-let recaptcha=null,confirmResult=null;
 function initLogin(){
   if($("#loginBox").dataset.ready)return;$("#loginBox").dataset.ready="1";
-  auth.getRedirectResult().catch(()=>{});
+  auth.getRedirectResult().then(async r=>{
+    const mi=JSON.parse(localStorage.getItem("kts_merge")||"null");
+    if(r&&r.user&&mi){localStorage.removeItem("kts_merge");await db.ref(`mergeRequests/${mi.fromUid}`).remove().catch(()=>{})}
+  }).catch(async e=>{
+    const mi=JSON.parse(localStorage.getItem("kts_merge")||"null");
+    if(mi&&(e.code==="auth/credential-already-in-use"||e.code==="auth/account-exists-with-different-credential")&&e.credential){
+      try{await completeMerge(e.credential,mi.fromUid,mi.token)}catch(e2){toast(errMsg(e2))}
+    }else if(e.code)toast(errMsg(e));
+  });
+  if(EMAIL_ON&&auth.isSignInWithEmailLink(window.location.href)){
+    (async()=>{
+      let email=localStorage.getItem("kts_link_email");
+      if(!email)email=await promptDialog(t("email"),"email");
+      if(!email)return;
+      try{
+        await auth.signInWithEmailLink(email,window.location.href);
+        localStorage.removeItem("kts_link_email");
+        history.replaceState(null,"",location.pathname);
+      }catch(e){toast(errMsg(e))}
+    })();
+  }
   const grid=$("#provGrid");
   PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>signInProvider(id);grid.appendChild(b)});
-  if(S.settings.oidc?.providerId){const b=document.createElement("button");b.type="button";b.textContent=t("oidc");b.onclick=()=>signInProvider(S.settings.oidc.providerId);grid.appendChild(b)}
-  $("#guestBtn").onclick=async()=>{try{await auth.signInAnonymously();location.href="index.html"}catch(_){toast(t("err"))}};
-  $("#emailSignin").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("#lEmail").value,$("#lPass").value);location.href="index.html"}catch(e){toast(e.code)}};
-  $("#emailSignup").onclick=async()=>{try{await auth.createUserWithEmailAndPassword($("#lEmail").value,$("#lPass").value);location.href="index.html"}catch(e){toast(e.code)}};
-  $("#emailReset").onclick=async()=>{try{await auth.sendPasswordResetEmail($("#lEmail").value);toast(t("resetSent"))}catch(e){toast(e.code)}};
-  $("#phoneSend").onclick=async()=>{try{recaptcha=recaptcha||new firebase.auth.RecaptchaVerifier("recaptcha",{size:"invisible"},auth);confirmResult=await auth.signInWithPhoneNumber($("#lPhone").value,recaptcha);$("#phoneCodeRow").style.display=""}catch(e){toast(e.code);recaptcha?.render?.().then(id=>grecaptcha.reset(id)).catch(()=>{})}};
-  $("#phoneVerify").onclick=async()=>{try{await confirmResult.confirm($("#lCode").value);location.href="index.html"}catch(e){toast(e.code)}};
-  $("#keyBtn").onclick=unlockByKey;
-}
-async function signInProvider(id){
-  try{await auth.signInWithPopup(providerFor(id));location.href="index.html"}
-  catch(e){
-    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/cancelled-popup-request"].includes(e.code)){await auth.signInWithRedirect(providerFor(id))}
-    else toast(e.code);
+  $("#guestBtn").onclick=async()=>{try{await auth.signInAnonymously()}catch(e){toast(errMsg(e))}};
+  if(!EMAIL_ON){$("#emailBlock").style.display="none"}
+  else{
+    $("#emailSignin").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("#lEmail").value,$("#lPass").value)}catch(e){toast(errMsg(e))}};
+    $("#emailSignup").onclick=async()=>{
+      try{const r=await auth.createUserWithEmailAndPassword($("#lEmail").value,$("#lPass").value);await r.user.sendEmailVerification().catch(()=>{})}
+      catch(e){toast(errMsg(e))}
+    };
+    $("#emailReset").onclick=async()=>{try{await auth.sendPasswordResetEmail($("#lEmail").value);toast(t("resetSent"))}catch(e){toast(errMsg(e))}};
+    $("#emailLink").onclick=async()=>{
+      const email=$("#lEmail").value.trim();
+      if(!email)return toast(t("emailLinkNeed"));
+      try{
+        await auth.sendSignInLinkToEmail(email,{url:SITE_URL+"login.html",handleCodeInApp:true});
+        localStorage.setItem("kts_link_email",email);toast(t("emailLinkSent"));
+      }catch(e){toast(errMsg(e))}
+    };
   }
-}
-async function upgradeAnon(id){
-  try{await S.user.linkWithPopup(providerFor(id));toast("✓");closeDlg();afterAuth(auth.currentUser)}
-  catch(e){toast(e.code==="auth/credential-already-in-use"?t("deviceUsed"):e.code)}
+  $("#keyBtn").onclick=unlockByKey;
 }
 async function unlockByKey(){
   const raw=$("#keyInput").value.trim().toUpperCase().replace(/\s/g,"");
@@ -502,6 +746,6 @@ function initContact(){
 /* ---------------- boot ---------------- */
 detectDevice();applyTheme();applyI18n();renderHeader();
 auth.onAuthStateChanged(afterAuth);
-if(document.body.dataset.page==="index"){routeIndex()}
-if(document.body.dataset.page==="contact"){initContact()}
-if(document.body.dataset.page==="login"){initLogin()}
+if(document.body.dataset.page==="index")routeIndex();
+if(document.body.dataset.page==="contact")initContact();
+if(document.body.dataset.page==="login")initLogin();
