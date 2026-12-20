@@ -78,11 +78,8 @@ function buildFrontendKit(p) {
   const codeTag = "#ktmcsecrets" + p.day + String(p.seq).padStart(2,"0");
   const caption = `${body}\n\n${catTag} #ktmcsecrets ${codeTag}\nNo. ${p.code}`;
   
-  // 處理圖片 (相容 Array 或 Object)
-  let imgs = p.images || [];
-  if (!Array.isArray(imgs)) {
-    imgs = Object.values(imgs).filter(v => v);
-  }
+  // 使用 normalizeImages 確保一定是 Array
+  const imgs = normalizeImages(p.images);
   
   return { caption, images: imgs };
 }
@@ -95,17 +92,17 @@ function kitPanel(pid,p){
     <h3>${L("kit")}</h3><p class="muted">${L("hint")}</p>
     <label>${L("caption")}</label><textarea readonly style="min-height:120px">${esc(kit.caption)}</textarea>
     <button class="btn ghost sm" data-copy style="margin-top:6px">${L("copy")}</button>
-    <div class="thumbs" style="margin-top:10px">
+        <div class="thumbs" style="margin-top:10px">
       ${kit.images.map((url, i) => `
-        <div class="th" style="width:110px;height:110px">
-          <img src="${esc(url)}">
-          <div class="muted" style="font-size:.7rem">${L("img")} ${i+1}</div>
-          <a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(url)}" style="padding:2px 6px;font-size:.7rem;position:static;width:auto;height:auto;border-radius:6px">${L("open")}</a>
+        <div class="th" style="width:120px;height:auto;display:flex;flex-direction:column;gap:4px;">
+          <img src="${esc(url)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;" class="admin-thumb-img">
+          <div class="muted" style="font-size:.7rem;text-align:center;">${L("img")} ${i+1}</div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn ghost sm" data-dl="${i}" style="padding:4px 6px;font-size:.7rem;flex:1;min-width:0;">${L("save")}</button>
+            <a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(url)}" style="padding:4px 6px;font-size:.7rem;flex:1;min-width:0;text-align:center;">${L("open")}</a>
+          </div>
         </div>
       `).join("")}
-    </div>
-    <div class="row" style="margin-top:10px">
-      ${p.status==="update_manual"?`<button class="btn" data-app>${L("markApp")}</button>`:`<button class="btn" data-pub>${L("markPub")}</button>`}
     </div>
   </div>`;
 }
@@ -115,6 +112,24 @@ function wireKit(c,pid,p){
   
   const cp=c.querySelector("[data-copy]");
   if(cp)cp.onclick=()=>{navigator.clipboard.writeText(kit.caption);toast(L("copied"))};
+  
+  // 綁定 Download (Save) 按鈕的事件，使用 fetch 強制下載跨域圖片
+  const dlImgs = kit.images.map((u, i) => ({u, n: `img${i+1}`}));
+  c.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
+    const idx = +b.dataset.dl;
+    if(dlImgs[idx]?.u) {
+      toast("Downloading...");
+      saveImg(dlImgs[idx].u, `${pid}-${dlImgs[idx].n}.jpg`);
+    }
+  });
+
+  // 讓 Admin 後台的縮圖也能點擊放大 (复用前台的 Lightbox)
+  c.querySelectorAll(".admin-thumb-img").forEach(img => {
+    img.onclick = (e) => {
+      e.stopPropagation();
+      if(typeof showLightbox === 'function') showLightbox(img.src);
+    };
+  });
   
   const pb=c.querySelector("[data-pub]");
   if(pb)pb.onclick=async()=>{
