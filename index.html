@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KTMC Secrets</title>
+<link rel="icon" href="assets/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head>
+<body data-page="index"><main>
+  <div class="tabs">
+    <button id="tb-feed" onclick="location.hash='feed'" data-i18n="feed">◈ Feed</button>
+    <button id="tb-submit" onclick="location.hash='submit'" data-i18n="submit">✎ Submit</button>
+    <button id="tb-mine" onclick="location.hash='mine'" data-i18n="mine">▤ My Submissions</button>
+  </div>
+
+  <section id="tab-feed"><div id="feedList" class="grid"></div>
+    <button class="btn ghost" id="feedMore" onclick="loadFeed(false)" data-i18n="more">▾ Load more</button></section>
+
+  <section id="tab-submit" style="display:none"><div class="card">
+    <h1 data-i18n="submit">✎ Submit</h1>
+    <div class="banner" style="margin-top:10px" data-i18n="privacyNote"></div>
+    <form id="submitForm">
+      <div class="row">
+        <div><label data-i18n="identity">Identity</label><select id="fId">
+          <option value="student" data-i18n="id_student">Student</option><option value="alumni" data-i18n="id_alumni">Alumni</option>
+          <option value="staff" data-i18n="id_staff">Faculty / Staff</option><option value="guest" data-i18n="id_guest">Guest</option></select></div>
+        <div><label data-i18n="category">Category</label><select id="fCat">
+          <option value="school" data-i18n="cat_school">School</option><option value="feelings" data-i18n="cat_feelings">Feelings</option>
+          <option value="family" data-i18n="cat_family">Family</option><option value="searching" data-i18n="cat_searching">Searching</option>
+          <option value="self" data-i18n="cat_self">Self</option><option value="report" data-i18n="cat_report">Report</option>
+          <option value="friends" data-i18n="cat_friends">Friends</option><option value="others" data-i18n="cat_others">Others</option></select></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fUrgent" style="width:auto"><span data-i18n="urgent">Urgent</span></label>
+      <label data-i18n="titleF">Title</label><input id="fTitle" maxlength="120" data-i18n-ph="titlePh" required>
+      <label data-i18n="bodyF">Context</label><textarea id="fBody" maxlength="2000" data-i18n-ph="bodyPh" required></textarea>
+      <div class="muted" id="bodyCount">0 / 2000</div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fTypo" style="width:auto" checked><span data-i18n="typofix">Allow typo fixes</span></label>
+      <label data-i18n="imagesF">Images</label><input type="file" id="fImgs" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="muted" data-i18n="imgHint"></p><div class="thumbs" id="thumbs"></div>
+      <button class="btn" id="fSend" type="submit" style="margin-top:14px" data-i18n="send">▸ Submit</button>
+    </form>
+  </div></section>
+
+  <section id="tab-mine" style="display:none"><div id="mineList"></div></section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="firebase-config.js"></script><script src="assets/app.js"></script>
+</body></html>
