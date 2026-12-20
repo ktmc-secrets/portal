@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · KTMC Secrets</title>
+<link rel="icon" href="assets/icon.svg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css"></head>
+<body data-page="admin"><main>
+<div id="adminGate" class="card"><p class="muted">Checking admin access…</p></div>
+<div id="adminApp" style="display:none">
+  <div class="tabs">
+    <button data-t="queue" class="on">▤ Queue</button><button data-t="published">◈ Published</button>
+    <button data-t="tickets">✉ Tickets</button><button data-t="bans">⊘ Bans</button>
+    <button data-t="settings">⚙︎ Settings</button><button data-t="system">◉ System</button>
+  </div>
+  <div id="adm-queue"></div><div id="adm-published" style="display:none"></div>
+  <div id="adm-tickets" style="display:none"></div><div id="adm-bans" style="display:none"></div>
+  <div id="adm-settings" style="display:none"></div><div id="adm-system" style="display:none"></div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="firebase-config.js"></script><script src="assets/app.js"></script><script src="assets/admin.js"></script>
+</body></html>
