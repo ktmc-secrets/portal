@@ -6,14 +6,12 @@
 <body data-page="login"><main>
 <div class="card" id="loginBox" style="max-width:780px;margin:0 auto">
   <div class="row" style="justify-content:flex-end;margin-bottom:8px">
-    <button class="btn ghost" onclick="S.prefs.lang='en';savePrefs();applyI18n()">English</button>
-    <button class="btn ghost" onclick="S.prefs.lang='zh';savePrefs();applyI18n()">繁體中文</button>
+    <button class="btn ghost sm" onclick="S.prefs.lang='en';savePrefs();applyI18n()">English</button>
+    <button class="btn ghost sm" onclick="S.prefs.lang='zh';savePrefs();applyI18n()">繁體中文</button>
   </div>
   <h1 data-i18n="loginT">Sign in</h1>
   <div class="banner bad" style="margin-top:10px"><b>⚠︎</b> <span data-i18n="loginWarn"></span></div>
-
   <div class="providers" id="provGrid" style="margin-top:12px"></div>
-
   <div id="emailBlock">
     <label data-i18n="email">Email</label><input id="lEmail" type="email" autocomplete="email">
     <label data-i18n="pass">Password</label><input id="lPass" type="password" autocomplete="current-password">
@@ -25,10 +23,8 @@
     </div>
     <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
   </div>
-
   <button class="btn" id="guestBtn" style="width:100%" data-i18n="guest">▸ Continue as guest</button>
   <p class="muted" style="margin-top:6px" data-i18n="guestHint"></p>
-
   <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
   <h2 data-i18n="keyBoxT">Have an edit key?</h2>
   <p class="muted" data-i18n="keyBoxH"></p>
