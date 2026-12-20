@@ -640,6 +640,31 @@ function initContact(){
   };
 }
 
+// ---- Lightbox (圖片點擊放大功能) ----
+function showLightbox(url) {
+  let lb = $("#lightbox");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "lightbox";
+    lb.className = "lightbox";
+    lb.onclick = () => lb.classList.remove("show"); // 點擊背景關閉
+    document.body.appendChild(lb);
+  }
+  lb.innerHTML = `<img src="${esc(url)}" alt="Preview">`;
+  lb.classList.add("show");
+}
+
+// 全域點擊監聽 (Event Delegation)：自動攔截所有縮圖的點擊事件
+document.addEventListener('click', function(e) {
+  // 判斷點擊的是否為 Admin Queue 的縮圖、Kit 的縮圖、或前台 Feed 的圖片
+  if (e.target.matches('.thumbs .th img, .post .imgs img, .card.post img')) {
+    e.preventDefault();
+    e.stopPropagation(); // 避免觸發外層的展開/收合事件
+    const src = e.target.src;
+    if (src) showLightbox(src);
+  }
+});
+
 detectDevice();applyTheme();applyI18n();renderHeader();
 auth.onAuthStateChanged(afterAuth);
 if(document.body.dataset.page==="index")routeIndex();
