@@ -11,7 +11,7 @@ from google.auth.transport.requests import Request as GRequest
 
 DB   = os.environ["FIREBASE_DB_URL"].rstrip("/")
 REPO = os.environ["GH_IMAGE_REPO"]; BRANCH = os.environ.get("GH_BRANCH","main")
-GH   = {"Authorization":"Bearer "+os.environ["GH_PAT"],"Accept":"application/vnd.github+json"}
+GH   = {"Authorization":"Bearer "+os.environ["GH_IMAGE_PAT"],"Accept":"application/vnd.github+json"}
 SITE = os.environ.get("SITE_URL","")
 NOW  = int(time.time()*1000)
 SCOPES=["https://www.googleapis.com/auth/firebase.database","https://www.googleapis.com/auth/userinfo.email","https://www.googleapis.com/auth/cloud-platform"]
