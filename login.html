@@ -20,28 +20,27 @@
       <span data-lang="zh">以訪客身份繼續（匿名）</span><span data-lang="en" style="display:none">Continue as guest (anonymous)</span>
     </button>
 
-    <button class="glink" id="emailToggle"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      <span data-lang="zh">電郵／密碼</span><span data-lang="en" style="display:none">Email / password</span>
+    <!-- Username / Email Toggle -->
+    <button class="glink" id="credToggle"><span class="ar">▸</span>
+      <span data-lang="zh">帳號密碼登入</span><span data-lang="en" style="display:none">Username / Email Login</span>
     </button>
+    
     <div class="gsec" id="emailBlock">
-      <label data-i18n="email"></label><input id="lEmail" type="email" autocomplete="email">
-      <label data-i18n="pass"></label><input id="lPass" type="password" autocomplete="current-password">
+      <!-- Username Input (New!) -->
+      <label id="usernameLabel" data-i18n="username">Username</label>
+      <input id="lUsername" type="text" autocomplete="username" placeholder="Enter username or email">
+      
+      <label data-i18n="pass">Password</label>
+      <input id="lPass" type="password" autocomplete="current-password">
+      
       <div class="row" style="margin-top:10px">
-        <button class="btn sm" id="emailSignin" data-i18n="signin"></button>
-        <button class="btn ghost sm" id="emailSignup" data-i18n="signup"></button>
-        <button class="btn ghost sm" id="emailReset" data-i18n="reset"></button>
+        <button class="btn sm" id="emailSignin" data-i18n="signin">Sign in</button>
+        <button class="btn ghost sm" id="emailSignup" data-i18n="signup">Create account</button>
       </div>
-    </div>
-
-    <button class="glink" id="keyToggle"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      <span data-lang="zh">持有編輯密鑰？</span><span data-lang="en" style="display:none">Have an edit key?</span>
-    </button>
-    <div class="gsec" id="keyBlock">
-      <p class="muted" data-i18n="keyBoxH"></p>
       <div class="row" style="margin-top:8px">
-        <input id="keyInput" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
-        <button class="btn sm" id="keyBtn" data-i18n="keyBtn"></button>
+        <button class="btn ghost sm" id="emailReset" data-i18n="reset">Forgot?</button>
       </div>
+      <p class="muted" style="margin-top:8px;font-size:11px;" data-i18n="usernameHint">You can use either your username or email to sign in.</p>
     </div>
 
     <p class="gfoot" data-i18n="loginWarn"></p>
@@ -58,9 +57,16 @@
   const setPill=()=>{pill.textContent=(S.prefs.lang==="zh")?"EN":"中"};
   setPill();
   pill.onclick=()=>{S.prefs.lang=(S.prefs.lang==="zh")?"en":"zh";savePrefs();applyI18n();setPill()};
-  const coll=(bId,sId)=>{const b=$(bId),s=$(sId);
-    b.onclick=()=>{s.classList.toggle("open");b.classList.toggle("open")}};
-  coll("#emailToggle","#emailBlock");coll("#keyToggle","#keyBlock");
+  
+  // Toggle credential section
+  const credBtn = document.getElementById("credToggle");
+  const credSec = document.getElementById("emailBlock");
+  if(credBtn && credSec){
+    credBtn.onclick = () => {
+      credSec.classList.toggle("open");
+      credBtn.classList.toggle("open");
+    };
+  }
 })();
 </script>
 </body></html>
