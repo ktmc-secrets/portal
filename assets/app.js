@@ -27,180 +27,18 @@ const ICON={
 
 const I18N = {
 en:{
- tag:"maryknoller's forum · not affiliated with school",
- home:"Home", feed:"Feed", submit:"Submit", mine:"My Submissions", contact:"Contact", terms:"Terms", privacy:"Privacy", settings:"Settings", admin:"Admin", logout:"Sign out", login:"Sign in",
- paused:"The platform is paused", pausedWhy:"Reason",
- enableNotif:"Enable notifications to learn when your submission is approved or rejected.", enable:"Enable",
- feedEmpty:"No published posts yet.", more:"Load more", viewig:"View on Instagram", published:"Published", urgentShort:"Urgent",
- identity:"Identity", category:"Category", urgent:"Urgent (priority review)", titleF:"Title (shown on the Instagram title card)", titlePh:"Type a title, or N/A to show the hashtag number instead",
- bodyF:"Context (25–2000 characters)", bodyPh:"Write at least 25 characters…", typofix:"Allow the team to fix typos",
- imagesF:"Images (optional)", imgHint:"Up to 9 images · JPEG/PNG/WebP · max 8 MB each · auto-compressed. The title card takes the 10th carousel slot. Images and title cannot be changed after submitting (Instagram limitation).",
- privacyNote:"Your account is used ONLY for editing/deleting and notifications. Your name, email and photo are never published. Please use a PERSONAL account — never your school account.",
- send:"Submit", min25:"Please write at least 25 characters.", dailyFull:"Today's submission slots (99) are full. Please try tomorrow.",
- okTitle:"Submission received", okBody:"Your code is", okWait:"New submissions are checked daily and posted within 3 days.",
- keyTitle:"Your edit key — save it now", keyWarn:"As a guest you cannot edit or delete from 'My Submissions' on another device. This key is the ONLY way to manage this post elsewhere. We store only its hash and cannot recover it. Tip: sign in with a personal account to avoid keys.",
- copy:"Copy", copied:"Copied", close:"Close", cancel:"Cancel", confirm:"Confirm",
- mineEmpty:"Nothing here yet. Submit something, or unlock a guest post with its key on the sign-in page.",
- edit:"Edit context", del:"Delete", locked:"Title and images are locked (Instagram cannot edit them after posting). Only the context can be edited; each edit raises the version letter.",
- submittedAt:"Submitted", remark:"Admin remark", save:"Save and re-submit",
- delConfirm:"Delete this submission permanently?", takedown:"Request takedown", takedownSent:"Takedown request sent. The team will process it.",
- editSaved:"Edit saved. New version:", st_pending:"Pending review", st_queued:"Approved · awaiting manual post", st_publishing:"Publishing…", st_published:"Published", st_rejected:"Rejected", st_update_queued:"Edit queued", st_update_manual:"Edit awaiting manual apply", st_error:"Processing error", st_failed:"Failed",
- settingsT:"Settings", lang:"Language", theme:"Theme", auto:"Auto (by local time)", light:"Light", dark:"Dark",
- themeHint:"Auto: light 07:00–19:00, dark otherwise, based on your device clock.",
- notifSet:"Browser notifications", device:"Detected device", account:"Account", anon:"Guest (anonymous)", upgrade:"Upgrade guest to a real account (keeps your submissions):",
- keys:"Guest keys stored on this device", nokeys:"None", deleteAcc:"Delete my account", deleteAccWarn:"This deletes your sign-in. Published posts stay online; pending ones become unmanageable. Continue?",
- tourReplay:"Replay guide",
- loginT:"Sign in to KTMC Secrets", loginWarn:"Use your PERSONAL account. NEVER use your school account — the platform is not affiliated with the school and school administrators may access school accounts.",
- guest:"Continue as guest (anonymous)", guestHint:"Guests can submit, but need a generated key to edit/delete later.",
- email:"Email", pass:"Password", signin:"Sign in", signup:"Create account", reset:"Forgot password?", resetSent:"Reset email sent.",
- verifyBanner:"Your email is not verified yet.", resend:"Resend verification", verifySent:"Verification email sent.",
- mergeNote:"This Google account already exists. Signing in and merging your guest submissions…", mergeDone:"Guest submissions merged.",
- keyBoxT:"Have an edit key?", keyBoxH:"Paste the key you received as a guest to edit or delete that post from this device.", keyBtn:"Unlock post", keyBad:"Key not found. Check for typos.",
- deviceUsed:"This device already registered an account. One account per device — please sign in with the existing account instead.",
- banned:"This account or device is banned from the portal.",
- errGeneric:"Sign-in failed. Check your details and try again.", errEmail:"That email address looks invalid.", errDisabled:"This account has been disabled.", errCred:"Email or password is incorrect.", errEmailUsed:"An account already exists with this email. Sign in instead.", errWeak:"Password too weak (min 6 characters).", errMany:"Too many attempts. Please wait a while and try again.", errPopup:"The sign-in window was closed or blocked. Try again.", errExists:"This email is registered with a different sign-in method. Use that method, or upgrade from guest to merge.", errRecent:"For security, please sign out, sign in again, then retry.", errNotEnabled:"This sign-in method is not enabled in Firebase Console yet.", errNetwork:"Network error. Check your connection.", errDomain:"This domain is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.", errCode:"Verification code invalid or expired.",
- contactT:"Contact us", contactIntro:"Questions about the platform, advice, complaints, privacy requests — everything is handled online.",
- type:"Type", advice:"Advice", complaint:"Complaint", takedownReq:"Post removal request", dataReq:"Personal data access / correction", other:"Other",
- msg:"Message", replyEmail:"Reply-to email (optional)", sendMsg:"Send", contactOk:"Received. We reply by email or in-app notification.",
- takedownHint:"To remove a post about yourself: DM @ktmcsecrets on Instagram with your class, class number, the reason, and a photo of the BACK of your student ID. The ID image is used only for verification and deleted afterwards. Post authors can delete their own posts directly here.",
- notifT:"Notifications", notifEmpty:"No notifications.", markall:"Mark all read",
- gMenu:"Welcome! The menu button at the top-left opens navigation: pages, settings, sign out. Use a PERSONAL account — never your school account.",
- gDrawer:"Everything lives in this drawer: Feed, Submit, My Submissions, Contact, Terms, Privacy, Settings.",
- gSubmit:"To post: title + at least 25 characters + up to 9 images, then Submit. You get a code like 261220-01A. Guests also get a secret edit key — save it.",
- gFeed:"The Feed shows published posts. Tap a post body to expand or collapse it.",
- gMine:"My Submissions: edit the context (version A→B→C…), delete while pending, or request takedown after publishing. Title & images stay locked.",
- gBell:"The notifications button at the top-right shows approval / rejection notices. Open it to enable browser push.",
- gSettings:"Settings: Theme (auto by local time, or force light/dark) and Language (EN / 繁中). Replay this guide here anytime.",
- next:"Next", skip:"Skip", done:"Done",
- devMobile:"Mobile", devTablet:"Tablet", devDesktop:"Desktop", portrait:"Portrait", landscape:"Landscape",
- cat_school:"School", cat_feelings:"Feelings", cat_family:"Family", cat_searching:"Searching", cat_self:"Self", cat_report:"Report", cat_friends:"Friends", cat_others:"Others",
- id_student:"Student", id_alumni:"Alumni", id_staff:"Faculty / Staff", id_guest:"Guest",
- nApproved:"Submission approved", nRejected:"Submission rejected", nPublished:"Your post is live", nRemoved:"Your post was removed", nEdit:"Edit received",
- loading:"Loading…", err:"Something went wrong. Please try again.",
- policyT:"Terms & Privacy Policy", policyAgain:"Please confirm the policies again before this action.",
- policySeen:"I have read and understand the above", policyAccept:"Accept and continue", policyDecline:"Decline",
- policyDeclined:"You declined the policies. You have been signed out.", policyFull:"Read the full documents:",
- policyH_terms:"Terms of Use & Disclaimer", policyH_rules:"Submission Rules", policyH_pics:"Personal Information Collection Statement", policyH_privacy:"Privacy Policy (summary)",
- policyTerms:[
-  "The platform has the final right to decide whether to post a submission; anything mentioning illegal topics/information will not be posted.",
-  "The platform may edit submissions (typo fixes; sensitive words replaced with *).",
-  "Not affiliated with the school or other KTMC social-media accounts; owned and created by KTMC students, not by KTMC.",
-  "The platform bears no responsibility for any controversy arising from a post once published.",
-  "The Instagram DM inbox only answers questions about the platform.",
-  "All submissions represent neither the school nor the platform.",
-  "Once published, original image payloads and unnecessary identity links are removed from the review records (see retention).",
-  "New submissions are checked daily and posted within 3 days; urgent ones are reviewed first.",
-  "If duplicates are found (same text or same content in the admin team's view), only one is published.",
-  "One account per device; abusers will have their account and device banned.",
-  "Use a PERSONAL account, never your school account. Accounts are only for editing/deleting and notifications and are never published.",
-  "Only the context can be edited (version A→B→C…); title and images are locked because Instagram cannot edit them after posting. Edits to published posts are re-reviewed."],
- policyRules:[
-  "No excessive pornography, violence, personal attacks or discriminatory text.",
-  "Sensitive words and profane language are replaced with *.",
-  "Images must not contain inappropriate language/imagery or obvious trolling.",
-  "Write at least 25 characters (max 2000). Type N/A if there is no specific title.",
-  "Up to 9 images, max 8 MB each (JPEG/PNG/WebP, auto-compressed); the title card takes the 10th carousel slot.",
-  "Code format YYMMDD-01A; the submission date and time are recorded.",
-  "Censoring covers profanity, slurs/discrimination, full names and abbreviations, sensitive and political topics."],
- policyPics:[
-  "Your data is used to follow up submissions, manage your account (edit/delete/notifications only), handle enquiries/complaints/removal requests, and for the purposes stated on screen. Providing data is voluntary; guests may post anonymously.",
-  "Unless permitted or required by law, we will not disclose your data in a way that identifies you. Your account name, email and photo are never published.",
-  "Retention: rejected submissions 30 days; management records of published posts 90 days; notifications 30 days; verification ID photos 7 days. Guest keys are stored only as SHA-256 hashes and cannot be recovered.",
-  "Under the Personal Data (Privacy) Ordinance you may access or correct your data via the Contact page or email; electronic copies are free and we reply within 40 days. We are online-only: no paper forms or postal address."],
- policyPrivacy:[
-  "Held: account records, submission records, device-feature hash and ban records, notifications, contact messages, removal-verification data.",
-  "Purposes: review/publish, author edit/delete, notifications, anti-abuse, handling requests.",
-  "Processors: Google Firebase, GitHub, Meta/Instagram. Data may be stored outside Hong Kong. No ad trackers; TLS in transit; least-privilege database rules.",
-  "Safeguards: admin access control, hashed keys, automatic expiry purges, storage monitoring that pauses the platform near the free limit.",
-  "Privacy enquiries: Contact page or the email shown there."]
+ tag:"maryknoller's forum · not affiliated with school", home:"Home", feed:"Feed", submit:"Submit", mine:"My Submissions", contact:"Contact", terms:"Terms", privacy:"Privacy", settings:"Settings", admin:"Admin", logout:"Sign out", login:"Sign in", paused:"The platform is paused", pausedWhy:"Reason", enableNotif:"Enable notifications to learn when your submission is approved or rejected.", enable:"Enable", feedEmpty:"No published posts yet.", more:"Load more", viewig:"View on Instagram", published:"Published", urgentShort:"Urgent", identity:"Identity", category:"Category", urgent:"Urgent (priority review)", titleF:"Title (shown on the Instagram title card)", titlePh:"Type a title, or N/A to show the hashtag number instead", bodyF:"Context (25–2000 characters)", bodyPh:"Write at least 25 characters…", typofix:"Allow the team to fix typos", imagesF:"Images (optional)", imgHint:"Up to 9 images · JPEG/PNG/WebP · max 8 MB each · auto-compressed. The title card takes the 10th carousel slot. Images and title cannot be changed after submitting (Instagram limitation).", privacyNote:"Your account is used ONLY for editing/deleting and notifications. Your name, email and photo are never published. Please use a PERSONAL account — never your school account.", send:"Submit", min25:"Please write at least 25 characters.", dailyFull:"Today's submission slots (99) are full. Please try tomorrow.", okTitle:"Submission received", okBody:"Your code is", okWait:"New submissions are checked daily and posted within 3 days.", keyTitle:"Your edit key — save it now", keyWarn:"As a guest you cannot edit or delete from 'My Submissions' on another device. This key is the ONLY way to manage this post elsewhere. We store only its hash and cannot recover it. Tip: sign in with a personal account to avoid keys.", copy:"Copy", copied:"Copied", close:"Close", cancel:"Cancel", confirm:"Confirm", mineEmpty:"Nothing here yet. Submit something, or unlock a guest post with its key on the sign-in page.", edit:"Edit context", del:"Delete", locked:"Title and images are locked (Instagram cannot edit them after posting). Only the context can be edited; each edit raises the version letter.", submittedAt:"Submitted", remark:"Admin remark", save:"Save and re-submit", delConfirm:"Delete this submission permanently?", takedown:"Request takedown", takedownSent:"Takedown request sent. The team will process it.", editSaved:"Edit saved. New version:", st_pending:"Pending review", st_queued:"Approved · awaiting manual post", st_publishing:"Publishing…", st_published:"Published", st_rejected:"Rejected", st_update_queued:"Edit queued", st_update_manual:"Edit awaiting manual apply", st_error:"Processing error", st_failed:"Failed", settingsT:"Settings", lang:"Language", theme:"Theme", auto:"Auto (by local time)", light:"Light", dark:"Dark", themeHint:"Auto: light 07:00–19:00, dark otherwise, based on your device clock.", notifSet:"Browser notifications", device:"Detected device", account:"Account", anon:"Guest (anonymous)", upgrade:"Upgrade guest to a real account (keeps your submissions):", keys:"Guest keys stored on this device", nokeys:"None", deleteAcc:"Delete my account", deleteAccWarn:"This deletes your sign-in. Published posts stay online; pending ones become unmanageable. Continue?", tourReplay:"Replay guide", loginT:"Sign in to KTMC Secrets", loginWarn:"Use your PERSONAL account. NEVER use your school account — the platform is not affiliated with the school and school administrators may access school accounts.", guest:"Continue as guest (anonymous)", guestHint:"Guests can submit, but need a generated key to edit/delete later.", email:"Email", pass:"Password", signin:"Sign in", signup:"Create account", reset:"Forgot password?", resetSent:"Reset email sent.", verifyBanner:"Your email is not verified yet.", resend:"Resend verification", verifySent:"Verification email sent.", mergeNote:"This Google account already exists. Signing in and merging your guest submissions…", mergeDone:"Guest submissions merged.", keyBoxT:"Have an edit key?", keyBoxH:"Paste the key you received as a guest to edit or delete that post from this device.", keyBtn:"Unlock post", keyBad:"Key not found. Check for typos.", deviceUsed:"This device already registered an account. One account per device — please sign in with the existing account instead.", banned:"This account or device is banned from the portal.", errGeneric:"Sign-in failed. Check your details and try again.", errEmail:"That email address looks invalid.", errDisabled:"This account has been disabled.", errCred:"Email or password is incorrect.", errEmailUsed:"An account already exists with this email. Sign in instead.", errWeak:"Password too weak (min 6 characters).", errMany:"Too many attempts. Please wait a while and try again.", errPopup:"The sign-in window was closed or blocked. Try again.", errExists:"This email is registered with a different sign-in method. Use that method, or upgrade from guest to merge.", errRecent:"For security, please sign out, sign in again, then retry.", errNotEnabled:"This sign-in method is not enabled in Firebase Console yet.", errNetwork:"Network error. Check your connection.", errDomain:"This domain is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.", errCode:"Verification code invalid or expired.", contactT:"Contact us", contactIntro:"Questions about the platform, advice, complaints, privacy requests — everything is handled online.", type:"Type", advice:"Advice", complaint:"Complaint", takedownReq:"Post removal request", dataReq:"Personal data access / correction", other:"Other", msg:"Message", replyEmail:"Reply-to email (optional)", sendMsg:"Send", contactOk:"Received. We reply by email or in-app notification.", takedownHint:"To remove a post about yourself: DM @ktmcsecrets on Instagram with your class, class number, the reason, and a photo of the BACK of your student ID. The ID image is used only for verification and deleted afterwards. Post authors can delete their own posts directly here.", notifT:"Notifications", notifEmpty:"No notifications.", markall:"Mark all read", gMenu:"Welcome! The menu button at the top-left opens navigation: pages, settings, sign out. Use a PERSONAL account — never your school account.", gDrawer:"Everything lives in this drawer: Feed, Submit, My Submissions, Contact, Terms, Privacy, Settings.", gSubmit:"To post: title + at least 25 characters + up to 9 images, then Submit. You get a code like 261220-01A. Guests also get a secret edit key — save it.", gFeed:"The Feed shows published posts. Tap a post body to expand or collapse it.", gMine:"My Submissions: edit the context (version A→B→C…), delete while pending, or request takedown after publishing. Title & images stay locked.", gBell:"The notifications button at the top-right shows approval / rejection notices. Open it to enable browser push.", gSettings:"Settings: Theme (auto by local time, or force light/dark) and Language (EN / 繁中). Replay this guide here anytime.", next:"Next", skip:"Skip", done:"Done", devMobile:"Mobile", devTablet:"Tablet", devDesktop:"Desktop", portrait:"Portrait", landscape:"Landscape", cat_school:"School", cat_feelings:"Feelings", cat_family:"Family", cat_searching:"Searching", cat_self:"Self", cat_report:"Report", cat_friends:"Friends", cat_others:"Others", id_student:"Student", id_alumni:"Alumni", id_staff:"Faculty / Staff", id_guest:"Guest", nApproved:"Submission approved", nRejected:"Submission rejected", nPublished:"Your post is live", nRemoved:"Your post was removed", nEdit:"Edit received", loading:"Loading…", err:"Something went wrong. Please try again.", editLockMsg:"This post has been approved or is currently being processed for publishing. To ensure data consistency, editing is temporarily disabled. You can edit it again after it is published.", policyT:"Terms & Privacy Policy", policyAgain:"Please confirm the policies again before this action.", policySeen:"I have read and understand the above", policyAccept:"Accept and continue", policyDecline:"Decline", policyDeclined:"You declined the policies. You have been signed out.", policyFull:"Read the full documents:", policyH_terms:"Terms of Use & Disclaimer", policyH_rules:"Submission Rules", policyH_pics:"Personal Information Collection Statement", policyH_privacy:"Privacy Policy (summary)",
+ policyTerms:["The platform has the final right to decide whether to post a submission; anything mentioning illegal topics/information will not be posted.","The platform may edit submissions (typo fixes; sensitive words replaced with *).","Not affiliated with the school or other KTMC social-media accounts; owned and created by KTMC students, not by KTMC.","The platform bears no responsibility for any controversy arising from a post once published.","The Instagram DM inbox only answers questions about the platform.","All submissions represent neither the school nor the platform.","Once published, original image payloads and unnecessary identity links are removed from the review records (see retention).","New submissions are checked daily and posted within 3 days; urgent ones are reviewed first.","If duplicates are found (same text or same content in the admin team's view), only one is published.","One account per device; abusers will have their account and device banned.","Use a PERSONAL account, never your school account. Accounts are only for editing/deleting and notifications and are never published.","Only the context can be edited (version A→B→C…); title and images are locked because Instagram cannot edit them after posting. Edits to published posts are re-reviewed."],
+ policyRules:["No excessive pornography, violence, personal attacks or discriminatory text.","Sensitive words and profane language are replaced with *.","Images must not contain inappropriate language/imagery or obvious trolling.","Write at least 25 characters (max 2000). Type N/A if there is no specific title.","Up to 9 images, max 8 MB each (JPEG/PNG/WebP, auto-compressed); the title card takes the 10th carousel slot.","Code format YYMMDD-01A; the submission date and time are recorded.","Censoring covers profanity, slurs/discrimination, full names and abbreviations, sensitive and political topics."],
+ policyPics:["Your data is used to follow up submissions, manage your account (edit/delete/notifications only), handle enquiries/complaints/removal requests, and for the purposes stated on screen. Providing data is voluntary; guests may post anonymously.","Unless permitted or required by law, we will not disclose your data in a way that identifies you. Your account name, email and photo are never published.","Retention: rejected submissions 30 days; management records of published posts 90 days; notifications 30 days; verification ID photos 7 days. Guest keys are stored only as SHA-256 hashes and cannot be recovered.","Under the Personal Data (Privacy) Ordinance you may access or correct your data via the Contact page or email; electronic copies are free and we reply within 40 days. We are online-only: no paper forms or postal address."],
+ policyPrivacy:["Held: account records, submission records, device-feature hash and ban records, notifications, contact messages, removal-verification data.","Purposes: review/publish, author edit/delete, notifications, anti-abuse, handling requests.","Processors: Google Firebase, GitHub, Meta/Instagram. Data may be stored outside Hong Kong. No ad trackers; TLS in transit; least-privilege database rules.","Safeguards: admin access control, hashed keys, automatic expiry purges, storage monitoring that pauses the platform near the free limit.","Privacy enquiries: Contact page or the email shown there."]
 },
 zh:{
- tag:"maryknoller 的交流平台 · 與學校無關",
- home:"主頁", feed:"帖文", submit:"投稿", mine:"我的投稿", contact:"聯絡我們", terms:"使用條款", privacy:"私隱政策", settings:"設定", admin:"管理", logout:"登出", login:"登入",
- paused:"平台已暫停", pausedWhy:"原因",
- enableNotif:"開啟通知，以得知你的投稿獲批准或被拒絕。", enable:"開啟",
- feedEmpty:"暫時未有已發佈帖文。", more:"載入更多", viewig:"在 Instagram 查看", published:"已發佈", urgentShort:"優先",
- identity:"身份", category:"投稿類別", urgent:"需要優先處理", titleF:"標題（顯示於 Instagram 標題圖）", titlePh:"輸入標題；如沒有特定標題請打 N/A，將改用標記編號",
- bodyF:"描述（25–2000 字）", bodyPh:"請至少寫 25 字……", typofix:"允許團隊修正錯別字",
- imagesF:"加入圖片（可選）", imgHint:"最多 9 張 · JPEG/PNG/WebP · 每張上限 8MB · 自動壓縮。標題圖會佔用第 10 個輪播位置。提交後標題及圖片不能更改（Instagram 限制）。",
- privacyNote:"你的帳戶只用作編輯／刪除及接收通知。姓名、電郵及相片絕不會公開。請使用個人帳戶 — 切勿使用學校帳戶。",
- send:"提交", min25:"請至少寫 25 字。", dailyFull:"今日投稿名額（99）已滿，請明天再試。",
- okTitle:"已收到投稿", okBody:"你的編號為", okWait:"新投稿每日檢查，並會於 3 天內發佈。",
- keyTitle:"你的編輯密鑰 — 請立即保存", keyWarn:"訪客在其他裝置上無法透過「我的投稿」編輯或刪除。此密鑰是在其他裝置管理此投稿的唯一方法。我們只儲存其雜湊值，無法替你找回。建議：以個人帳戶登入即可免用密鑰。",
- copy:"複製", copied:"已複製", close:"關閉", cancel:"取消", confirm:"確認",
- mineEmpty:"暫時沒有紀錄。去投稿，或在登入頁以密鑰解鎖訪客投稿。",
- edit:"編輯描述", del:"刪除", locked:"標題及圖片已鎖定（Instagram 發佈後無法更改）。只有描述可以編輯；每次編輯版本字母會自動遞增。",
- submittedAt:"提交時間", remark:"管理員備註", save:"儲存並重新提交",
- delConfirm:"永久刪除此投稿？", takedown:"要求移除帖文", takedownSent:"已送出移除要求，團隊將盡快處理。",
- editSaved:"已儲存編輯。新版本：", st_pending:"審核中", st_queued:"已批准 · 待手動發文", st_publishing:"發佈中…", st_published:"已發佈", st_rejected:"已拒絕", st_update_queued:"編輯排隊中", st_update_manual:"編輯待人工套用", st_error:"處理錯誤", st_failed:"失敗",
- settingsT:"設定", lang:"語言", theme:"主題", auto:"自動（按本地時間）", light:"淺色", dark:"深色",
- themeHint:"自動：07:00–19:00 淺色，其餘時間深色，按你裝置的時鐘。",
- notifSet:"瀏覽器通知", device:"偵測到的裝置", account:"帳戶", anon:"訪客（匿名）", upgrade:"將訪客升級為正式帳戶（保留你的投稿）：",
- keys:"此裝置儲存的訪客密鑰", nokeys:"沒有", deleteAcc:"刪除我的帳戶", deleteAccWarn:"這會刪除你的登入。已發佈帖文會保留；審核中的投稿將無法再管理。確定？",
- tourReplay:"重看引導",
- loginT:"登入 KTMC Secrets", loginWarn:"請使用個人帳戶。切勿使用學校帳戶 — 本平台與學校無關，學校管理員可能存取學校帳戶。",
- guest:"以訪客身份繼續（匿名）", guestHint:"訪客可以投稿，但日後需以系統產生的密鑰編輯／刪除。",
- email:"電郵", pass:"密碼", signin:"登入", signup:"建立帳戶", reset:"忘記密碼？", resetSent:"已寄出重設電郵。",
- verifyBanner:"你的電郵尚未驗證。", resend:"重新發送驗證", verifySent:"已寄出驗證電郵。",
- mergeNote:"此 Google 帳戶已有帳戶。正在登入並合併你的訪客投稿…", mergeDone:"訪客投稿已合併。",
- keyBoxT:"持有編輯密鑰？", keyBoxH:"貼上你以訪客身份投稿時取得的密鑰，即可在此裝置編輯或刪除該投稿。", keyBtn:"解鎖投稿", keyBad:"找不到密鑰，請檢查輸入。",
- deviceUsed:"此裝置已註冊帳戶。每部裝置只限一個帳戶 — 請改用現有帳戶登入。",
- banned:"此帳戶或裝置已被禁止使用本平台。",
- errGeneric:"登入失敗，請檢查資料後再試。", errEmail:"電郵格式不正確。", errDisabled:"此帳戶已被停用。", errCred:"電郵或密碼不正確。", errEmailUsed:"此電郵已有帳戶，請直接登入。", errWeak:"密碼太弱（至少 6 位）。", errMany:"嘗試次數過多，請稍後再試。", errPopup:"登入視窗被關閉或擋住，請再試。", errExists:"此電郵已用其他登入方式註冊。請用該方式登入，或由訪客升級以合併。", errRecent:"為安全起見，請登出後重新登入，再試一次。", errNotEnabled:"此登入方式尚未喺 Firebase Console 啟用。", errNetwork:"網絡錯誤，請檢查連線。", errDomain:"此網域未獲授權。請喺 Firebase Console → Authentication → Settings → Authorized domains 加入目前網址。", errCode:"驗證碼無效或已過期。",
- contactT:"聯絡我們", contactIntro:"平台查詢、建議、投訴、私隱要求 — 全部於網上處理。",
- type:"類型", advice:"建議", complaint:"投訴", takedownReq:"要求移除帖文", dataReq:"查閱／改正個人資料", other:"其他",
- msg:"訊息", replyEmail:"回覆電郵（可選）", sendMsg:"送出", contactOk:"已收到。我們會以電郵或站內通知回覆。",
- takedownHint:"如要求移除涉及你的帖文：請在 Instagram 私訊 @ktmcsecrets，提供班別、學號、原因，並附上學生證背面相片。證件相片只作核實用途，核實後即刪除。投稿者本人可直接在本站刪除自己的帖文。",
- notifT:"通知", notifEmpty:"沒有通知。", markall:"全部標為已讀",
- gMenu:"歡迎！左上角選單按鈕開導航：頁面、設定、登出。請用個人帳戶 — 切勿用學校帳戶。",
- gDrawer:"所有功能都喺呢個抽屜：帖文、投稿、我的投稿、聯絡、條款、私隱、設定。",
- gSubmit:"投稿：標題＋至少 25 字＋最多 9 張圖，然後提交。你會得到如 261220-01A 嘅編號。訪客另獲一條編輯密鑰 — 請保存。",
- gFeed:"帖文區顯示已發佈帖文。點一下內文可以展開／收起。",
- gMine:"我的投稿：編輯描述（版本 A→B→C…）、審核期間刪除、發佈後要求移除。標題與圖片保持鎖定。",
- gBell:"右上角通知按鈕顯示批准／拒絕通知。打開它可以開啟瀏覽器推送。",
- gSettings:"設定：主題（按本地時間自動，或強制淺／深）同語言（EN／繁中）。隨時喺度重看引導。",
- next:"下一步", skip:"略過", done:"完成",
- devMobile:"手機", devTablet:"平板", devDesktop:"桌面", portrait:"直向", landscape:"橫向",
- cat_school:"校園", cat_feelings:"感情", cat_family:"家庭", cat_searching:"尋人", cat_self:"自我", cat_report:"投訴", cat_friends:"朋友", cat_others:"其他",
- id_student:"學生", id_alumni:"校友", id_staff:"教職人員", id_guest:"訪客",
- nApproved:"投稿已獲批准", nRejected:"投稿被拒絕", nPublished:"你的帖文已發佈", nRemoved:"你的帖文已移除", nEdit:"已收到編輯",
- loading:"載入中…", err:"發生錯誤，請再試。",
- policyT:"使用條款及私隱政策", policyAgain:"進行此操作前，請再次確認條款。",
- policySeen:"我已閱讀並明白上述內容", policyAccept:"接受並繼續", policyDecline:"不接受",
- policyDeclined:"你已拒絕條款，並已被登出。", policyFull:"閱讀完整文件：",
- policyH_terms:"使用條款及免責聲明", policyH_rules:"投稿規則", policyH_pics:"收集個人資料聲明", policyH_privacy:"私隱政策（摘要）",
- policyTerms:[
-  "本平台對是否發佈投稿擁有最終決定權；涉及違法內容或資訊的投稿一律不予發佈。",
-  "本平台有權修改投稿（修正錯別字；以「*」代替敏感字眼）。",
-  "本平台與學校及其他 KTMC 社交媒體帳戶無關；由 KTMC 學生創立及營運，並非由學校擁有。",
-  "帖文一經發佈，本平台不會就其引起的爭議承擔任何責任。",
-  "Instagram 私訊收件箱只回覆與本平台有關的問題。",
-  "所有投稿內容不代表學校或本平台立場。",
-  "投稿一經發佈，圖片原始檔及不必要的識別連結會從審核紀錄中移除（見保留時間）。",
-  "新投稿每日檢查，於 3 天內發佈；優先處理者先審。",
-  "如發現重複投稿（相同文字或團隊認為內容相同），只發佈其中一則。",
-  "每部裝置只限一個帳戶；濫用者會被封禁帳戶及裝置。",
-  "請使用個人帳戶，切勿使用學校帳戶。帳戶只作編輯／刪除及通知用途，絕不會公開。",
-  "只有描述可以編輯（版本 A→B→C…）；標題及圖片因 Instagram 發佈後無法更改而鎖定。已發佈帖文的編輯須重新審核。"],
- policyRules:[
-  "投稿不能含有過度色情、暴力、人身攻擊和歧視成分的文字。",
-  "敏感字眼和不雅語言會以「*」代替。",
-  "圖片不能含有不雅用語、圖像或明顯惡搞成份。",
-  "請至少寫 25 字（上限 2000 字）；如沒有特定標題請打 N/A。",
-  "圖片最多 9 張，每張上限 8MB（JPEG/PNG/WebP，自動壓縮）；標題圖佔第 10 個輪播位置。",
-  "編號格式 YYMMDD-01A；提交日期及時間會被記錄。",
-  "文字刪改範圍：不雅語言、侮辱及歧視字眼、全名及姓名縮寫、敏感及政治議題。"],
- policyPics:[
-  "你的資料用來跟進投稿、管理帳戶（僅作編輯／刪除及通知）、處理查詢／投訴／移除要求，及／或熒幕上所述用途。提供資料全屬自願；訪客可匿名投稿。",
-  "除非法例容許或規定，我們不會以足以辨識你身分的方式披露資料。帳戶姓名、電郵及相片絕不會公開。",
-  "保留時間：被拒投稿 30 天；已發佈帖文管理紀錄 90 天；通知 30 天；核實證件相片 7 天。訪客密鑰只以 SHA-256 雜湊儲存，無法還原。",
-  "根據《個人資料（私隱）條例》，你可透過「聯絡我們」頁或電郵查閱／改正資料；電子副本免費，40 天內回覆。本組織純屬網上運作，不設紙本表格或郵寄地址。"],
- policyPrivacy:[
-  "持有：帳戶紀錄、投稿紀錄、裝置特徵雜湊及封禁紀錄、通知、聯絡訊息、移除核實資料。",
-  "用途：審核／發佈、投稿者編輯／刪除、通知、防濫用、處理要求。",
-  "處理者：Google Firebase、GitHub、Meta／Instagram。資料可能儲存於香港境外。無廣告追蹤；傳輸以 TLS 加密；資料庫採最小權限規則。",
-  "保障：管理員權限管制、密鑰雜湊、自動清除過期資料、接近免費儲存上限時自動暫停平台。",
-  "私隱查詢：「聯絡我們」頁或該頁所示電郵。"]
+ tag:"maryknoller 的交流平台 · 與學校無關", home:"主頁", feed:"帖文", submit:"投稿", mine:"我的投稿", contact:"聯絡我們", terms:"使用條款", privacy:"私隱政策", settings:"設定", admin:"管理", logout:"登出", login:"登入", paused:"平台已暫停", pausedWhy:"原因", enableNotif:"開啟通知，以得知你的投稿獲批准或被拒絕。", enable:"開啟", feedEmpty:"暫時未有已發佈帖文。", more:"載入更多", viewig:"在 Instagram 查看", published:"已發佈", urgentShort:"優先", identity:"身份", category:"投稿類別", urgent:"需要優先處理", titleF:"標題（顯示於 Instagram 標題圖）", titlePh:"輸入標題；如沒有特定標題請打 N/A，將改用標記編號", bodyF:"描述（25–2000 字）", bodyPh:"請至少寫 25 字……", typofix:"允許團隊修正錯別字", imagesF:"加入圖片（可選）", imgHint:"最多 9 張 · JPEG/PNG/WebP · 每張上限 8MB · 自動壓縮。標題圖會佔用第 10 個輪播位置。提交後標題及圖片不能更改（Instagram 限制）。", privacyNote:"你的帳戶只用作編輯／刪除及接收通知。姓名、電郵及相片絕不會公開。請使用個人帳戶 — 切勿使用學校帳戶。", send:"提交", min25:"請至少寫 25 字。", dailyFull:"今日投稿名額（99）已滿，請明天再試。", okTitle:"已收到投稿", okBody:"你的編號為", okWait:"新投稿每日檢查，並會於 3 天內發佈。", keyTitle:"你的編輯密鑰 — 請立即保存", keyWarn:"訪客在其他裝置上無法透過「我的投稿」編輯或刪除。此密鑰是在其他裝置管理此投稿的唯一方法。我們只儲存其雜湊值，無法替你找回。建議：以個人帳戶登入即可免用密鑰。", copy:"複製", copied:"已複製", close:"關閉", cancel:"取消", confirm:"確認", mineEmpty:"暫時沒有紀錄。去投稿，或在登入頁以密鑰解鎖訪客投稿。", edit:"編輯描述", del:"刪除", locked:"標題及圖片已鎖定（Instagram 發佈後無法更改）。只有描述可以編輯；每次編輯版本字母會自動遞增。", submittedAt:"提交時間", remark:"管理員備註", save:"儲存並重新提交", delConfirm:"永久刪除此投稿？", takedown:"要求移除帖文", takedownSent:"已送出移除要求，團隊將盡快處理。", editSaved:"已儲存編輯。新版本：", st_pending:"審核中", st_queued:"已批准 · 待手動發文", st_publishing:"發佈中…", st_published:"已發佈", st_rejected:"已拒絕", st_update_queued:"編輯排隊中", st_update_manual:"編輯待人工套用", st_error:"處理錯誤", st_failed:"失敗", settingsT:"設定", lang:"語言", theme:"主題", auto:"自動（按本地時間）", light:"淺色", dark:"深色", themeHint:"自動：07:00–19:00 淺色，其餘時間深色，按你裝置的時鐘。", notifSet:"瀏覽器通知", device:"偵測到的裝置", account:"帳戶", anon:"訪客（匿名）", upgrade:"將訪客升級為正式帳戶（保留你的投稿）：", keys:"此裝置儲存的訪客密鑰", nokeys:"沒有", deleteAcc:"刪除我的帳戶", deleteAccWarn:"這會刪除你的登入。已發佈帖文會保留；審核中的投稿將無法再管理。確定？", tourReplay:"重看引導", loginT:"登入 KTMC Secrets", loginWarn:"請使用個人帳戶。切勿使用學校帳戶 — 本平台與學校無關，學校管理員可能存取學校帳戶。", guest:"以訪客身份繼續（匿名）", guestHint:"訪客可以投稿，但日後需以系統產生的密鑰編輯／刪除。", email:"電郵", pass:"密碼", signin:"登入", signup:"建立帳戶", reset:"忘記密碼？", resetSent:"已寄出重設電郵。", verifyBanner:"你的電郵尚未驗證。", resend:"重新發送驗證", verifySent:"已寄出驗證電郵。", mergeNote:"此 Google 帳戶已有帳戶。正在登入並合併你的訪客投稿…", mergeDone:"訪客投稿已合併。", keyBoxT:"持有編輯密鑰？", keyBoxH:"貼上你以訪客身份投稿時取得的密鑰，即可在此裝置編輯或刪除該投稿。", keyBtn:"解鎖投稿", keyBad:"找不到密鑰，請檢查輸入。", deviceUsed:"此裝置已註冊帳戶。每部裝置只限一個帳戶 — 請改用現有帳戶登入。", banned:"此帳戶或裝置已被禁止使用本平台。", errGeneric:"登入失敗，請檢查資料後再試。", errEmail:"電郵格式不正確。", errDisabled:"此帳戶已被停用。", errCred:"電郵或密碼不正確。", errEmailUsed:"此電郵已有帳戶，請直接登入。", errWeak:"密碼太弱（至少 6 位）。", errMany:"嘗試次數過多，請稍後再試。", errPopup:"登入視窗被關閉或擋住，請再試。", errExists:"此電郵已用其他登入方式註冊。請用該方式登入，或由訪客升級以合併。", errRecent:"為安全起見，請登出後重新登入，再試一次。", errNotEnabled:"此登入方式尚未喺 Firebase Console 啟用。", errNetwork:"網絡錯誤，請檢查連線。", errDomain:"此網域未獲授權。請喺 Firebase Console → Authentication → Settings → Authorized domains 加入目前網址。", errCode:"驗證碼無效或已過期。", contactT:"聯絡我們", contactIntro:"平台查詢、建議、投訴、私隱要求 — 全部於網上處理。", type:"類型", advice:"建議", complaint:"投訴", takedownReq:"要求移除帖文", dataReq:"查閱／改正個人資料", other:"其他", msg:"訊息", replyEmail:"回覆電郵（可選）", sendMsg:"送出", contactOk:"已收到。我們會以電郵或站內通知回覆。", takedownHint:"如要求移除涉及你的帖文：請在 Instagram 私訊 @ktmcsecrets，提供班別、學號、原因，並附上學生證背面相片。證件相片只作核實用途，核實後即刪除。投稿者本人可直接在本站刪除自己的帖文。", notifT:"通知", notifEmpty:"沒有通知。", markall:"全部標為已讀", gMenu:"歡迎！左上角選單按鈕開導航：頁面、設定、登出。請用個人帳戶 — 切勿用學校帳戶。", gDrawer:"所有功能都喺呢個抽屜：帖文、投稿、我的投稿、聯絡、條款、私隱、設定。", gSubmit:"投稿：標題＋至少 25 字＋最多 9 張圖，然後提交。你會得到如 261220-01A 嘅編號。訪客另獲一條編輯密鑰 — 請保存。", gFeed:"帖文區顯示已發佈帖文。點一下內文可以展開／收起。", gMine:"我的投稿：編輯描述（版本 A→B→C…）、審核期間刪除、發佈後要求移除。標題與圖片保持鎖定。", gBell:"右上角通知按鈕顯示批准／拒絕通知。打開它可以開啟瀏覽器推送。", gSettings:"設定：主題（按本地時間自動，或強制淺／深）同語言（EN／繁中）。隨時喺度重看引導。", next:"下一步", skip:"略過", done:"完成", devMobile:"手機", devTablet:"平板", devDesktop:"桌面", portrait:"直向", landscape:"橫向", cat_school:"校園", cat_feelings:"感情", cat_family:"家庭", cat_searching:"尋人", cat_self:"自我", cat_report:"投訴", cat_friends:"朋友", cat_others:"其他", id_student:"學生", id_alumni:"校友", id_staff:"教職人員", id_guest:"訪客", nApproved:"投稿已獲批准", nRejected:"投稿被拒絕", nPublished:"你的帖文已發佈", nRemoved:"你的帖文已移除", nEdit:"已收到編輯", loading:"載入中…", err:"發生錯誤，請再試。", editLockMsg:"此帖文已獲批准或正準備發佈。為確保資料一致性，暫時無法編輯。請等待發佈完成後再進行修改。", policyT:"使用條款及私隱政策", policyAgain:"進行此操作前，請再次確認條款。", policySeen:"我已閱讀並明白上述內容", policyAccept:"接受並繼續", policyDecline:"不接受", policyDeclined:"你已拒絕條款，並已被登出。", policyFull:"閱讀完整文件：", policyH_terms:"使用條款及免責聲明", policyH_rules:"投稿規則", policyH_pics:"收集個人資料聲明", policyH_privacy:"私隱政策（摘要）",
+ policyTerms:["本平台對是否發佈投稿擁有最終決定權；涉及違法內容或資訊的投稿一律不予發佈。","本平台有權修改投稿（修正錯別字；以「*」代替敏感字眼）。","本平台與學校及其他 KTMC 社交媒體帳戶無關；由 KTMC 學生創立及營運，並非由學校擁有。","帖文一經發佈，本平台不會就其引起的爭議承擔任何責任。","Instagram 私訊收件箱只回覆與本平台有關的問題。","所有投稿內容不代表學校或本平台立場。","投稿一經發佈，圖片原始檔及不必要的識別連結會從審核紀錄中移除（見保留時間）。","新投稿每日檢查，於 3 天內發佈；優先處理者先審。","如發現重複投稿（相同文字或團隊認為內容相同），只發佈其中一則。","每部裝置只限一個帳戶；濫用者會被封禁帳戶及裝置。","請使用個人帳戶，切勿使用學校帳戶。帳戶只作編輯／刪除及通知用途，絕不會公開。","只有描述可以編輯（版本 A→B→C…）；標題及圖片因 Instagram 發佈後無法更改而鎖定。已發佈帖文的編輯須重新審核。"],
+ policyRules:["投稿不能含有過度色情、暴力、人身攻擊和歧視成分的文字。","敏感字眼和不雅語言會以「*」代替。","圖片不能含有不雅用語、圖像或明顯惡搞成份。","請至少寫 25 字（上限 2000 字）；如沒有特定標題請打 N/A。","圖片最多 9 張，每張上限 8MB（JPEG/PNG/WebP，自動壓縮）；標題圖佔第 10 個輪播位置。","編號格式 YYMMDD-01A；提交日期及時間會被記錄。","文字刪改範圍：不雅語言、侮辱及歧視字眼、全名及姓名縮寫、敏感及政治議題。"],
+ policyPics:["你的資料用來跟進投稿、管理帳戶（僅作編輯／刪除及通知）、處理查詢／投訴／移除要求，及／或熒幕上所述用途。提供資料全屬自願；訪客可匿名投稿。","除非法例容許或規定，我們不會以足以辨識你身分的方式披露資料。帳戶姓名、電郵及相片絕不會公開。","保留時間：被拒投稿 30 天；已發佈帖文管理紀錄 90 天；通知 30 天；核實證件相片 7 天。訪客密鑰只以 SHA-256 雜湊儲存，無法還原。","根據《個人資料（私隱）條例》，你可透過「聯絡我們」頁或電郵查閱／改正資料；電子副本免費，40 天內回覆。本組織純屬網上運作，不設紙本表格或郵寄地址。"],
+ policyPrivacy:["持有：帳戶紀錄、投稿紀錄、裝置特徵雜湊及封禁紀錄、通知、聯絡訊息、移除核實資料。","用途：審核／發佈、投稿者編輯／刪除、通知、防濫用、處理要求。","處理者：Google Firebase、GitHub、Meta／Instagram。資料可能儲存於香港境外。無廣告追蹤；傳輸以 TLS 加密；資料庫採最小權限規則。","保障：管理員權限管制、密鑰雜湊、自動清除過期資料、接近免費儲存上限時自動暫停平台。","私隱查詢：「聯絡我們」頁或該頁所示電郵。"]
 }};
 const CATS={school:"#ktmcsecretsSchool",feelings:"#ktmcsecretsFeelings",family:"#ktmcsecretsFamily",searching:"#ktmcsecretsSearching",self:"#ktmcsecretsSelf",report:"#ktmcsecretsReport",friends:"#ktmcsecretsFriends",others:"#ktmcsecretsOthers"};
 const ERR={"auth/invalid-email":"errEmail","auth/user-disabled":"errDisabled","auth/user-not-found":"errCred","auth/wrong-password":"errCred","auth/invalid-credential":"errCred","auth/invalid-login-credentials":"errCred","auth/missing-password":"errCred","auth/missing-email":"errEmail","auth/email-already-in-use":"errEmailUsed","auth/weak-password":"errWeak","auth/too-many-requests":"errMany","auth/popup-closed-by-user":"errPopup","auth/cancelled-popup-request":"errPopup","auth/redirect-cancelled-by-user":"errPopup","auth/redirect-operation-pending":"errPopup","auth/account-exists-with-different-credential":"errExists","auth/credential-already-in-use":"errExists","auth/requires-recent-login":"errRecent","auth/operation-not-allowed":"errNotEnabled","auth/admin-restricted-operation":"errNotEnabled","auth/unauthorized-domain":"errDomain","auth/invalid-api-key":"errNetwork","auth/network-request-failed":"errNetwork","auth/invalid-verification-code":"errCode","auth/invalid-verification-id":"errCode","auth/code-expired":"errCode","PERMISSION_DENIED":"err","WRITE_TOO_BIG":"err"};
@@ -611,12 +449,7 @@ async function submitPost(f){
     hash=await sha256(key);
     up[`keyIndex/${hash}`]={uid:u.uid,postId:pid,createdAt:now};
   }
-  try{
-    await db.ref().update(up);
-  }catch(e){
-    await db.ref(`submissions/${pid}`).remove().catch(()=>{});
-    throw e;
-  }
+  try{ await db.ref().update(up); }catch(e){ await db.ref(`submissions/${pid}`).remove().catch(()=>{}); throw e; }
   if(key){
     const ks=JSON.parse(localStorage.getItem("kts_keys")||"[]");ks.push({postId:pid,key});localStorage.setItem("kts_keys",JSON.stringify(ks));
     const d=dialog(`<h2>${t("okTitle")}</h2><p style="margin:8px 0">${t("okBody")} <b>${pid}A</b></p><h3 style="margin-top:12px">${t("keyTitle")}</h3><div class="key" style="margin:10px 0">${key}</div><p class="muted">${t("keyWarn")}</p><div class="row" style="margin-top:12px"><button class="btn ghost" id="kCopy">${t("copy")}</button><button class="btn" id="kClose">${t("close")}</button></div>`);
@@ -647,8 +480,14 @@ async function editPost(pid,sub,newBody){
   if(newBody.trim()===sub.body)return toast(t("err"));
   if(sub.version>=26)return toast(t("err"));
   const v=sub.version+1,status=sub.status==="published"?"update_queued":"pending";
-  await db.ref(`submissions/${pid}`).update({body:newBody.trim(),version:v,code:sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v),status,updatedAt:Date.now(),remark:null});
-  toast(t("editSaved")+" "+sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v));
+  try {
+    await db.ref(`submissions/${pid}`).update({body:newBody.trim(),version:v,code:sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v),status,updatedAt:Date.now(),remark:null});
+    toast(t("editSaved")+" "+sub.day+"-"+String(sub.seq).padStart(2,"0")+letter(v));
+  } catch (e) {
+    console.error("Edit failed:", e);
+    toast(t("err") + " (" + (e.code || e.message) + ")");
+    throw e;
+  }
 }
 async function deletePost(pid,sub){
   if(!(await confirmPolicy()))return;
@@ -732,10 +571,13 @@ async function loadMine(){
      ${p.remark?`<div class="banner bad" style="margin-top:8px"><b>${t("remark")}:</b> ${esc(p.remark)}</div>`:""}
      <div class="row" style="margin-top:10px"><button class="btn ghost" data-a="edit">${t("edit")}</button><button class="btn danger" data-a="del">${p.status==="published"?t("takedown"):t("del")}</button></div>`;
     c.querySelector('[data-a="edit"]').onclick=()=>{
-      if(["queued","publishing","update_queued","update_manual"].includes(p.status))return toast(t("st_"+p.status));
+      if(["queued","publishing","update_queued","update_manual"].includes(p.status)){
+        dialog(`<h2>${t("locked")}</h2><p class="muted" style="margin:8px 0">${t("st_"+p.status)}</p><p>${t("editLockMsg")}</p><div class="row" style="margin-top:12px"><button class="btn" onclick="document.getElementById('dlg').close()">${t("close")}</button></div>`);
+        return;
+      }
       const d=dialog(`<h2>${t("edit")} · ${esc(p.code)}</h2><p class="muted" style="margin:8px 0">${t("locked")}</p><label>${t("titleF")}</label><input value="${esc(p.title)}" disabled><label>${t("bodyF")}</label><textarea id="eBody">${esc(p.body)}</textarea><div class="row" style="margin-top:12px"><button class="btn ghost" id="eCancel">${t("cancel")}</button><button class="btn" id="eSave">${t("save")}</button></div>`);
       $("#eCancel").onclick=closeDlg;
-      $("#eSave").onclick=async()=>{try{await editPost(pid,p,$("#eBody").value);closeDlg();loadMine()}catch(_){toast(t("err"))}};
+      $("#eSave").onclick=async()=>{try{await editPost(pid,p,$("#eBody").value);closeDlg();loadMine()}catch(_){/* handled in editPost */}};
     };
     c.querySelector('[data-a="del"]').onclick=()=>deletePost(pid,p).catch(()=>toast(t("err")));
     wrap.appendChild(c);
