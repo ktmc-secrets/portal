@@ -102,14 +102,21 @@ function wireKit(c,pid,p){
     toast(L("ok"));
   };
 }
+let qGen=0;
 async function admQueue(){
-  const w=$("#adm-queue");w.innerHTML=`<h2>${L("qTitle")}</h2>`;
+  const gen=++qGen;
+  const w=$("#adm-queue");
   const rows=Object.entries(A.subs).filter(([,p])=>["pending","queued","update_queued","update_manual","rejected","error","failed"].includes(p.status))
     .sort((a,b)=>(b[1].urgent-a[1].urgent)||(a[1].createdAt-b[1].createdAt));
-  if(!rows.length){w.innerHTML+=`<p class="muted">${L("emptyQ")}</p>`;return}
-  for(const [pid,p] of rows){
+  const data=await Promise.all(rows.map(async([pid,p])=>{
     const u=await author(p.uid);
     const imgs=(await db.ref(`uploads/${pid}`).get()).val()||p.images||{};
+    return [pid,p,u,imgs];
+  }));
+  if(gen!==qGen)return;
+  w.innerHTML=`<h2>${L("qTitle")}</h2>`;
+  if(!data.length){w.innerHTML+=`<p class="muted">${L("emptyQ")}</p>`;return}
+  for(const [pid,p,u,imgs] of data){
     const c=document.createElement("div");c.className="card";
     c.innerHTML=`<div><span class="chip">${esc(p.code)}</span><span class="chip ${p.status==="rejected"||p.status==="failed"?"bad":p.status==="pending"?"warn":"ok"}">${t("st_"+p.status)}</span>
       ${p.urgent?`<span class="chip warn"><i class="dot"></i>${t("urgentShort")}</span>`:""}${p.dupOf?`<span class="chip bad">= ${esc(p.dupOf)}</span>`:""}</div>
