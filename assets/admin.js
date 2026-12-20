@@ -1,4 +1,9 @@
 /* assets/admin.js — 極簡手動發文版 (不依賴後台 Worker 畫圖，100% 前端生成) */
+function normalizeImages(imgs) {
+  if (!imgs) return [];
+  if (Array.isArray(imgs)) return imgs.filter(u => u && typeof u === 'string');
+  return Object.values(imgs).filter(u => u && typeof u === 'string');
+}
 const AK={
 en:{kit:"Post Kit (Frontend Mode)",hint:"Copy the caption and save the images below, then post on Instagram manually.",
  caption:"Caption (with hashtags & code)",copy:"Copy caption",copied:"Copied",img:"Image",open:"Open in new tab",save:"Download",
