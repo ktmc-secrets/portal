@@ -246,3 +246,5 @@ html[data-theme="dark"] .gc{box-shadow:0 20px 56px rgba(0,0,0,.5)}
 .glink .chev{width:14px;height:14px;transition:transform .2s var(--e)}
 .glink.open .chev{transform:rotate(90deg)}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;margin-right:5px;vertical-align:1px}
+header.top.admin-top{display:none!important}
+@media(max-width:860px){header.top.admin-top{display:flex!important}}
