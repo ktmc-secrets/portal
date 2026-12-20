@@ -245,18 +245,7 @@ function applyI18n(){
   renderHeader();
 }
 
-function renderHeader(){
-  let h=$("#top");
-  if(!h){h=document.createElement("header");h.id="top";h.className="top";document.body.prepend(h)}
-  const unread=Object.values(S.notifs).filter(n=>!n.read).length;
-  h.innerHTML=`<button class="iconbtn" id="menuBtn" aria-label="Menu">${ICON.menu}</button>
-   <div class="brand"><b>KTMC SECRETS</b><small>${esc(t("tag"))}</small></div>
-   <button class="iconbtn" id="bellBtn" aria-label="Notifications">${ICON.bell}${unread?`<span class="badge">${unread}</span>`:""}</button>`;
-  $("#menuBtn").onclick=openDrawer;$("#bellBtn").onclick=openNotifs;
-  let f=$("#foot");
-  if(!f){f=document.createElement("footer");f.id="foot";document.body.appendChild(f)}
-  f.innerHTML=`©2026 KTMC Secret - All rights reserved<br><a href="terms.html">${t("terms")}</a> · <a href="privacy.html">${t("privacy")}</a> · <a href="contact.html">${t("contact")}</a>`;
-}
+renderHeader
 function openDrawer(){
   let d=$("#drawer"),sc=$("#scrim");
   if(!d){
