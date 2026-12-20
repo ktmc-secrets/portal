@@ -6,16 +6,16 @@
 <link rel="stylesheet" href="assets/styles.css"></head>
 <body data-page="index"><main>
   <div class="tabs">
-    <button id="tb-feed" onclick="location.hash='feed'" data-i18n="feed">◈ Feed</button>
-    <button id="tb-submit" onclick="location.hash='submit'" data-i18n="submit">✎ Submit</button>
-    <button id="tb-mine" onclick="location.hash='mine'" data-i18n="mine">▤ My Submissions</button>
+    <button id="tb-feed" onclick="location.hash='feed'" data-i18n="feed">Feed</button>
+    <button id="tb-submit" onclick="location.hash='submit'" data-i18n="submit">Submit</button>
+    <button id="tb-mine" onclick="location.hash='mine'" data-i18n="mine">My Submissions</button>
   </div>
 
   <section id="tab-feed"><div id="feedList" class="grid"></div>
-    <button class="btn ghost sm" id="feedMore" onclick="loadFeed(false)" data-i18n="more">▾ Load more</button></section>
+    <button class="btn ghost sm" id="feedMore" onclick="loadFeed(false)" data-i18n="more">Load more</button></section>
 
   <section id="tab-submit" style="display:none"><div class="card">
-    <h1 data-i18n="submit">✎ Submit</h1>
+    <h1 data-i18n="submit">Submit</h1>
     <div class="banner" style="margin-top:10px" data-i18n="privacyNote"></div>
     <form id="submitForm">
       <div class="row">
@@ -35,7 +35,7 @@
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fTypo" style="width:auto" checked><span data-i18n="typofix">Allow typo fixes</span></label>
       <label data-i18n="imagesF">Images</label><input type="file" id="fImgs" accept="image/jpeg,image/png,image/webp" multiple>
       <p class="muted" data-i18n="imgHint"></p><div class="thumbs" id="thumbs"></div>
-      <button class="btn" id="fSend" type="submit" style="margin-top:14px" data-i18n="send">▸ Submit</button>
+      <button class="btn" id="fSend" type="submit" style="margin-top:14px" data-i18n="send">Submit</button>
     </form>
   </div></section>
 
