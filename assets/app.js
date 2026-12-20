@@ -245,7 +245,6 @@ function applyI18n(){
   renderHeader();
 }
 
-renderHeader
 function openDrawer(){
   let d=$("#drawer"),sc=$("#scrim");
   if(!d){
