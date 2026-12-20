@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KTMC Secrets worker: uploads→GitHub, title cards, IG post+story, edits,
-takedowns, duplicates, FCM push, purges, storage guard. Runs on GitHub Actions."""
-import base64, hashlib, io, json, os, re, time, urllib.parse
+takedowns, duplicates, account merges, FCM push, purges, storage guard."""
+import base64, hashlib, io, json, os, re, time
 import requests
 from PIL import Image, ImageDraw, ImageFont
 from google.oauth2 import service_account
@@ -22,7 +22,7 @@ def token():
     return _creds.token
 def rtdb(method,path,data=None,params=None):
     p=dict(params or {})
-    if os.environ.get("FIREBASE_DB_SECRET"): p["auth"]=os.environ["FIREBASE_DB_SECRET"]   # legacy fallback
+    if os.environ.get("FIREBASE_DB_SECRET"): p["auth"]=os.environ["FIREBASE_DB_SECRET"]
     else: p["access_token"]=token(); p["auth_variable_override"]=json.dumps({"uid":"system-worker"})
     r=requests.request(method,f"{DB}/{path}.json",params=p,json=data,timeout=120)
     r.raise_for_status(); return r.json() if r.text else None
@@ -65,7 +65,7 @@ def title_card(sub,bg_url):
     else: bg=Image.new("RGB",(W,H),(10,20,40))
     ov=Image.new("RGBA",(W,H),(8,16,34,150)); bg=Image.alpha_composite(bg.convert("RGBA"),ov).convert("RGB")
     d=ImageDraw.Draw(bg)
-    fb=font("Inter.ttf",46,[14,700]); ft=font("NotoSansTC.ttf",72,[700]); fs=font("Inter.ttf",34,[14,400])
+    fb=font("Inter.ttf",46,[14,700]); fs=font("Inter.ttf",34,[14,400])
     d.text((60,54),"KTMC SECRETS",font=fb,fill=(255,255,255))
     d.text((60,112),"#ktmcsecrets"+sub["category"].capitalize(),font=fs,fill=(160,185,235))
     title=sub["title"] if sub["title"]!="N/A" else "#ktmcsecrets"+sub["day"]+str(sub["seq"]).zfill(2)
@@ -84,6 +84,8 @@ def censor(text,words):
         if w: text=re.sub(re.escape(w),lambda m:"*"*len(m.group()),text,flags=re.I)
     return text
 def norm_hash(body): return hashlib.sha256(re.sub(r"[\W_]+","",body.lower())).hexdigest()
+CATS={"school":"#ktmcsecretsSchool","feelings":"#ktmcsecretsFeelings","family":"#ktmcsecretsFamily","searching":"#ktmcsecretsSearching","self":"#ktmcsecretsSelf","report":"#ktmcsecretsReport","friends":"#ktmcsecretsFriends","others":"#ktmcsecretsOthers"}
+def notify(uid,title,body): rtdb("POST",f"notifications/{uid}",{"title":title,"body":body,"ts":NOW,"read":False})
 
 # ---------- Instagram ----------
 def ig_cfg():
@@ -123,8 +125,6 @@ def ig_publish(sub,urls,base,ig,tok,settings):
             ig_wait(base,sid,tok); story=ig_post(base,ig,tok,f"{ig}/media_publish",{"creation_id":sid})["id"]
         except Exception as e: print("story failed:",e)
     return mid,per,card,items,story
-CATS={"school":"#ktmcsecretsSchool","feelings":"#ktmcsecretsFeelings","family":"#ktmcsecretsFamily","searching":"#ktmcsecretsSearching","self":"#ktmcsecretsSelf","report":"#ktmcsecretsReport","friends":"#ktmcsecretsFriends","others":"#ktmcsecretsOthers"}
-def notify(uid,title,body): rtdb("POST",f"notifications/{uid}",{"title":title,"body":body,"ts":NOW,"read":False})
 
 # ---------- jobs ----------
 def move_uploads():
@@ -139,6 +139,37 @@ def move_bg(sec):
     if sec.get("bgData"):
         url=gh_put("assets-bg/bg.jpg",normalize_img(base64.b64decode(sec["bgData"].split(",",1)[1]),1080),"background")
         rtdb("PUT","settings/bgUrl",url+f"?v={NOW}"); rtdb("DELETE","secrets/bgData")
+def process_merges():
+    """Docs account-linking merge: guest data follows the user into the existing account."""
+    for h,cl in (rtdb("GET","mergeClaims") or {}).items():
+        if cl.get("status")!="open": continue
+        frm,to=cl["fromUid"],cl["toUid"]
+        mr=rtdb("GET",f"mergeRequests/{frm}") or {}
+        if mr.get("token")!=h:
+            rtdb("DELETE",f"mergeClaims/{h}"); continue
+        moved=0
+        for pid,sub in (rtdb("GET","submissions") or {}).items():
+            if sub.get("uid")==frm:
+                rtdb("PATCH",f"submissions/{pid}",{"uid":to})
+                rtdb("PUT",f"userSubmissions/{to}/{pid}",True)
+                rtdb("DELETE",f"userSubmissions/{frm}/{pid}"); moved+=1
+        for kh,v in (rtdb("GET","keyIndex") or {}).items():
+            if v.get("uid")==frm: rtdb("PATCH",f"keyIndex/{kh}",{"uid":to})
+        for pid,hashv in (rtdb("GET",f"unlocks/{frm}") or {}).items():
+            rtdb("PUT",f"unlocks/{to}/{pid}",hashv)
+        rtdb("DELETE",f"unlocks/{frm}")
+        fu=rtdb("GET",f"users/{frm}") or {}; tu=rtdb("GET",f"users/{to}") or {}
+        patch={}
+        if fu.get("prefs") and not tu.get("prefs"): patch["prefs"]=fu["prefs"]
+        if fu.get("policyAccept") and not tu.get("policyAccept"): patch["policyAccept"]=fu["policyAccept"]
+        if patch: rtdb("PATCH",f"users/{to}",patch)
+        rtdb("DELETE",f"users/{frm}")
+        try:  # delete the anonymous Auth account (Identity Toolkit REST, SA OAuth)
+            requests.post(f"https://identitytoolkit.googleapis.com/v1/projects/{_creds.project_id}/accounts:delete",
+                headers={"Authorization":"Bearer "+token()},json={"localId":frm},timeout=60)
+        except Exception as e: print("anon delete:",e)
+        rtdb("DELETE",f"mergeRequests/{frm}"); rtdb("DELETE",f"mergeClaims/{h}")
+        notify(to,"Guest submissions merged",str(moved)+" submission(s) moved to this account.")
 def process_queue(base,ig,tok,settings,hashes):
     subs=rtdb("GET","submissions") or {}
     for pid,sub in subs.items():
@@ -148,7 +179,7 @@ def process_queue(base,ig,tok,settings,hashes):
                 if h in hashes and hashes[h]!=pid and not sub.get("allowDuplicate"):
                     rtdb("PATCH",f"submissions/{pid}",{"status":"rejected","remark":"Duplicate of "+hashes[h],"rejectedAt":NOW,"dupOf":hashes[h]})
                     notify(sub["uid"],"Submission rejected","Duplicate of "+hashes[h]); continue
-                if sub.get("images") is None and (rtdb("GET",f"uploads/{pid}",{"shallow":"true"}) or {}): continue  # wait for move_uploads next run
+                if sub.get("images") is None and (rtdb("GET",f"uploads/{pid}",{"shallow":"true"}) or {}): continue
                 rtdb("PATCH",f"submissions/{pid}",{"status":"publishing"})
                 urls=[sub.get("images",{})[k] for k in sorted(sub.get("images",{}))]
                 mid,per,card,items,story=ig_publish(sub,urls,base,ig,tok,settings)
@@ -166,7 +197,7 @@ def process_queue(base,ig,tok,settings,hashes):
                     notify(sub["uid"],"Edit received",sub["code"]+" — the team will apply it to Instagram manually.")
                     for a in (rtdb("GET","admins") or {}): notify(a,"Manual caption edit needed",sub["code"])
             elif sub["status"]=="publishing" and NOW-sub.get("updatedAt",NOW)>3600000:
-                rtdb("PATCH",f"submissions/{pid}",{"status":"queued"})  # recover stuck
+                rtdb("PATCH",f"submissions/{pid}",{"status":"queued"})
         except Exception as e:
             rtdb("PATCH",f"submissions/{pid}",{"status":"error","lastError":str(e)[:300],"retries":sub.get("retries",0)+1})
             if sub.get("retries",0)>=2:
@@ -215,7 +246,7 @@ def push_and_purge():
                 if v.get("postId")==pid: rtdb("DELETE",f"keyIndex/{h}")
 def storage_guard():
     used=0
-    for node in ["submissions","posts","uploads","notifications","tickets","users","keyIndex"]:
+    for node in ["submissions","posts","uploads","notifications","tickets","users","keyIndex","mergeClaims","mergeRequests"]:
         data=rtdb("GET",node)
         used+=len(json.dumps(data,ensure_ascii=False).encode()) if data else 0
     repo_kb=requests.get(f"https://api.github.com/repos/{REPO}",headers=GH,timeout=60).json().get("size",0)
@@ -233,7 +264,7 @@ def refresh_ig_token(base,sec):
 def main():
     base,ig,tok,settings,sec=ig_cfg()
     refresh_ig_token(base,sec)
-    move_bg(sec); move_uploads()
+    move_bg(sec); move_uploads(); process_merges()
     hashes=rtdb("GET","contentHashes") or {}
     process_queue(base,ig,tok,settings,hashes)
     process_takedowns(base,ig,tok)
