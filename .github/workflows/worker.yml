@@ -1,0 +1,28 @@
+name: ktmc-worker
+on:
+  schedule: [{cron: "*/15 * * * *"}]   # GitHub may delay scheduled runs; posting SLA is 3 days, so fine
+  workflow_dispatch: {}
+concurrency: {group: ktmc-worker, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r worker/requirements.txt
+      - name: Fonts (Inter + Noto Sans TC for CJK titles)
+        run: |
+          mkdir -p worker/fonts
+          curl -L -o worker/fonts/Inter.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+          curl -L -o worker/fonts/NotoSansTC.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf"
+      - run: python worker/worker.py
+        env:
+          FIREBASE_DB_URL:   ${{ secrets.FIREBASE_DB_URL }}
+          FIREBASE_SA_JSON:  ${{ secrets.FIREBASE_SA_JSON }}
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}   # optional legacy fallback
+          GH_PAT:            ${{ secrets.GH_IMAGE_PAT }}
+          GH_IMAGE_REPO:     ${{ secrets.GH_IMAGE_REPO }}
+          IG_TOKEN:          ${{ secrets.IG_TOKEN }}
+          IG_USER_ID:        ${{ secrets.IG_USER_ID }}
+          SITE_URL:          ${{ secrets.SITE_URL }}
