@@ -93,7 +93,7 @@ def render_card(sub, bg_url, W, H):
     size = 72 if H == 1080 else 84
     
     while size > 34:
-        ft = font("NotoSansTC-Bold.ttf", size)
+        ft = font("NotoSansTC.ttf", size)
         lines = wrap(d, title, ft, W - 120)
         if len(lines) <= 9 and len(lines) * size * 1.25 <= H - 330: break
         size -= 4
