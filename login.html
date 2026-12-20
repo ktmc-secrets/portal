@@ -14,23 +14,18 @@
 
   <div class="providers" id="provGrid" style="margin-top:12px"></div>
 
-  <label data-i18n="email">Email</label><input id="lEmail" type="email" autocomplete="email">
-  <label data-i18n="pass">Password</label><input id="lPass" type="password" autocomplete="current-password">
-  <div class="row" style="margin-top:10px">
-    <button class="btn" id="emailSignin" data-i18n="signin">Sign in</button>
-    <button class="btn ghost" id="emailSignup" data-i18n="signup">Create account</button>
-    <button class="btn ghost" id="emailReset" data-i18n="reset">Forgot?</button>
-    <button class="btn ghost" id="emailLink" data-i18n="emailLink">Email link</button>
+  <div id="emailBlock">
+    <label data-i18n="email">Email</label><input id="lEmail" type="email" autocomplete="email">
+    <label data-i18n="pass">Password</label><input id="lPass" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="emailSignin" data-i18n="signin">Sign in</button>
+      <button class="btn ghost" id="emailSignup" data-i18n="signup">Create account</button>
+      <button class="btn ghost" id="emailReset" data-i18n="reset">Forgot?</button>
+      <button class="btn ghost" id="emailLink" data-i18n="emailLink">Email link</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
   </div>
 
-  <label data-i18n="phone">Phone</label><input id="lPhone" type="tel" placeholder="+852…">
-  <p class="muted" data-i18n="phoneHint"></p><div id="recaptcha"></div>
-  <button class="btn ghost" id="phoneSend" style="margin-top:6px" data-i18n="sendCode">Send code</button>
-  <div class="row" id="phoneCodeRow" style="display:none;margin-top:8px">
-    <input id="lCode" inputmode="numeric" data-i18n-ph="code"><button class="btn" id="phoneVerify" data-i18n="verify">Verify</button>
-  </div>
-
-  <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
   <button class="btn" id="guestBtn" style="width:100%" data-i18n="guest">▸ Continue as guest</button>
   <p class="muted" style="margin-top:6px" data-i18n="guestHint"></p>
 
