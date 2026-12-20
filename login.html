@@ -4,7 +4,7 @@
 <link rel="icon" href="assets/icon.svg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css"></head>
 <body data-page="login"><main>
-<div class="card" id="loginBox" style="max-width:640px;margin:0 auto">
+<div class="card" id="loginBox" style="max-width:780px;margin:0 auto">
   <div class="row" style="justify-content:flex-end;margin-bottom:8px">
     <button class="btn ghost" onclick="S.prefs.lang='en';savePrefs();applyI18n()">English</button>
     <button class="btn ghost" onclick="S.prefs.lang='zh';savePrefs();applyI18n()">繁體中文</button>
@@ -20,6 +20,7 @@
     <button class="btn" id="emailSignin" data-i18n="signin">Sign in</button>
     <button class="btn ghost" id="emailSignup" data-i18n="signup">Create account</button>
     <button class="btn ghost" id="emailReset" data-i18n="reset">Forgot?</button>
+    <button class="btn ghost" id="emailLink" data-i18n="emailLink">Email link</button>
   </div>
 
   <label data-i18n="phone">Phone</label><input id="lPhone" type="tel" placeholder="+852…">
