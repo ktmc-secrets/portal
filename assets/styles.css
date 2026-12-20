@@ -262,3 +262,21 @@ html[data-theme="dark"] header.top{background:linear-gradient(135deg,#12365e 0%,
 .top .iconbtn:hover{background:rgba(255,255,255,.22)}
 .top .iconbtn svg{width:18px;height:18px}
 @media(max-width:560px){.top .brand small{display:none}}
+/* ---- Lightbox (圖片點擊放大) & 縮圖 Hover 效果 ---- */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(8,16,32,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;animation:fadeIn .2s ease}
+.lightbox.show{display:flex}
+.lightbox img{max-width:95vw;max-height:95vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* 讓所有縮圖和貼文圖片出現「放大鏡」游標並有 Hover 提示 */
+.thumbs .th img, 
+.post .imgs img, 
+.card.post img { 
+  cursor: zoom-in; 
+  transition: opacity .2s, transform .2s; 
+}
+.thumbs .th img:hover, 
+.post .imgs img:hover { 
+  opacity: 0.85; 
+  transform: scale(1.02);
+}
