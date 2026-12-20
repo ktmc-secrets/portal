@@ -42,7 +42,6 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 ::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:var(--panel)}
 ::-webkit-scrollbar-thumb{background:var(--acl);border:3px solid var(--panel);border-radius:8px}
 
-/* ---- top bar: BLUE ---- */
 header.top{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:12px;height:var(--nav);padding:0 clamp(12px,3vw,22px);background:var(--ac);color:#fff;border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 4px 18px rgba(8,40,90,.25)}
 html[data-theme="dark"] header.top{background:#0c2440}
 .top .brand{flex:1;text-align:center;min-width:0}
@@ -56,13 +55,11 @@ footer a{color:var(--acd)}
 
 main{flex:1;width:100%;max-width:1140px;margin:0 auto;padding:calc(20px) clamp(12px,3vw,28px) 48px}
 
-/* ---- tabs (name-label tabnav) ---- */
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 18px;flex-wrap:wrap}
 .tabs button{font-family:inherit;padding:10px 16px;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
 .tabs button:hover{color:var(--text)}
 .tabs button.on{color:var(--acd);border-bottom-color:var(--ac)}
 
-/* ---- cards / banners / chips ---- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin:0 0 16px}
 .card>h3{padding-bottom:10px;border-bottom:1px solid var(--line)}
 .banner{background:var(--acs);border:1px solid var(--acl);border-radius:var(--rs);padding:12px 14px;font-size:13px;color:var(--acd);line-height:1.65;margin-bottom:14px}
@@ -73,7 +70,6 @@ main{flex:1;width:100%;max-width:1140px;margin:0 auto;padding:calc(20px) clamp(1
 .chip.bad{background:var(--bds);border-color:var(--bdl);color:var(--bd)}
 .key{font:15px var(--mono);letter-spacing:.06em;background:var(--acs);border:1.5px dashed var(--acl);border-radius:var(--rs);padding:12px;text-align:center;word-break:break-all;color:var(--acd)}
 
-/* ---- buttons ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;border:1px solid transparent;border-radius:var(--rs);background:var(--ac);color:#fff;padding:10px 17px;min-width:88px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{background:var(--acd);text-decoration:none}
 .btn:active{transform:translateY(1px)}
@@ -84,7 +80,6 @@ main{flex:1;width:100%;max-width:1140px;margin:0 auto;padding:calc(20px) clamp(1
 .btn.danger:hover{background:var(--bds)}
 .btn.sm{padding:7px 13px;font-size:13px;min-width:0}
 
-/* ---- forms ---- */
 input,select,textarea{font:15px var(--sans);color:var(--text);background:var(--surface);border:1px solid var(--line2);border-radius:var(--rs);padding:9px 13px;min-height:42px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:90px;resize:vertical;line-height:1.5}
 select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235a7391' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
@@ -101,7 +96,6 @@ html[data-device="mobile"] .providers{grid-template-columns:repeat(2,1fr)}
 .providers button{font-family:inherit;font-weight:700;padding:11px 6px;border-radius:var(--rs);border:1px solid var(--line2);background:var(--surface);color:var(--ink2);cursor:pointer;font-size:13.5px}
 .providers button:hover{background:var(--acs);border-color:var(--ac);color:var(--acd)}
 
-/* ---- feed grid / posts ---- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:14px}
 .post .imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .post .imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
@@ -112,7 +106,6 @@ html[data-device="mobile"] .providers{grid-template-columns:repeat(2,1fr)}
 .thumbs img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 .thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;border:0;background:var(--bd);color:#fff;cursor:pointer;font-size:.75rem}
 
-/* ---- tables / meters ---- */
 table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px}
 th,td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);background:var(--panel);white-space:nowrap}
@@ -120,11 +113,9 @@ tr:last-child td{border-bottom:0}
 .meter{height:10px;background:var(--raise);border-radius:5px;overflow:hidden;margin:6px 0}
 .meter i{display:block;height:100%;background:var(--ac)}
 
-/* ---- dialog (name-label modal) ---- */
 dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--text);padding:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 26px 70px rgba(15,35,64,.3)}
 dialog::backdrop{background:rgba(15,35,64,.46)}
 
-/* ---- drawer ---- */
 .drawer{position:fixed;inset:0 auto 0 0;width:300px;max-width:88vw;background:var(--surface);border-right:1px solid var(--line);z-index:960;padding:14px;transform:translateX(-100%);transition:transform .22s var(--e);overflow:auto;display:flex;flex-direction:column;box-shadow:var(--sh2)}
 .drawer.open{transform:none}
 .drawer h2{font-size:15px;padding:6px 8px 12px}
@@ -137,21 +128,17 @@ dialog::backdrop{background:rgba(15,35,64,.46)}
 .scrim{position:fixed;inset:0;background:rgba(15,35,64,.46);z-index:950;display:none}
 .scrim.show{display:block}
 
-/* ---- notifications panel ---- */
 .notifpanel{position:fixed;top:calc(var(--nav) + 8px);right:10px;width:360px;max-width:calc(100vw - 20px);max-height:70dvh;overflow:auto;z-index:970;display:none}
 .notifpanel.open{display:block}
 
-/* ---- toast ---- */
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:1200;max-width:min(560px,92vw);padding:11px 18px;border-radius:9px;background:#0f2340;color:#fff;font-size:13.5px;box-shadow:0 10px 30px rgba(15,35,64,.3);text-align:center}
 html[data-theme="dark"] .toast{background:#e9eff8;color:#0f2340}
 
-/* ---- legal ---- */
 .legal section{margin-bottom:18px}
 .legal h2{margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .legal p,.legal li{font-size:13.5px;margin-bottom:8px}
 .legal ul{padding-left:20px}
 
-/* ---- VISUAL TOUR (spotlight coach-marks) ---- */
 .tour-veil{position:fixed;inset:0;z-index:1500;pointer-events:auto}
 .tour-spot{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(8,16,32,.62),0 0 0 2px var(--ac),0 0 26px rgba(10,99,204,.55);transition:top .45s var(--e),left .45s var(--e),width .45s var(--e),height .45s var(--e);animation:tpulse 1.5s var(--e) infinite}
 @keyframes tpulse{0%,100%{box-shadow:0 0 0 9999px rgba(8,16,32,.62),0 0 0 2px var(--ac),0 0 26px rgba(10,99,204,.55)}50%{box-shadow:0 0 0 9999px rgba(8,16,32,.62),0 0 0 5px rgba(10,99,204,.35),0 0 40px rgba(10,99,204,.25)}}
