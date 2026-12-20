@@ -239,3 +239,10 @@ html[data-theme="dark"] .gc{box-shadow:0 20px 56px rgba(0,0,0,.5)}
 .gsec{display:none;margin-top:14px}
 .gsec.open{display:block}
 .gfoot{margin-top:22px;padding-top:16px;border-top:1px solid var(--hair);color:var(--faint);font-size:12.5px;line-height:1.7}
+/* ---- SVG icon sizing (replace text symbols) ---- */
+.iconbtn svg{width:20px;height:20px;display:block;margin:0 auto}
+.drawer .ic svg{width:18px;height:18px;display:block;margin:0 auto}
+.thumbs button svg{width:12px;height:12px;display:block;margin:0 auto}
+.glink .chev{width:14px;height:14px;transition:transform .2s var(--e)}
+.glink.open .chev{transform:rotate(90deg)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;margin-right:5px;vertical-align:1px}
