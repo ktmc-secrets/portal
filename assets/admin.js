@@ -1,13 +1,9 @@
-/* assets/admin.js — 極簡手動發文版 (不依賴後台 Worker 畫圖，100% 前端生成) */
-function normalizeImages(imgs) {
-  if (!imgs) return [];
-  if (Array.isArray(imgs)) return imgs.filter(u => u && typeof u === 'string');
-  return Object.values(imgs).filter(u => u && typeof u === 'string');
-}
+/* assets/admin.js — MANUAL posting mode, sidebar UI, no text symbols */
 const AK={
-en:{kit:"Post Kit (Frontend Mode)",hint:"Copy the caption and save the images below, then post on Instagram manually.",
- caption:"Caption (with hashtags & code)",copy:"Copy caption",copied:"Copied",img:"Image",open:"Open in new tab",save:"Download",
+en:{kit:"Post kit (manual)",hint:"Worker prepared everything below. Copy the caption, save the images, post on Instagram yourself.",
+ caption:"Caption (censored + hashtags + code)",copy:"Copy caption",copied:"Copied",img:"Image",open:"Open",save:"Download",
  markPub:"Mark published",markApp:"Mark edit applied",markRem:"Mark removed (IG post deleted)",permalink:"Instagram post URL (optional)",
+ preparing:"Kit not ready yet — run the worker.",
  takedowns:"Takedown requests",take:"Request takedown",manualNote:"Manual mode: delete the post in the IG app first, then press Mark removed.",
  mode:"Posting mode: MANUAL.",storyOn:"Generate story image",words:"Censor words (comma separated)",bg:"Title-card background",saveSet:"Save settings",
  ok:"Done",emptyQ:"No submissions in queue.",
@@ -15,9 +11,10 @@ en:{kit:"Post Kit (Frontend Mode)",hint:"Copy the caption and save the images be
  reply:"Reply",replyClose:"Reply & close",replyFrom:"Reply from KTMC Secrets",
  banAcc:"Ban account",bannedAccs:"Banned accounts",bannedDev:"Banned devices",resetClaim:"Reset device claim",reason:"Reason",
  hb:"Worker heartbeat",stale:"stale",pauseWhy:"Manual pause reason",pause:"Pause",resume:"Resume",none:"None"},
-zh:{kit:"發文包 (前端直出模式)",hint:"直接複製下方的 Caption，並長按/右鍵儲存圖片，然後自己去 Instagram 發文。不再依賴後台生成！",
- caption:"Caption (已加 Hashtag 與編號)",copy:"複製 Caption",copied:"已複製",img:"圖片",open:"在新分頁開啟",save:"下載圖片",
- markPub:"標記已發佈",markApp:"標記編輯已套用",markRem:"標記已移除（IG 帖文已刪）",permalink:"Instagram 帖文連結（可選，發完貼上）",
+zh:{kit:"發文包 (手動)",hint:"直接複製下方的 Caption，並長按/右鍵儲存圖片，然後自己去 Instagram 發文。",
+ caption:"Caption (已加 Hashtag 與編號)",copy:"複製 Caption",copied:"已複製",img:"圖片",open:"開啟",save:"下載圖片",
+ markPub:"標記已發佈",markApp:"標記編輯已套用",markRem:"標記已移除（IG 帖文已刪）",permalink:"Instagram 帖文連結（可選）",
+ preparing:"發文包未準備好 — 請執行 Worker。",
  takedowns:"移除要求",take:"提出移除",manualNote:"手動模式：先喺 IG App 刪除帖文，再按標記已移除。",
  mode:"發文模式：手動。",storyOn:"產生 Story 圖",words:"刪改字（逗號分隔）",bg:"標題圖背景",saveSet:"儲存設定",
  ok:"完成",emptyQ:"目前沒有待處理的投稿。",
@@ -29,6 +26,13 @@ zh:{kit:"發文包 (前端直出模式)",hint:"直接複製下方的 Caption，�
 const L=k=>AK[S.prefs.lang||"en"][k]||AK.en[k];
 const A={subs:{},users:{},tickets:{}};
 const CATS_MAP={"school":"#ktmcsecretsSchool","feelings":"#ktmcsecretsFeelings","family":"#ktmcsecretsFamily","searching":"#ktmcsecretsSearching","self":"#ktmcsecretsSelf","report":"#ktmcsecretsReport","friends":"#ktmcsecretsFriends","others":"#ktmcsecretsOthers"};
+
+// 將 Firebase 回傳的 Object 或 Array 統一轉為純圖片 URL 陣列
+function normalizeImages(imgs) {
+  if (!imgs) return [];
+  if (Array.isArray(imgs)) return imgs.filter(u => u && typeof u === 'string');
+  return Object.values(imgs).filter(u => u && typeof u === 'string');
+}
 
 function initSidebar(){
   const items=document.querySelectorAll('.nav-item');
@@ -71,28 +75,30 @@ const censor=x=>{let o=x;(S.settings.censorWords||[]).forEach(w=>{if(w)o=o.repla
 async function author(uid){if(!A.users[uid])A.users[uid]=(await db.ref(`users/${uid}`).get()).val()||{};return A.users[uid]}
 const notify=(uid,title,body)=>db.ref(`notifications/${uid}`).push({title,body,ts:Date.now(),read:false});
 
-// 前端直接生成發文包 (無視 Worker 是否成功)
+async function saveImg(url,name){
+  try{
+    const r=await fetch(url);const b=await r.blob();
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  }catch(_){window.open(url,"_blank")}
+}
+
 function buildFrontendKit(p) {
   const body = censor(p.body, S.settings.censorWords);
   const catTag = CATS_MAP[p.category] || "#ktmcsecretsOthers";
   const codeTag = "#ktmcsecrets" + p.day + String(p.seq).padStart(2,"0");
   const caption = `${body}\n\n${catTag} #ktmcsecrets ${codeTag}\nNo. ${p.code}`;
-  
-  // 使用 normalizeImages 確保一定是 Array
   const imgs = normalizeImages(p.images);
-  
   return { caption, images: imgs };
 }
 
 function kitPanel(pid,p){
-  // 如果後台有生成 kit 就用後台的，沒有就前端自己生 (100% 不會卡住)
-  const kit = p.kit ? { caption: p.kit.caption, images: p.kit.images } : buildFrontendKit(p);
-  
+  const kit = p.kit ? { caption: p.kit.caption, images: normalizeImages(p.kit.images) } : buildFrontendKit(p);
   return `<div class="card" style="background:var(--panel)">
     <h3>${L("kit")}</h3><p class="muted">${L("hint")}</p>
     <label>${L("caption")}</label><textarea readonly style="min-height:120px">${esc(kit.caption)}</textarea>
     <button class="btn ghost sm" data-copy style="margin-top:6px">${L("copy")}</button>
-        <div class="thumbs" style="margin-top:10px">
+    <div class="thumbs" style="margin-top:10px">
       ${kit.images.map((url, i) => `
         <div class="th" style="width:120px;height:auto;display:flex;flex-direction:column;gap:4px;">
           <img src="${esc(url)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;" class="admin-thumb-img">
@@ -104,33 +110,27 @@ function kitPanel(pid,p){
         </div>
       `).join("")}
     </div>
+    <div class="row" style="margin-top:10px">
+      ${p.status==="update_manual"?`<button class="btn" data-app>${L("markApp")}</button>`:`<button class="btn" data-pub>${L("markPub")}</button>`}
+    </div>
   </div>`;
 }
 
 function wireKit(c,pid,p){
-  const kit = p.kit ? { caption: p.kit.caption, images: p.kit.images } : buildFrontendKit(p);
-  
+  const kit = p.kit ? { caption: p.kit.caption, images: normalizeImages(p.kit.images) } : buildFrontendKit(p);
   const cp=c.querySelector("[data-copy]");
   if(cp)cp.onclick=()=>{navigator.clipboard.writeText(kit.caption);toast(L("copied"))};
   
-  // 綁定 Download (Save) 按鈕的事件，使用 fetch 強制下載跨域圖片
   const dlImgs = kit.images.map((u, i) => ({u, n: `img${i+1}`}));
   c.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
     const idx = +b.dataset.dl;
-    if(dlImgs[idx]?.u) {
-      toast("Downloading...");
-      saveImg(dlImgs[idx].u, `${pid}-${dlImgs[idx].n}.jpg`);
-    }
+    if(dlImgs[idx]?.u) { toast("Downloading..."); saveImg(dlImgs[idx].u, `${pid}-${dlImgs[idx].n}.jpg`); }
   });
 
-  // 讓 Admin 後台的縮圖也能點擊放大 (复用前台的 Lightbox)
   c.querySelectorAll(".admin-thumb-img").forEach(img => {
-    img.onclick = (e) => {
-      e.stopPropagation();
-      if(typeof showLightbox === 'function') showLightbox(img.src);
-    };
+    img.onclick = (e) => { e.stopPropagation(); if(typeof showLightbox === 'function') showLightbox(img.src); };
   });
-  
+
   const pb=c.querySelector("[data-pub]");
   if(pb)pb.onclick=async()=>{
     const per=await promptDialog(L("permalink"),"text");
@@ -139,7 +139,6 @@ function wireKit(c,pid,p){
     await notify(p.uid,t("nPublished"),p.code+(per?" "+per:""));
     toast(L("ok"));
   };
-  
   const ab=c.querySelector("[data-app]");
   if(ab)ab.onclick=async()=>{
     await db.ref(`submissions/${pid}`).update({status:"published"});
