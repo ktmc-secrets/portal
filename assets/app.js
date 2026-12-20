@@ -364,13 +364,40 @@ async function claimDeviceIfNeeded(user){
   return true;
 }
 async function signInProvider(id){
-  const p=providerFor(id);
-  try{
-    if(isMobile()){await auth.signInWithRedirect(p);return}
-    await auth.signInWithPopup(p);location.href="index.html";
-  }catch(e){
-    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/cancelled-popup-request"].includes(e.code)){await auth.signInWithRedirect(p)}
-    else toast(errMsg(e));
+  const p = providerFor(id);
+  
+  // 1. 優先嘗試 Popup (手機版現代瀏覽器大多已支援)
+  try {
+    await auth.signInWithPopup(p);
+    // 登入成功，手動跳轉以確保狀態同步
+    window.location.href = "index.html"; 
+    return;
+  } catch (popupErr) {
+    console.warn("Popup failed, checking fallback:", popupErr.code);
+    
+    // 2. 只有當 Popup 被明確阻擋或環境不支援時，才使用 Redirect
+    const blockedCodes = [
+      "auth/popup-blocked", 
+      "auth/operation-not-supported-in-this-environment",
+      "auth/cancelled-popup-request",
+      "auth/network-request-failed" // 某些舊版手機瀏覽器會將 popup 誤報為網路錯誤
+    ];
+    
+    if (blockedCodes.includes(popupErr.code)) {
+      try {
+        // 3. 執行 Redirect 前，先清除可能殘留的舊狀態
+        localStorage.removeItem("kts_merge"); 
+        
+        await auth.signInWithRedirect(p);
+        // Redirect 不會立即返回，這裡不需要做任何事
+      } catch (redirectErr) {
+        console.error("Redirect also failed:", redirectErr);
+        toast(errMsg(redirectErr));
+      }
+    } else {
+      // 4. 其他錯誤 (如帳號已存在、網域未授權等) 直接顯示提示
+      toast(errMsg(popupErr));
+    }
   }
 }
 async function completeMerge(cred,fromUid,token){
@@ -661,30 +688,111 @@ async function loadMine(){
 
 function initLogin(){
   if($("#loginBox").dataset.ready)return;$("#loginBox").dataset.ready="1";
-  auth.getRedirectResult().then(async r=>{
-    const mi=JSON.parse(localStorage.getItem("kts_merge")||"null");
-    if(r&&r.user&&mi){localStorage.removeItem("kts_merge");await db.ref(`mergeRequests/${mi.fromUid}`).remove().catch(()=>{})}
-  }).catch(async e=>{
-    if(IGNORE_REDIRECT.includes(e&&e.code))return;
-    const mi=JSON.parse(localStorage.getItem("kts_merge")||"null");
-    if(mi&&(e.code==="auth/credential-already-in-use"||e.code==="auth/account-exists-with-different-credential")&&e.credential){
-      try{await completeMerge(e.credential,mi.fromUid,mi.token)}catch(e2){toast(errMsg(e2))}
-    }else if(e.code)toast(errMsg(e));
+  
+// 設定 8 秒超時，避免 getRedirectResult 永遠 hang 住
+const redirectTimeout = new Promise((_, reject) => 
+  setTimeout(() => reject(new Error("Redirect result timeout")), 8000)
+);
+
+Promise.race([auth.getRedirectResult(), redirectTimeout])
+  .then(async r => {
+    const mi = JSON.parse(localStorage.getItem("kts_merge") || "null");
+    if(r && r.user && mi){
+      localStorage.removeItem("kts_merge");
+      await db.ref(`mergeRequests/${mi.fromUid}`).remove().catch(()=>{});
+    }
+  })
+  .catch(async e => {
+    // 如果是超時，靜默忽略；如果是真正的錯誤，則處理
+    if(e.message === "Redirect result timeout") {
+      console.log("No redirect result detected within timeout.");
+      return;
+    }
+    
+    if(IGNORE_REDIRECT.includes(e && e.code)) return;
+    const mi = JSON.parse(localStorage.getItem("kts_merge") || "null");
+    if(mi && (e.code==="auth/credential-already-in-use" || e.code==="auth/account-exists-with-different-credential") && e.credential){
+      try{ await completeMerge(e.credential, mi.fromUid, mi.token); }
+      catch(e2){ toast(errMsg(e2)); }
+    } else if(e.code) {
+      toast(errMsg(e));
+    }
   });
+
   const grid=$("#provGrid");
   if(grid)PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>signInProvider(id);grid.appendChild(b)});
   const gb=$("#googleBtn");if(gb)gb.onclick=()=>signInProvider("google.com");
   $("#guestBtn").onclick=async()=>{try{await auth.signInAnonymously()}catch(e){toast(errMsg(e))}};
-  if(!EMAIL_ON){$("#emailBlock")?.remove();$("#emailToggle")?.remove()}
-  else{
-    $("#emailSignin").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("#lEmail").value,$("#lPass").value)}catch(e){toast(errMsg(e))}};
-    $("#emailSignup").onclick=async()=>{
-      try{const r=await auth.createUserWithEmailAndPassword($("#lEmail").value,$("#lPass").value);await r.user.sendEmailVerification().catch(()=>{})}
-      catch(e){toast(errMsg(e))}
-    };
-    $("#emailReset").onclick=async()=>{try{await auth.sendPasswordResetEmail($("#lEmail").value);toast(t("resetSent"))}catch(e){toast(errMsg(e))}};
-  }
-  $("#keyBtn").onclick=unlockByKey;
+
+  // ✨ NEW: Username/Email Sign In Logic
+  $("#emailSignin").onclick=async()=>{
+    const input = $("#lUsername").value.trim();
+    const pass = $("#lPass").value;
+    if(!input || !pass) return toast(t("errCred"));
+    
+    let email = input;
+    
+    // If input doesn't look like an email, treat it as a username
+    if(!input.includes("@")){
+      try {
+        const snap = await db.ref(`usernames/${input.toLowerCase()}`).get();
+        if(snap.exists()){
+          email = snap.val();
+        } else {
+          return toast(S.prefs.lang==="zh" ? "找不到此使用者名稱" : "Username not found");
+        }
+      } catch(e) {
+        console.error("Username lookup failed:", e);
+        return toast(t("errNetwork"));
+      }
+    }
+    
+    try{
+      await auth.signInWithEmailAndPassword(email, pass);
+    }catch(e){
+      toast(errMsg(e));
+    }
+  };
+
+  // ✨ NEW: Signup with Username mapping
+  $("#emailSignup").onclick=async()=>{
+    const input = $("#lUsername").value.trim();
+    const pass = $("#lPass").value;
+    if(!input || !pass) return toast(t("errCred"));
+    
+    let email = input;
+    let username = null;
+    
+    // If user typed a username instead of email during signup, we need an email field
+    // For simplicity, we require EMAIL for signup, but allow setting username after
+    if(!input.includes("@")){
+      return toast(S.prefs.lang==="zh" ? "註冊時請使用電子郵件，之後可在設定中綁定使用者名稱" : "Please use an email address to sign up. You can set a username later in settings.");
+    }
+    
+    try{
+      const r=await auth.createUserWithEmailAndPassword(email, pass);
+      await r.user.sendEmailVerification().catch(()=>{});
+      toast(S.prefs.lang==="zh" ? "註冊成功！驗證信已寄出" : "Account created! Verification email sent.");
+    }catch(e){
+      toast(errMsg(e));
+    }
+  };
+
+  $("#emailReset").onclick=async()=>{
+    const input = $("#lUsername").value.trim();
+    if(!input) return toast(t("emailLinkNeed"));
+    
+    let email = input;
+    if(!input.includes("@")){
+      try {
+        const snap = await db.ref(`usernames/${input.toLowerCase()}`).get();
+        if(snap.exists()) email = snap.val();
+        else return toast(S.prefs.lang==="zh" ? "找不到此使用者名稱" : "Username not found");
+      } catch(e) { return toast(t("errNetwork")); }
+    }
+    
+    try{await auth.sendPasswordResetEmail(email);toast(t("resetSent"))}catch(e){toast(errMsg(e))}
+  };
 }
 async function unlockByKey(){
   const raw=$("#keyInput").value.trim().toUpperCase().replace(/\s/g,"");
