@@ -8,7 +8,6 @@ if (typeof USE_EMULATOR !== "undefined" && USE_EMULATOR) {
 }
 const EMAIL_ON = (typeof ENABLE_EMAIL_PASSWORD === "undefined") ? true : ENABLE_EMAIL_PASSWORD;
 
-/* ---------------- SVG icon set (name-label style, stroke 2) ---------------- */
 const ICON={
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
@@ -23,11 +22,9 @@ const ICON={
  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>',
  logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
  login:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
- play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
- chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
 };
 
-/* ---------------- i18n (no text symbols; icons come from ICON svg) ---------------- */
 const I18N = {
 en:{
  tag:"maryknoller's forum · not affiliated with school",
@@ -56,7 +53,6 @@ en:{
  loginT:"Sign in to KTMC Secrets", loginWarn:"Use your PERSONAL account. NEVER use your school account — the platform is not affiliated with the school and school administrators may access school accounts.",
  guest:"Continue as guest (anonymous)", guestHint:"Guests can submit, but need a generated key to edit/delete later.",
  email:"Email", pass:"Password", signin:"Sign in", signup:"Create account", reset:"Forgot password?", resetSent:"Reset email sent.",
- emailLink:"Email link (passwordless)", emailLinkSent:"Sign-in link sent. Open it on this device; the email is also verified.", emailLinkNeed:"Enter your email first.",
  verifyBanner:"Your email is not verified yet.", resend:"Resend verification", verifySent:"Verification email sent.",
  mergeNote:"This Google account already exists. Signing in and merging your guest submissions…", mergeDone:"Guest submissions merged.",
  keyBoxT:"Have an edit key?", keyBoxH:"Paste the key you received as a guest to edit or delete that post from this device.", keyBtn:"Unlock post", keyBad:"Key not found. Check for typos.",
@@ -145,7 +141,6 @@ zh:{
  loginT:"登入 KTMC Secrets", loginWarn:"請使用個人帳戶。切勿使用學校帳戶 — 本平台與學校無關，學校管理員可能存取學校帳戶。",
  guest:"以訪客身份繼續（匿名）", guestHint:"訪客可以投稿，但日後需以系統產生的密鑰編輯／刪除。",
  email:"電郵", pass:"密碼", signin:"登入", signup:"建立帳戶", reset:"忘記密碼？", resetSent:"已寄出重設電郵。",
- emailLink:"電郵連結登入（免密碼）", emailLinkSent:"已寄出登入連結，請在此裝置開啟；電郵同時完成驗證。", emailLinkNeed:"請先輸入電郵。",
  verifyBanner:"你的電郵尚未驗證。", resend:"重新發送驗證", verifySent:"已寄出驗證電郵。",
  mergeNote:"此 Google 帳戶已有帳戶。正在登入並合併你的訪客投稿…", mergeDone:"訪客投稿已合併。",
  keyBoxT:"持有編輯密鑰？", keyBoxH:"貼上你以訪客身份投稿時取得的密鑰，即可在此裝置編輯或刪除該投稿。", keyBtn:"解鎖投稿", keyBad:"找不到密鑰，請檢查輸入。",
@@ -245,6 +240,22 @@ function applyI18n(){
   renderHeader();
 }
 
+function renderHeader(){
+  if(document.body.dataset.page!=="admin"){
+    let h=$("#top");
+    if(!h){h=document.createElement("header");h.id="top";h.className="top";document.body.prepend(h)}
+    const unread=Object.values(S.notifs).filter(n=>!n.read).length;
+    h.innerHTML=`<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7l11 11-7 7L3 10V3z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="bt"><b>KTMC Secrets</b><small>${esc(t("tag"))}</small></span></div>
+     <div class="actions">
+       <button class="iconbtn" id="bellBtn" aria-label="Notifications">${ICON.bell}${unread?`<span class="badge">${unread}</span>`:""}</button>
+       <button class="iconbtn" id="menuBtn" aria-label="Menu">${ICON.menu}</button>
+     </div>`;
+    $("#menuBtn").onclick=openDrawer;$("#bellBtn").onclick=openNotifs;
+  }
+  let f=$("#foot");
+  if(!f){f=document.createElement("footer");f.id="foot";document.body.appendChild(f)}
+  f.innerHTML=`©2026 KTMC Secret - All rights reserved<br><a href="terms.html">${t("terms")}</a> · <a href="privacy.html">${t("privacy")}</a> · <a href="contact.html">${t("contact")}</a>`;
+}
 function openDrawer(){
   let d=$("#drawer"),sc=$("#scrim");
   if(!d){
@@ -469,7 +480,7 @@ async function upgradeAnon(id){
       localStorage.setItem("kts_merge",JSON.stringify({fromUid:anon.uid,token}));
       await anon.linkWithRedirect(p);return;
     }
-    await anon.linkWithPopup(p);toast(t("copied")?"✓":"");closeDlg();afterAuth(auth.currentUser);
+    await anon.linkWithPopup(p);toast(t("done"));closeDlg();afterAuth(auth.currentUser);
   }catch(e){
     if(e.code==="auth/credential-already-in-use"||e.code==="auth/account-exists-with-different-credential"){
       if(!e.credential)return toast(errMsg(e));
@@ -552,7 +563,7 @@ async function enablePush(){
     const perm=await Notification.requestPermission();if(perm!=="granted")return;
     const reg=await navigator.serviceWorker.register("firebase-messaging-sw.js");
     const token=await firebase.messaging().getToken({vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
-    if(token){const id=(await sha256(token)).slice(0,20);await db.ref(`fcmTokens/${S.user.uid}/${id}`).set({token,ts:Date.now(),ua:navigator.userAgent.slice(0,120)});toast(t("copied"))}
+    if(token){const id=(await sha256(token)).slice(0,20);await db.ref(`fcmTokens/${S.user.uid}/${id}`).set({token,ts:Date.now(),ua:navigator.userAgent.slice(0,120)});toast(t("done"))}
     firebase.messaging().onMessage(p=>{toast((p.notification?.title||"")+" "+(p.notification?.body||""))});
   }catch(e){toast(t("err"))}
 }
@@ -589,7 +600,8 @@ async function submitPost(f){
   if(!tx.committed||tx.snapshot.val()==null)return toast(t("dailyFull"));
   const seq=tx.snapshot.val(),pid=`${day}-${String(seq).padStart(2,"0")}`,now=Date.now(),dh=await deviceHash();
   const sub={uid:u.uid,deviceHash:dh,code:pid+"A",day,seq,version:1,status:"pending",title:f.title.trim()||"N/A",body:f.body.trim(),category:f.category,identity:f.identity,urgent:f.urgent,allowFix:f.allowFix,createdAt:now,updatedAt:now};
-  const up={[`submissions/${pid}`]:sub,[`userSubmissions/${u.uid}/${pid}`]:true};
+  await db.ref(`submissions/${pid}`).set(sub);
+  const up={[`userSubmissions/${u.uid}/${pid}`]:true};
   f.images.forEach((dataUrl,i)=>up[`uploads/${pid}/${i}`]=dataUrl);
   let key=null,hash=null;
   if(u.isAnonymous){
@@ -599,7 +611,12 @@ async function submitPost(f){
     hash=await sha256(key);
     up[`keyIndex/${hash}`]={uid:u.uid,postId:pid,createdAt:now};
   }
-  await db.ref().update(up);
+  try{
+    await db.ref().update(up);
+  }catch(e){
+    await db.ref(`submissions/${pid}`).remove().catch(()=>{});
+    throw e;
+  }
   if(key){
     const ks=JSON.parse(localStorage.getItem("kts_keys")||"[]");ks.push({postId:pid,key});localStorage.setItem("kts_keys",JSON.stringify(ks));
     const d=dialog(`<h2>${t("okTitle")}</h2><p style="margin:8px 0">${t("okBody")} <b>${pid}A</b></p><h3 style="margin-top:12px">${t("keyTitle")}</h3><div class="key" style="margin:10px 0">${key}</div><p class="muted">${t("keyWarn")}</p><div class="row" style="margin-top:12px"><button class="btn ghost" id="kCopy">${t("copy")}</button><button class="btn" id="kClose">${t("close")}</button></div>`);
@@ -737,18 +754,6 @@ function initLogin(){
       try{await completeMerge(e.credential,mi.fromUid,mi.token)}catch(e2){toast(errMsg(e2))}
     }else if(e.code)toast(errMsg(e));
   });
-  if(EMAIL_ON&&auth.isSignInWithEmailLink(window.location.href)){
-    (async()=>{
-      let email=localStorage.getItem("kts_link_email");
-      if(!email)email=await promptDialog(t("email"),"email");
-      if(!email)return;
-      try{
-        await auth.signInWithEmailLink(email,window.location.href);
-        localStorage.removeItem("kts_link_email");
-        history.replaceState(null,"",location.pathname);
-      }catch(e){toast(errMsg(e))}
-    })();
-  }
   const grid=$("#provGrid");
   if(grid)PROVIDERS.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>signInProvider(id);grid.appendChild(b)});
   const gb=$("#googleBtn");if(gb)gb.onclick=()=>signInProvider("google.com");
@@ -761,14 +766,6 @@ function initLogin(){
       catch(e){toast(errMsg(e))}
     };
     $("#emailReset").onclick=async()=>{try{await auth.sendPasswordResetEmail($("#lEmail").value);toast(t("resetSent"))}catch(e){toast(errMsg(e))}};
-    $("#emailLink").onclick=async()=>{
-      const email=$("#lEmail").value.trim();
-      if(!email)return toast(t("emailLinkNeed"));
-      try{
-        await auth.sendSignInLinkToEmail(email,{url:SITE_URL+"login.html",handleCodeInApp:true});
-        localStorage.setItem("kts_link_email",email);toast(t("emailLinkSent"));
-      }catch(e){toast(errMsg(e))}
-    };
   }
   $("#keyBtn").onclick=unlockByKey;
 }
