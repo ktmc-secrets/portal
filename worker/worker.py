@@ -16,18 +16,21 @@ SITE = os.environ.get("SITE_URL","")
 NOW  = int(time.time()*1000)
 SCOPES=["https://www.googleapis.com/auth/firebase.database","https://www.googleapis.com/auth/userinfo.email","https://www.googleapis.com/auth/cloud-platform"]
 _creds=None
+
 def token():
     global _creds
     if _creds is None:
         _creds=service_account.Credentials.from_service_account_info(json.loads(os.environ["FIREBASE_SA_JSON"]),scopes=SCOPES)
     if not _creds.valid: _creds.refresh(GRequest())
     return _creds.token
+
 def rtdb(method,path,data=None,params=None):
     p=dict(params or {})
     if os.environ.get("FIREBASE_DB_SECRET"): p["auth"]=os.environ["FIREBASE_DB_SECRET"]
     else: p["access_token"]=token(); p["auth_variable_override"]=json.dumps({"uid":"system-worker"})
     r=requests.request(method,f"{DB}/{path}.json",params=p,json=data,timeout=120)
     r.raise_for_status(); return r.json() if r.text else None
+
 def gh_put(path,content:bytes,msg):
     url=f"https://api.github.com/repos/{REPO}/contents/{path}"
     body={"message":msg,"content":base64.b64encode(content).decode(),"branch":BRANCH}
@@ -35,6 +38,7 @@ def gh_put(path,content:bytes,msg):
     if r.status_code==200: body["sha"]=r.json()["sha"]
     r=requests.put(url,headers=GH,json=body,timeout=120); r.raise_for_status()
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
+
 def normalize_img(b:bytes,maxw=1080)->bytes:
     im=Image.open(io.BytesIO(b)).convert("RGB")
     if im.width>maxw: im=im.resize((maxw,round(im.height*maxw/im.width)))
@@ -42,53 +46,82 @@ def normalize_img(b:bytes,maxw=1080)->bytes:
     if r<0.8:  h=round(im.width/0.8); top=(im.height-h)//2; im=im.crop((0,top,im.width,top+h))
     if r>1.91: w=round(im.height*1.91); left=(im.width-w)//2; im=im.crop((left,0,left+w,im.height))
     out=io.BytesIO(); im.save(out,"JPEG",quality=90); return out.getvalue()
+
 FONT_DIR=os.path.join(os.path.dirname(__file__),"fonts")
-def font(name,size,axes=None):
-    f=ImageFont.truetype(os.path.join(FONT_DIR,name),size)
-    if axes:
-        try: f.set_variation_by_axes(axes)
-        except Exception: pass
-    return f
-def wrap(draw,text,f,maxw):
-    lines=[]; line=""
+def font(name, size):
+    path = os.path.join(FONT_DIR, name)
+    if not os.path.exists(path) or os.path.getsize(path) < 10000:
+        print(f"Warning: Font {name} missing or empty, using default.")
+        return ImageFont.load_default()
+    try:
+        return ImageFont.truetype(path, size)
+    except Exception as e:
+        print(f"Warning: Cannot load font {name}: {e}, using default.")
+        return ImageFont.load_default()
+
+def wrap(draw, text, f, maxw):
+    lines = []; line = ""
     for ch in text:
-        if ch=="\n": lines.append(line); line=""; continue
-        if draw.textlength(line+ch,font=f)<=maxw: line+=ch
-        else: lines.append(line); line=ch
+        if ch == "\n": lines.append(line); line = ""; continue
+        if draw.textlength(line + ch, font=f) <= maxw: line += ch
+        else: lines.append(line); line = ch
     lines.append(line); return lines
-def render_card(sub,bg_url,W,H):
+
+def render_card(sub, bg_url, W, H):
     if bg_url:
         try:
-            bg=Image.open(io.BytesIO(requests.get(bg_url,timeout=60).content)).convert("RGB")
-            sc=max(W/bg.width,H/bg.height); bg=bg.resize((round(bg.width*sc),round(bg.height*sc)))
-            bg=bg.crop(((bg.width-W)//2,(bg.height-H)//2,(bg.width-W)//2+W,(bg.height-H)//2+H))
-        except Exception: bg=Image.new("RGB",(W,H),(10,20,40))
-    else: bg=Image.new("RGB",(W,H),(10,20,40))
-    ov=Image.new("RGBA",(W,H),(8,16,34,150)); bg=Image.alpha_composite(bg.convert("RGBA"),ov).convert("RGB")
-    d=ImageDraw.Draw(bg)
-    fb=font("Inter.ttf",46,[14,700]); fs=font("Inter.ttf",34,[14,400])
-    d.text((60,54),"KTMC SECRETS",font=fb,fill=(255,255,255))
-    d.text((60,112),"#ktmcsecrets"+sub["category"].capitalize(),font=fs,fill=(160,185,235))
-    title=sub["title"] if sub["title"]!="N/A" else "#ktmcsecrets"+sub["day"]+str(sub["seq"]).zfill(2)
-    size=72 if H==1080 else 84
-    while size>34:
-        ft=font("NotoSansTC.ttf",size,[700]); lines=wrap(d,title,ft,W-120)
-        if len(lines)<=9 and len(lines)*size*1.25<=H-330: break
-        size-=4
-    y=(H-len(lines)*size*1.25)//2
-    for ln in lines: d.text((60,y),ln,font=ft,fill=(255,255,255)); y+=round(size*1.25)
-    d.text((60,H-96),"No. "+sub["code"],font=fs,fill=(200,215,245))
-    d.text((W-360,H-96),time.strftime("%Y-%m-%d",time.localtime(sub["createdAt"]/1000)),font=fs,fill=(200,215,245))
-    out=io.BytesIO(); bg.save(out,"JPEG",quality=92); return out.getvalue()
+            bg = Image.open(io.BytesIO(requests.get(bg_url, timeout=60).content)).convert("RGB")
+            sc = max(W / bg.width, H / bg.height)
+            bg = bg.resize((round(bg.width * sc), round(bg.height * sc)))
+            bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+        except Exception as e:
+            print(f"BG load failed: {e}, using default blue.")
+            bg = Image.new("RGB", (W, H), (10, 20, 40))
+    else:
+        bg = Image.new("RGB", (W, H), (10, 20, 40))
+
+    ov = Image.new("RGBA", (W, H), (8, 16, 34, 150))
+    bg = Image.alpha_composite(bg.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(bg)
+
+    fb = font("Inter-Bold.ttf", 46)
+    fs = font("Inter-Bold.ttf", 34)
+    d.text((60, 54), "KTMC SECRETS", font=fb, fill=(255, 255, 255))
+    d.text((60, 112), "#" + sub["category"].capitalize(), font=fs, fill=(160, 185, 235))
+
+    title = sub["title"] if sub["title"] != "N/A" else "#ktmcsecrets" + sub["day"] + str(sub["seq"]).zfill(2)
+    size = 72 if H == 1080 else 84
+    
+    while size > 34:
+        ft = font("NotoSansTC-Bold.ttf", size)
+        lines = wrap(d, title, ft, W - 120)
+        if len(lines) <= 9 and len(lines) * size * 1.25 <= H - 330: break
+        size -= 4
+
+    y = (H - len(lines) * size * 1.25) // 2
+    for ln in lines:
+        d.text((60, y), ln, font=ft, fill=(255, 255, 255))
+        y += round(size * 1.25)
+
+    d.text((60, H - 96), "No. " + sub["code"], font=fs, fill=(200, 215, 245))
+    d.text((W - 360, H - 96), time.strftime("%Y-%m-%d", time.localtime(sub["createdAt"] / 1000)), font=fs, fill=(200, 215, 245))
+    
+    out = io.BytesIO()
+    bg.save(out, "JPEG", quality=92)
+    return out.getvalue()
+
 def censor(text,words):
     for w in words or []:
         if w: text=re.sub(re.escape(w),lambda m:"*"*len(m.group()),text,flags=re.I)
     return text
+
 def norm_hash(body): return hashlib.sha256(re.sub(r"[\W_]+","",body.lower())).hexdigest()
 CATS={"school":"#ktmcsecretsSchool","feelings":"#ktmcsecretsFeelings","family":"#ktmcsecretsFamily","searching":"#ktmcsecretsSearching","self":"#ktmcsecretsSelf","report":"#ktmcsecretsReport","friends":"#ktmcsecretsFriends","others":"#ktmcsecretsOthers"}
+
 def make_caption(sub,words):
     body=censor(sub["body"],words)
     return (body+"\n\n"+CATS[sub["category"]]+" #ktmcsecrets #ktmcsecrets"+sub["day"]+str(sub["seq"]).zfill(2)+"\nNo. "+sub["code"])[:2200]
+
 def notify(uid,title,body): rtdb("POST",f"notifications/{uid}",{"title":title,"body":body,"ts":NOW,"read":False})
 
 def move_uploads():
@@ -96,7 +129,7 @@ def move_uploads():
         sub=rtdb("GET",f"submissions/{pid}")
         if not sub: rtdb("DELETE",f"uploads/{pid}"); continue
         
-        # FIX: Firebase RTDB 自動將 0,1,2 的 key 轉換為 List，這裡做相容處理
+        # FIX: Firebase RTDB 自動將 0,1,2 的 key 轉換為 List
         if isinstance(idxs, list):
             items = [(str(i), v) for i, v in enumerate(idxs) if v is not None]
         else:
