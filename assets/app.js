@@ -173,19 +173,33 @@ function openNotifs(){
     p.classList.remove("open");
   };
 
-  // ✨ 新增：點擊單一通知展開詳情並標記已讀
+  // ✨ 點擊單一通知展開詳情並標記已讀 (升級為信件樣式)
   p.querySelectorAll(".notif-item").forEach(el => {
     el.onclick = async () => {
       const nid = el.dataset.nid;
       const n = S.notifs[nid];
       if(!n) return;
 
+      // 確保內容存在，若為空則顯示提示 (防止管理員沒打字就按回覆)
+      const content = (n.body && n.body.trim()) ? esc(n.body) : `<span class="muted">(No content provided)</span>`;
+
       // 1. 彈出 Dialog 顯示完整內容
       dialog(`
-        <h2 style="margin-bottom:8px; font-size:18px;">${esc(n.title)}</h2>
-        <div class="muted" style="margin-bottom:16px; font-size:12px; border-bottom:1px solid var(--line); padding-bottom:8px;">${new Date(n.ts).toLocaleString()}</div>
-        <p style="white-space:pre-wrap; line-height:1.65; font-size:14px; color:var(--ink2);">${esc(n.body)}</p>
-        <div class="row" style="margin-top:20px; justify-content:flex-end;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--acs);display:grid;place-items:center;flex:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <h2 style="margin:0; font-size:16px; line-height:1.3;">${esc(n.title)}</h2>
+            <div class="muted" style="font-size:11.5px; margin-top:4px;">${new Date(n.ts).toLocaleString()}</div>
+          </div>
+        </div>
+        
+        <div style="background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:20px;">
+          <p style="white-space:pre-wrap; word-break:break-word; line-height:1.65; font-size:14.5px; color:var(--text); margin:0;">${content}</p>
+        </div>
+
+        <div class="row" style="justify-content:flex-end;">
           <button class="btn sm" onclick="document.getElementById('dlg').close()">${t("close")}</button>
         </div>
       `);
@@ -194,12 +208,10 @@ function openNotifs(){
       if(!n.read) {
         try {
           await db.ref(`notifications/${S.user.uid}/${nid}/read`).set(true);
-          // 移除未讀樣式
           el.classList.remove("unread");
           el.style.opacity = "0.75";
           const dot = el.querySelector('span[title="Unread"]');
           if(dot) dot.remove();
-          // 更新頂部鈴鐺的 Badge
           renderHeader();
         } catch(e) { console.error("Mark read failed:", e); }
       }
